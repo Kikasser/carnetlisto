@@ -24,7 +24,7 @@ ap.add_argument("--ads-client", default="", help="ca-pub-XXXXXXXXXXXXXXXX (opcio
 ap.add_argument("--titular", default="", help="Nombre o razón social para las páginas legales")
 ap.add_argument("--nif", default="", help="NIF/CIF del titular")
 ap.add_argument("--domicilio", default="", help="Domicilio del titular")
-ap.add_argument("--email", default="", help="Email de contacto")
+ap.add_argument("--email", default="franvidalmartinezz@gmail.com", help="Email de contacto")
 args = ap.parse_args()
 OWNER = {"NOMBRE O RAZÓN SOCIAL": args.titular, "NIF/CIF": args.nif, "DOMICILIO": args.domicilio, "EMAIL DE CONTACTO": args.email}
 PROD = args.mode == "prod"
@@ -682,7 +682,7 @@ PAGES["contacto"] = page("contacto", "Contacto", "Contacto de CarnetListo para d
 %(d)s
 <p>Escríbenos a %(m)s. Si avisas de un error, indica el bloque, el enunciado de la pregunta y la norma que lo contradice. Si pides un carnet nuevo, indica el país y el organismo que lo examina.</p>
 <p class="small">Respondemos en cuanto podemos. No damos asesoramiento jurídico ni resolvemos trámites de examen.</p>
-</div></section>""" % dict(d=DRAFT, m=PH("EMAIL DE CONTACTO")))
+</div></section>""" % dict(d="" if OWNER["EMAIL DE CONTACTO"] else DRAFT, m=PH("EMAIL DE CONTACTO")))
 
 PAGES["aviso-legal"] = page("aviso-legal", "Aviso legal", "Aviso legal y datos del titular de CarnetListo.", """
 <section class="band tight"><div class="wrap">
