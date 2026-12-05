@@ -2,12 +2,12 @@
 """Translate a deduplicated corpus using a locally executed MIT-licensed model.
 No visitor data or paid translation API is involved. Numerical references are
 checked, and failures stop deployment rather than silently using Spanish."""
-import argparse, json, re, os
+import argparse, json, re, os, time
 from collections import Counter
 from pathlib import Path
 import ctranslate2, sentencepiece as spm
 from huggingface_hub import snapshot_download
-from localize import NUM
+NUM = re.compile(r"\d+(?:[.,]\d+)*")
 MODEL="mydubber-org/m2m100-418M-ct2-int8"
 def nums(t):
     return Counter(re.sub(r"[.,]","",m.group(0)) for m in NUM.finditer(t))
@@ -27,7 +27,13 @@ def faithful(src,t):
 def main():
     p=argparse.ArgumentParser();p.add_argument("--segments",type=Path,required=True);p.add_argument("--lang",required=True);p.add_argument("--out",type=Path,required=True);a=p.parse_args()
     source=json.loads(a.segments.read_text())
-    path=snapshot_download(MODEL,allow_patterns=["model.bin","config.json","shared_vocabulary.json","source_vocabulary.json","target_vocabulary.json","sentencepiece.bpe.model","LICENSE","vocabulary.json","*.txt"])
+    for attempt in range(4):
+        try:
+            path=snapshot_download(MODEL,allow_patterns=["model.bin","config.json","shared_vocabulary.json","source_vocabulary.json","target_vocabulary.json","sentencepiece.bpe.model","LICENSE","vocabulary.json","*.txt"],max_workers=2)
+            break
+        except Exception:
+            if attempt==3:raise
+            time.sleep(5*(attempt+1))
     sp=spm.SentencePieceProcessor(model_file=str(Path(path)/"sentencepiece.bpe.model"))
     tr=ctranslate2.Translator(path,device="cpu",compute_type="int8",intra_threads=min(4,os.cpu_count() or 2),inter_threads=1)
     lang="__"+a.lang+"__"
@@ -52,7 +58,7 @@ def main():
                 parts=[]
                 for j,x in enumerate(pieces):
                     if j%2 or not re.search(r"[A-Za-zÁÉÍÓÚÑáéíóúñ]",x):parts.append(x);continue
-                    y=next(outs);parts.append((" " if x.startswith(" ") else "")+y.strip()+(" " if x.endswith(" ") else ""))
+                    y=next(outs);parts.append((" " if j>0 or x.startswith(" ") else "")+y.strip()+(" " if j<len(pieces)-1 or x.endswith(" ") else ""))
                 t="".join(parts).strip()
             if not faithful(src,t):raise RuntimeError("Numerical fidelity check failed: "+repr(src)+" -> "+repr(t))
             cache[src]=t
