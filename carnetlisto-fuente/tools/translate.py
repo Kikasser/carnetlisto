@@ -11,6 +11,19 @@ from localize import NUM
 MODEL="mydubber-org/m2m100-418M-ct2-int8"
 def nums(t):
     return Counter(re.sub(r"[.,]","",m.group(0)) for m in NUM.finditer(t))
+# The model may render number words as digits; this is not a changed value.
+WORDS = {"cero":0,"uno":1,"una":1,"un":1,"dos":2,"tres":3,"cuatro":4,
+         "cinco":5,"seis":6,"siete":7,"ocho":8,"nueve":9,"diez":10,"once":11,
+         "doce":12,"trece":13,"catorce":14,"quince":15,"veinte":20,"treinta":30,
+         "cuarenta":40,"cincuenta":50,"sesenta":60,"setenta":70,"ochenta":80,
+         "noventa":90,"cien":100,"ciento":100,"mil":1000,
+         "primer":1,"primera":1,"primero":1,"segundo":2,"segunda":2,
+         "tercer":3,"tercero":3,"tercera":3}
+def faithful(src,t):
+    if not t:return False
+    explicit=nums(src); actual=nums(t)
+    optional=Counter(str(WORDS[w]) for w in re.findall(r"\w+",src.lower()) if w in WORDS)
+    return not (explicit-actual) and not (actual-explicit-optional)
 def main():
     p=argparse.ArgumentParser();p.add_argument("--segments",type=Path,required=True);p.add_argument("--lang",required=True);p.add_argument("--out",type=Path,required=True);a=p.parse_args()
     source=json.loads(a.segments.read_text())
@@ -30,7 +43,7 @@ def main():
         batch=pending[i:i+32]
         result=translate(batch)
         for src,t in zip(batch,result):
-            if not t or nums(src)!=nums(t):
+            if not faithful(src,t):
                 # Translate separately around exact numerical references. This
                 # preserves regulation identifiers, values, ranges and quantities.
                 pieces=re.split("("+NUM.pattern+")",src)
@@ -41,7 +54,7 @@ def main():
                     if j%2 or not re.search(r"[A-Za-zÁÉÍÓÚÑáéíóúñ]",x):parts.append(x);continue
                     y=next(outs);parts.append((" " if x.startswith(" ") else "")+y.strip()+(" " if x.endswith(" ") else ""))
                 t="".join(parts).strip()
-            if not t or nums(src)!=nums(t):raise RuntimeError("Numerical fidelity check failed: "+repr(src)+" -> "+repr(t))
+            if not faithful(src,t):raise RuntimeError("Numerical fidelity check failed: "+repr(src)+" -> "+repr(t))
             cache[src]=t
         a.out.parent.mkdir(parents=True,exist_ok=True);a.out.write_text(json.dumps(cache,ensure_ascii=False,indent=1))
         print(a.lang,min(i+32,len(pending)),"/",len(pending),flush=True)
