@@ -1,0 +1,75 @@
+name: Build and validate multilingual CarnetListo
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/localize.yml'
+      - 'carnetlisto-fuente/**'
+permissions:
+  contents: read
+concurrency:
+  group: carnetlisto-localization
+  cancel-in-progress: true
+jobs:
+  translate:
+    name: Localize ${{ matrix.lang }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        lang: [en, de, fr, nl, sv, no, da, fi, ja]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: python -m pip install --disable-pip-version-check lxml==5.4.0 ctranslate2==4.6.0 sentencepiece==0.2.0 huggingface-hub==0.32.4
+      - name: Extract source corpus
+        run: |
+          python carnetlisto-fuente/build.py --mode prod --domain https://carnetlisto.pages.dev --out /tmp/carnetlisto-source --ads-client ca-pub-2189538164956745
+          python carnetlisto-fuente/tools/localize.py extract --root /tmp/carnetlisto-source --output /tmp/segments.json
+      - name: Translate
+        env:
+          HF_HUB_DISABLE_XET: '1'
+        run: python carnetlisto-fuente/tools/translate.py --segments /tmp/segments.json --lang ${{ matrix.lang }} --out translations/${{ matrix.lang }}.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: translation-${{ matrix.lang }}
+          path: translations/${{ matrix.lang }}.json
+          retention-days: 7
+  assemble:
+    needs: translate
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: python -m pip install lxml==5.4.0
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: translation-*
+          path: carnetlisto-fuente/translations
+          merge-multiple: true
+      - name: Assemble and validate all ten languages
+        run: |
+          python carnetlisto-fuente/build.py --mode prod --domain https://carnetlisto.pages.dev --out carnetlisto --ads-client ca-pub-2189538164956745
+          python carnetlisto-fuente/tools/localize.py build --root carnetlisto --dicts carnetlisto-fuente/translations
+          python carnetlisto-fuente/tools/validate.py --root carnetlisto --all-languages
+      - uses: actions/upload-artifact@v4
+        with:
+          name: multilingual-site
+          path: carnetlisto/
+          retention-days: 7

@@ -14,6 +14,7 @@ import re
 from preguntas import BLOCKS, Q, VERIFIED
 from guias import GUIDES, BY_SLUG
 from catalogo import COUNTRIES, SCOPE_OF_SRC, SCOPE_LABEL, CERT_INFO
+from blog import ARTICLES
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--mode", choices=["prod", "preview"], default="prod")
@@ -104,7 +105,7 @@ def TEST(h=""):
 
 def PH(t):
     if OWNER.get(t):
-        return e(OWNER[t])
+        return ('<a href="mailto:%s">%s</a>' % (e(OWNER[t]), e(OWNER[t]))) if t == "EMAIL DE CONTACTO" else e(OWNER[t])
     return '<span class="ph-field">[%s]</span>' % e(t)
 
 DICT = {}
@@ -128,7 +129,7 @@ ICON = ('<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64
 MOON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg>'
 MENU = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>'
 
-NAV = [("cap", "CAP"), ("rebt", "REBT"), ("cdl", "CDL"), ("permiso-b", "Permiso B"), ("guias", "Guías"), ("calculadora-pausas", "Pausas"), ("progreso", "Mi disco")]
+NAV = [("cap", "CAP"), ("rebt", "REBT"), ("cdl", "CDL"), ("permiso-b", "Permiso B"), ("guias", "Guías"), ("blog", "Blog"), ("calculadora-pausas", "Pausas"), ("progreso", "Mi disco")]
 PAGES = {}  # nombre -> html
 
 def page(name, title, desc, body, scripts=("app",), noindex=False, current=None, full_title=None, ld=None, scope=None):
@@ -141,8 +142,8 @@ def page(name, title, desc, body, scripts=("app",), noindex=False, current=None,
     nav = "".join('<a href="%s"%s%s>%s</a>' % (U(n), ' aria-current="page"' if n == current else "",  ' data-cert="%s"' % PAGE_CERT.get(n, n) if PAGE_CERT.get(n, n) in CERTS else "", t) for n, t in NAV)
     foot_cols = (
         '<div><h3>Practicar</h3><ul><li><a href="%s">Test del CAP</a></li><li><a href="%s">Test del REBT</a></li><li><a href="%s">Test del CDL (EE. UU.)</a></li><li><a href="%s">Test del permiso B</a></li><li><a href="%s">Calculadora de pausas</a></li><li><a href="%s">Mi disco de dominio</a></li><li><a href="%s">Mis perfiles</a></li></ul></div>'
-        '<div><h3>Recursos</h3><ul><li><a href="%s">Guías ilustradas</a></li><li><a href="%s">Normativa y fuentes</a></li><li><a href="%s">Convocatorias</a></li><li><a href="%s">Qué cubrimos en cada país</a></li><li><a href="%s">Cómo hacemos las preguntas</a></li></ul></div>'
-        '<div><h3>Legal</h3><ul><li><a href="%s">Aviso legal</a></li><li><a href="%s">Privacidad</a></li><li><a href="%s">Cookies</a></li><li><a href="%s">Contacto</a></li><li><button class="linkbtn" id="ad-prefs" hidden>Preferencias de publicidad</button></li></ul></div>'
+        '<div><h3>Recursos</h3><ul><li><a href="/blog">Blog</a></li><li><a href="/sobre-nosotros">Sobre nosotros</a></li><li><a href="%s">Guías ilustradas</a></li><li><a href="%s">Normativa y fuentes</a></li><li><a href="%s">Convocatorias</a></li><li><a href="%s">Qué cubrimos en cada país</a></li><li><a href="%s">Cómo hacemos las preguntas</a></li></ul></div>'
+        '<div><h3>Legal</h3><ul><li><a href="/terminos">Términos de uso</a></li><li><a href="/descargo">Descargo de responsabilidad</a></li><li><a href="%s">Aviso legal</a></li><li><a href="%s">Privacidad</a></li><li><a href="%s">Cookies</a></li><li><a href="%s">Contacto</a></li><li><button class="linkbtn" id="ad-prefs" hidden>Preferencias de publicidad</button></li></ul></div>'
     ) % (U("cap"), U("rebt"), U("cdl"), U("permiso-b"), U("calculadora-pausas"), U("progreso"), U("perfil"), U("guias"), U("normativa"), U("convocatorias"), U("paises"), U("metodologia"),
          U("aviso-legal"), U("privacidad"), U("cookies"), U("contacto"))
     js = ('<script src="%s"></script><script src="%s"></script><script src="%s"></script>' % (AV("config/config.js"), AV("config/ads-config.js"), AV("js/preguntas.js")))
@@ -156,6 +157,7 @@ def page(name, title, desc, body, scripts=("app",), noindex=False, current=None,
 <meta name="description" content="%(desc)s">
 %(robots)s%(canon)s
 <meta name="theme-color" content="#FFC400">
+<meta name="google-adsense-account" content="ca-pub-2189538164956745">
 <meta property="og:type" content="website"><meta property="og:site_name" content="CarnetListo"><meta property="og:locale" content="es_ES">
 <meta property="og:title" content="%(ttl)s"><meta property="og:description" content="%(desc)s">%(og)s
 <link rel="icon" href="%(fav)s" type="image/svg+xml">%(pwa)s
@@ -670,7 +672,7 @@ PAGES["metodologia"] = page("metodologia", "Cómo hacemos y revisamos las pregun
 </div></section>""" % dict(home=U("index"), nq=NQ, nb=len(BLOCKS), norm=U("normativa"), ver=e(VERIFIED), con=U("contacto")))
 
 # ------------------------------------------------------------------ legales
-DRAFT = ('' if all(OWNER.values()) else '<!-- QUITAR AL PUBLICAR --><div class="note warn"><strong>Borrador.</strong> Completa los campos amarillos y revisa este texto con un profesional antes de publicar el sitio. Después, elimina este aviso.</div>')
+DRAFT = ('' if all(OWNER.values()) else '<!-- QUITAR AL PUBLICAR --><div class="note warn"><strong>Borrador.</strong> Información del titular pendiente de completar. Para dudas y solicitudes, utiliza el contacto indicado.</div>')
 PAGES["contacto"] = page("contacto", "Contacto", "Contacto de CarnetListo para dudas, errores en preguntas y sugerencias.", """
 <section class="band tight"><div class="wrap">
 <h1>Contacto</h1>
@@ -715,7 +717,7 @@ PAGES["privacidad"] = page("privacidad", "Política de privacidad", "Qué datos 
 </ul>
 <p>No hay cuentas de usuario ni formularios con datos personales. Los perfiles son locales y no se sincronizan entre dispositivos.</p>
 <h2>Publicidad</h2>
-<p>Cuando el sitio muestre anuncios de Google AdSense, Google y sus socios podrán usar cookies o identificadores para mostrar y medir anuncios. En el Espacio Económico Europeo, el Reino Unido y Suiza se te pedirá tu consentimiento antes, y podrás cambiarlo desde «Preferencias de publicidad», en el pie de página. Más información en <a href="https://policies.google.com/technologies/partner-sites" rel="noopener" target="_blank">cómo usa Google la información de sitios que usan sus servicios</a>.</p>
+<p>Cuando el sitio muestre anuncios de Google AdSense, Google y sus socios podrán usar cookies o identificadores para mostrar y medir anuncios. En el Espacio Económico Europeo, el Reino Unido y Suiza se gestionarán las preferencias mediante una plataforma de consentimiento certificada por Google, y podrás cambiarlo desde «Preferencias de publicidad», en el pie de página. Más información en <a href="https://policies.google.com/technologies/partner-sites" rel="noopener" target="_blank">cómo usa Google la información de sitios que usan sus servicios</a>.</p>
 <h2>Tus derechos</h2>
 <p>Puedes ejercer los derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo a %(m)s. Si consideras que no tratamos tus datos correctamente, puedes reclamar ante la Agencia Española de Protección de Datos (<a href="https://www.aepd.es" rel="noopener" target="_blank">aepd.es</a>).</p>
 <h2>Cambios</h2>
@@ -737,7 +739,7 @@ PAGES["cookies"] = page("cookies", "Política de cookies", "Qué almacenamiento 
 </tbody></table>
 <p>Son datos necesarios para el funcionamiento que pides. Puedes borrarlos en cualquier momento desde los ajustes de tu navegador o desde «Mi disco de dominio» y «Mis perfiles».</p>
 <h2>Cookies de terceros</h2>
-<p>Mientras no haya publicidad activada, no se instalan cookies de terceros. Cuando se active Google AdSense, Google y sus socios podrán usar cookies para mostrar y medir anuncios. En el EEE, el Reino Unido y Suiza, solo después de que aceptes. Podrás cambiar tu elección desde «Preferencias de publicidad», en el pie de página.</p>
+<p>Mientras no haya publicidad activada, CarnetListo no solicita cookies publicitarias de terceros. Cuando se active Google AdSense, Google y sus socios podrán usar cookies para mostrar y medir anuncios. En el EEE, el Reino Unido y Suiza, según las opciones de consentimiento disponibles mediante una plataforma certificada. Podrás cambiar tu elección desde «Preferencias de publicidad», en el pie de página.</p>
 </div></section>""" % dict(d=DRAFT))
 
 PAGES["404"] = page("404", "Página no encontrada", "Esta página no existe.", """
@@ -746,6 +748,26 @@ PAGES["404"] = page("404", "Página no encontrada", "Esta página no existe.", "
 <p class="lead">Puede que el enlace esté roto o que la página se haya movido.</p>
 <div class="btns"><a class="btn" href="%(h)s">Ir al inicio</a><a class="btn ghost" href="%(c)s">Test del CAP</a><a class="btn ghost" href="%(r)s">Test del REBT</a></div>
 </div></section>""" % dict(h=U("index"), c=U("cap"), r=U("rebt")), noindex=True)
+
+
+# Editorial and transparency pages
+def article_card(a):
+    slug, title, desc, sections, target = a
+    return '<article class="blog-card"><span class="blog-kicker">Aprender mejor</span><h2><a href="%s">%s</a></h2><p>%s</p><a class="blog-link" href="%s">Leer artículo →</a></article>' % (U(slug), e(title), e(desc), U(slug))
+blog_cards = ''.join(article_card(a) for a in ARTICLES)
+PAGES["blog"] = page("blog","Blog de CarnetListo: estudiar, practicar y repasar","Artículos originales para preparar exámenes, aprender con fuentes oficiales y mejorar tus sesiones de estudio.",
+    '<section class="band"><div class="wrap"><p class="blog-kicker">Recursos de estudio</p><h1>Blog de CarnetListo</h1><p class="lead">Consejos prácticos de estudio y preparación para usar los tests de forma eficaz.</p><div class="blog-grid">%s</div></div></section>' % blog_cards,current="blog")
+for slug,title,desc,sections,target in ARTICLES:
+    body = '<section class="band"><div class="wrap article"><p class="crumbs"><a href="%s">Blog</a> / %s</p><h1>%s</h1><p class="lead">%s</p><p class="small">Equipo editorial de CarnetListo · %s</p>' % (U("blog"),e(title),e(title),e(desc),e(VERIFIED))
+    body += ''.join('<h2>%s</h2><p>%s</p>'%(e(h),e(t)) for h,t in sections)
+    body += '<div class="note"><strong>Importante:</strong> Este contenido es educativo. Comprueba las fuentes oficiales y vigentes antes de tomar decisiones profesionales.</div><div class="btns"><a class="btn" href="%s">Practicar ahora</a><a class="btn ghost" href="%s">Más artículos</a></div></div></section>'%(U(target),U("blog"))
+    PAGES[slug] = page(slug,title,desc,body,current="blog",ld=[{"@context":"https://schema.org","@type":"Article","headline":title,"description":desc,"author":{"@type":"Organization","name":"CarnetListo"},"mainEntityOfPage":url_of(slug)}])
+PAGES["sobre-nosotros"] = page("sobre-nosotros","Sobre CarnetListo","Conoce la finalidad educativa, fuentes y metodología de CarnetListo.",
+    '<section class="band"><div class="wrap article"><h1>Sobre CarnetListo</h1><p class="lead">Un proyecto independiente que ayuda a preparar certificaciones y permisos con preguntas originales y explicaciones basadas en fuentes.</p><h2>Nuestra misión</h2><p>Queremos que estudiar sea más accesible y que cada respuesta tenga un motivo. Ofrecemos herramientas gratuitas para organizar el repaso y localizar las normas que sustentan el contenido.</p><h2>Cómo trabajamos</h2><p>Identificamos el ámbito de cada pregunta, redactamos opciones originales y citamos la fuente correspondiente. El banco sigue en desarrollo y puede contener errores. Las traducciones no cambian la jurisdicción ni sustituyen el texto original de la norma.</p><h2>Independencia</h2><p>No somos una autoescuela, un organismo examinador ni un centro acreditado de formación. No garantizamos aprobar el examen. Consulta las convocatorias y requisitos oficiales.</p><p><a href="/metodologia">Metodología editorial</a> · <a href="/contacto">Contacto</a></p></div></section>')
+PAGES["terminos"] = page("terminos","Términos de uso","Condiciones de uso de los tests y herramientas de CarnetListo.",
+    '<section class="band"><div class="wrap article"><h1>Términos de uso</h1><h2>Uso del sitio</h2><p>Las herramientas se ofrecen para práctica y aprendizaje. No reproduzcas el banco de preguntas con fines comerciales sin autorización ni realices usos que perjudiquen la disponibilidad del servicio.</p><h2>Progreso local</h2><p>Los perfiles y resultados se conservan en tu navegador. Puedes exportar una copia. No podemos recuperar datos cuando se han eliminado del dispositivo.</p><h2>Contenido y cambios</h2><p>Podemos corregir o actualizar el contenido. Comprueba siempre las referencias oficiales y las condiciones de tu examen. Las traducciones tienen carácter informativo.</p><h2>Publicidad</h2><p>El sitio puede financiarse con anuncios. Los anuncios no implican recomendación de sus productos. Consulta la política de privacidad y cookies.</p><p><a href="/aviso-legal">Aviso legal</a> · <a href="/privacidad">Privacidad</a> · <a href="/contacto">Contacto</a></p></div></section>')
+PAGES["descargo"] = page("descargo","Descargo de responsabilidad","Límites y carácter educativo de las preguntas y calculadoras.",
+    '<section class="band"><div class="wrap article"><h1>Descargo de responsabilidad</h1><p class="lead">CarnetListo es un recurso educativo independiente, no una fuente oficial de normativa ni asesoramiento profesional.</p><p>Las preguntas, guías y calculadoras sirven para aprender y practicar. No sustituyen la normativa vigente, los programas oficiales de examen, la formación obligatoria ni el asesoramiento de un profesional cualificado.</p><p>Al utilizar un cálculo o una traducción, comprueba las condiciones, las unidades y el ámbito territorial. En caso de discrepancia prevalece el texto oficial vigente. No se garantiza un resultado en el examen.</p><p>Comunica cualquier error con el enlace y la referencia oficial en <a href="/contacto">Contacto</a>.</p></div></section>')
 
 # ------------------------------------------------------------------ escribir
 if os.path.exists(OUT):
@@ -771,7 +793,7 @@ if args.ads_client:
 
 if PROD:
     pub = args.ads_client.replace("ca-", "") if args.ads_client else "pub-0000000000000000"
-    w("ads.txt", "# Cuando tengas tu cuenta de AdSense, sustituye esta línea por la tuya y quita la almohadilla:\n# google.com, %s, DIRECT, f08c47fec0942fa0\n" % pub)
+    w("ads.txt", ("google.com, %s, DIRECT, f08c47fec0942fa0\n" % pub) if args.ads_client else "# Añade el identificador de editor antes de solicitar monetización.\n")
     w("robots.txt", "User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n" % DOMAIN)
     sm = [n for n in PAGES if n not in ("404", "test", "progreso", "perfil")]
     w("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
