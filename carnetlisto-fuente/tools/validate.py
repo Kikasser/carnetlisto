@@ -37,6 +37,33 @@ def main():
                 path=r/up
                 if not path.exists() and not (r/(up+".html")).exists() and not (path/"index.html").exists():raise AssertionError((lang,name,url))
             urls[DOMAIN+route(name,lang)]=doc.xpath('//meta[@name="robots"]/@content')
+    if (r/"drive").exists():
+        import sys
+        sys.path.insert(0,str(Path(__file__).resolve().parent.parent/"international"))
+        import build_portal as portal
+        expected=0
+        for lang in active:
+            for market,(_,_,questions) in portal.MARKETS.items():
+                path=r/portal.url(lang,market).strip("/")/"index.html"
+                doc=html.parse(str(path))
+                assert doc.getroot().get("lang")==lang
+                assert doc.xpath('//link[@rel="canonical"]/@href')==[DOMAIN+portal.url(lang,market)]
+                alts={x.get("hreflang"):x.get("href") for x in doc.xpath('//link[@rel="alternate"]')}
+                assert alts=={x:DOMAIN+portal.url("es" if x=="x-default" else x,market) for x in active+["x-default"]}
+                assert len(doc.xpath('//select[@id="site-language"]/option'))==10
+                assert len(doc.xpath('//select[@id="jurisdiction"]/option'))==12
+                records=json.loads(doc.xpath('//script[@id="quiz-data"]/text()')[0])["questions"]
+                assert len(records)==len(questions)
+                for q,raw in zip(records,questions):
+                    assert q["correct"]==portal.txt(lang,raw[1]) and q["source"]==raw[4]
+                    assert len(q["options"])==len(set(q["options"])) and q["correct"] in q["options"]
+                    assert q["source"].startswith("https://") and q["prompt"]!=q["kind"]
+                for v in ("car","moto","truck","bus"):
+                    assert any(q["vehicle"]=="all" or v in q["vehicle"].split(",") for q in records)
+                urls[DOMAIN+portal.url(lang,market)]=[]
+                expected+=1
+        subprocess.run(["node","--check",str(r/"international/portal.js")],check=True)
+        print("PASS international:",expected,"country pages;",sum(len(v[2]) for v in portal.MARKETS.values()),"questions per complete locale")
     tree=etree.parse(str(r/"sitemap.xml"))
     for loc in tree.xpath('//*[local-name()="loc"]/text()'):
         assert loc in urls and not any("noindex" in x for x in urls[loc]),loc

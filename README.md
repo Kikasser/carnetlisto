@@ -108,3 +108,9 @@ Edita `preguntas.py` con la función `q(bloque, enunciado, correcta, [3 incorrec
 - Diez idiomas estáticos, sin servicios de traducción por visita. Los diccionarios se conservan en `carnetlisto-fuente/translations`; la raíz en español no cambia de URL.
 - Para regenerar: `python carnetlisto-fuente/build.py --mode prod --domain https://carnetlisto.pages.dev --out carnetlisto --ads-client ca-pub-2189538164956745`, después `python carnetlisto-fuente/tools/localize.py build --root carnetlisto --dicts carnetlisto-fuente/translations` y `python carnetlisto-fuente/tools/validate.py --root carnetlisto --all-languages`.
 - Los diccionarios son traducciones automáticas con correcciones editoriales de términos e interfaz y comprobaciones estructurales. No equivalen a una revisión jurídica por especialista de cada país. La normativa original enlazada prevalece. El flujo de generación de borradores es manual y no publica.
+
+## CarnetListo Global Drive
+
+La portada es un selector independiente de legislación e idioma (11 jurisdicciones, 10 idiomas). Las páginas de cada país se generan estáticamente con preguntas y sus fuentes oficiales en `carnetlisto-fuente/international/data.py` y `strings.tsv`. California y Gran Bretaña tienen cobertura regional explícita. No son exámenes oficiales completos. El banco previo sigue en `/legacy` y las URLs anteriores siguen activas; el REBT queda como certificación técnica separada.
+
+Tras regenerar el sitio y localizarlo, ejecutar `python carnetlisto-fuente/international/build_portal.py --root carnetlisto` antes de validar.

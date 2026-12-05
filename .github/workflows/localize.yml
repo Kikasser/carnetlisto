@@ -63,6 +63,7 @@ jobs:
         run: |
           python carnetlisto-fuente/build.py --mode prod --domain https://carnetlisto.pages.dev --out carnetlisto --ads-client ca-pub-2189538164956745
           python carnetlisto-fuente/tools/localize.py build --root carnetlisto --dicts carnetlisto-fuente/translations
+          python carnetlisto-fuente/international/build_portal.py --root carnetlisto
           python carnetlisto-fuente/tools/validate.py --root carnetlisto --all-languages
       - uses: actions/upload-artifact@v4
         with:
