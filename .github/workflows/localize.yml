@@ -39,9 +39,10 @@ jobs:
           HF_HUB_DISABLE_XET: '1'
         run: python carnetlisto-fuente/tools/translate.py --segments /tmp/segments.json --lang ${{ matrix.lang }} --out translations/${{ matrix.lang }}.json
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: translation-${{ matrix.lang }}
-          path: translations/${{ matrix.lang }}.json
+          path: translations/*.json
           retention-days: 7
   assemble:
     needs: translate
