@@ -1,0 +1,8 @@
+# Catálogos oficiales revisados el 5 de diciembre de 2026
+
+| Mercado | Contenido localizado | Condiciones y decisión de publicación |
+|---|---|---|
+| Gran Bretaña | Preguntas de repaso DVSA y vídeos de percepción del peligro | La DVSA exige licencia para integrarlos en productos. Mantener preguntas originales hasta obtenerla. [Condiciones](https://www.gov.uk/guidance/make-and-sell-driving-theory-test-revision-products) |
+| Italia | Catálogos AM, A/B, superiores, CQC, CAP y revisión. El portal indica actualización el 30 de octubre de 2026. | La ficha identifica materiales y lenguas. Falta confirmar derechos de redistribución y traducción de cada fichero y de sus imágenes. [Catálogos](https://ilportaledellautomobilista.it/web/portale-automobilista/listati-quiz-patenti) |
+| Portugal | Preguntas para conductores y tractores, CAM, CMT, TVDE e instructores. Revisión cuando el IMT lo considere necesario. | El punto 5 prohíbe el uso lucrativo bajo las condiciones generales. Requiere autorización específica para publicar el catálogo en la web monetizada. [Catálogo](https://www.imt-ip.pt/condutores/obtencao/perguntas-de-exame/) · [Condiciones](https://www.imt-ip.pt/termos-de-utilizacao-e-responsabilidade/) |
+| Polonia | XLSX de julio de 2026 y archivos multimedia por separado. | El pie de página distingue texto CC BY-SA y audiovisual con condiciones no comerciales salvo indicación distinta. Hay una consulta parlamentaria sobre derechos de terceros. Verificar el alcance para el fichero, sus titulares y cada activo antes de redistribuir. [Catálogo](https://www.gov.pl/web/infrastruktura/jak-uzyskac-prawo-jazdy) · [Consulta](https://www.sejm.gov.pl/sejm10.nsf/InterpelacjaTresc.xsp?key=DSXHWR) |

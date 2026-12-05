@@ -1,0 +1,147 @@
+[
+  {
+    "id": "us-ny.ny_city",
+    "market": "us-ny",
+    "country": "US",
+    "jurisdiction": "us-ny",
+    "vehicles": "all",
+    "permit_codes": [
+      "D",
+      "M",
+      "CDL A / B",
+      "CDL + P"
+    ],
+    "exam": "knowledge-practice",
+    "topic": "signals",
+    "subtopic": "turn-on-red",
+    "difficulty": "basic",
+    "format": "true-false",
+    "prompt": "ny_city",
+    "translation_catalog": "strings.tsv",
+    "options": [
+      "no",
+      "yes"
+    ],
+    "answers": [
+      "no"
+    ],
+    "explanation": "why_ny_city",
+    "source_url": "https://dmv.ny.gov/new-york-state-drivers-manual-and-practice-tests/chapter-4-traffic-control",
+    "reference": "Ch. 4",
+    "reviewed": "2026-12-05",
+    "effective_from": null,
+    "currency": "current",
+    "origin": "original",
+    "license": "CarnetListo original",
+    "media": [],
+    "validation": "verified"
+  },
+  {
+    "id": "us-ny.ny_dark",
+    "market": "us-ny",
+    "country": "US",
+    "jurisdiction": "us-ny",
+    "vehicles": "all",
+    "permit_codes": [
+      "D",
+      "M",
+      "CDL A / B",
+      "CDL + P"
+    ],
+    "exam": "knowledge-practice",
+    "topic": "intersections",
+    "subtopic": "failed-signal",
+    "difficulty": "basic",
+    "format": "true-false",
+    "prompt": "ny_dark",
+    "translation_catalog": "strings.tsv",
+    "options": [
+      "yes",
+      "no"
+    ],
+    "answers": [
+      "yes"
+    ],
+    "explanation": "why_ny_dark",
+    "source_url": "https://dmv.ny.gov/new-york-state-drivers-manual-and-practice-tests/chapter-4-traffic-control",
+    "reference": "Ch. 4",
+    "reviewed": "2026-12-05",
+    "effective_from": null,
+    "currency": "current",
+    "origin": "original",
+    "license": "CarnetListo original",
+    "media": [],
+    "validation": "verified"
+  },
+  {
+    "id": "us-ny.ny_lane",
+    "market": "us-ny",
+    "country": "US",
+    "jurisdiction": "us-ny",
+    "vehicles": "all",
+    "permit_codes": [
+      "D",
+      "M",
+      "CDL A / B",
+      "CDL + P"
+    ],
+    "exam": "knowledge-practice",
+    "topic": "signals",
+    "subtopic": "lane-control",
+    "difficulty": "basic",
+    "format": "true-false",
+    "prompt": "ny_lane",
+    "translation_catalog": "strings.tsv",
+    "options": [
+      "no",
+      "yes"
+    ],
+    "answers": [
+      "no"
+    ],
+    "explanation": "why_ny_lane",
+    "source_url": "https://dmv.ny.gov/new-york-state-drivers-manual-and-practice-tests/chapter-4-traffic-control",
+    "reference": "Ch. 4",
+    "reviewed": "2026-12-05",
+    "effective_from": null,
+    "currency": "current",
+    "origin": "original",
+    "license": "CarnetListo original",
+    "media": [],
+    "validation": "verified"
+  },
+  {
+    "id": "us-ny.ny_school",
+    "market": "us-ny",
+    "country": "US",
+    "jurisdiction": "us-ny",
+    "vehicles": "bus",
+    "permit_codes": [
+      "CDL + P"
+    ],
+    "exam": "knowledge-practice",
+    "topic": "school-transport",
+    "subtopic": "occupied-school-bus",
+    "difficulty": "basic",
+    "format": "true-false",
+    "prompt": "ny_school",
+    "translation_catalog": "strings.tsv",
+    "options": [
+      "no",
+      "yes"
+    ],
+    "answers": [
+      "no"
+    ],
+    "explanation": "why_ny_school",
+    "source_url": "https://dmv.ny.gov/new-york-state-drivers-manual-and-practice-tests/chapter-4-traffic-control",
+    "reference": "Ch. 4",
+    "reviewed": "2026-12-05",
+    "effective_from": null,
+    "currency": "current",
+    "origin": "original",
+    "license": "CarnetListo original",
+    "media": [],
+    "validation": "verified"
+  }
+]

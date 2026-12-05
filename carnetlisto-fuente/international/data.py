@@ -74,3 +74,13 @@ PERMITS={
  'us-ca':{'car':'C','moto':'M1','truck':'CDL A / B','bus':'CDL + P'},
  'ja':{'car':'普通','moto':'普通二輪 / 大型二輪','truck':'中型 / 大型','bus':'第二種'},
 }
+
+from bank_records import load_banks
+REVIEWED_BANKS = load_banks()
+MARKETS['us-ny'] = ('US', 'New York State DMV', REVIEWED_BANKS['us-ny'])
+PERMITS['us-ny'] = {'car': 'D', 'moto': 'M', 'truck': 'CDL A / B', 'bus': 'CDL + P'}
+# Market codes identify routes; jurisdiction counts are separate from country counts.
+MARKETS['ca-on'] = ('CA', 'Ontario Ministry of Transportation', REVIEWED_BANKS['ca-on'])
+PERMITS['ca-on'] = {'car': 'G1'}
+PRIORITY = ['us-ca', 'us-ny', 'gb', 'de', 'ca-on', 'es', 'fr']
+MARKETS = {key: MARKETS[key] for key in dict.fromkeys([*PRIORITY, *MARKETS])}

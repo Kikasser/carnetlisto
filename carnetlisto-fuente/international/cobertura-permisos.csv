@@ -1,0 +1,54 @@
+país,jurisdicción,permiso (filtro actual),oficiales autorizadas,originales verificadas en esta entrega,registros previos pendientes de revalidación,registros publicados por territorio,temas (identificadores),idiomas del portal,fecha de revisión en esta entrega,estado
+US,us-ca,C,0,0,8,8,stop ped us_4way us_emergency police safe_speed us_signal us_moto_gap,es en de fr nl sv no da fi ja ru,,Práctica parcial
+US,us-ca,M1,0,0,9,9,stop ped us_4way us_emergency police safe_speed us_moto us_signal us_moto_gap,es en de fr nl sv no da fi ja ru,,Práctica parcial
+US,us-ca,CDL A / B,0,0,10,10,stop ped us_4way us_emergency police safe_speed us_truck us_signal us_moto_gap us_train,es en de fr nl sv no da fi ja ru,,Práctica parcial
+US,us-ca,CDL + P,0,0,10,10,stop ped us_4way us_emergency police safe_speed us_bus us_signal us_moto_gap us_school,es en de fr nl sv no da fi ja ru,,Práctica parcial
+US,us-ny,D,0,3,0,3,ny_city ny_dark ny_lane,es en de fr nl sv no da fi ja ru,2026-12-05,Práctica parcial
+US,us-ny,M,0,3,0,3,ny_city ny_dark ny_lane,es en de fr nl sv no da fi ja ru,2026-12-05,Práctica parcial
+US,us-ny,CDL A / B,0,3,0,3,ny_city ny_dark ny_lane,es en de fr nl sv no da fi ja ru,2026-12-05,Práctica parcial
+US,us-ny,CDL + P,0,4,0,4,ny_city ny_dark ny_lane ny_school,es en de fr nl sv no da fi ja ru,2026-12-05,Práctica parcial
+GB,gb,B,0,0,7,7,license_car safe_speed gap wet_gap gb_round belt gb_wet,es en de fr nl sv no da fi ja ru,,Práctica parcial
+GB,gb,A,0,0,6,6,license_moto safe_speed wet_gap gb_round belt gb_wet,es en de fr nl sv no da fi ja ru,,Práctica parcial
+GB,gb,C,0,0,7,7,license_truck safe_speed wet_gap gb_round belt gb_wet gb_tunnel,es en de fr nl sv no da fi ja ru,,Práctica parcial
+GB,gb,D,0,0,7,7,license_bus safe_speed wet_gap gb_round belt gb_wet gb_tunnel,es en de fr nl sv no da fi ja ru,,Práctica parcial
+DE,de,B,0,0,7,7,license_car safe_speed fog50 round_in right_priority belt de_round_signal,es en de fr nl sv no da fi ja ru,,Práctica parcial
+DE,de,A,0,0,8,8,license_moto safe_speed fog50 round_in right_priority belt helmet de_round_signal,es en de fr nl sv no da fi ja ru,,Práctica parcial
+DE,de,C,0,0,7,7,license_truck safe_speed fog50 round_in right_priority belt de_round_signal,es en de fr nl sv no da fi ja ru,,Práctica parcial
+DE,de,D,0,0,7,7,license_bus safe_speed fog50 round_in right_priority belt de_round_signal,es en de fr nl sv no da fi ja ru,,Práctica parcial
+CA,ca-on,G1,0,2,0,2,on_night on_alcohol,es en de fr nl sv no da fi ja ru,2026-12-05,Práctica parcial
+ES,es,B,0,0,4,4,license_car belt round_in right_priority,es en de fr nl sv no da fi ja ru,,Práctica parcial
+ES,es,A,0,0,5,5,license_moto belt helmet round_in right_priority,es en de fr nl sv no da fi ja ru,,Práctica parcial
+ES,es,C,0,0,4,4,license_truck belt round_in right_priority,es en de fr nl sv no da fi ja ru,,Práctica parcial
+ES,es,D,0,0,4,4,license_bus belt round_in right_priority,es en de fr nl sv no da fi ja ru,,Práctica parcial
+FR,fr,B,0,0,7,7,license_car urban rain_motorway fog50 phone ped fr_dual_rain,es en de fr nl sv no da fi ja ru,,Práctica parcial
+FR,fr,A,0,0,3,3,license_moto phone ped,es en de fr nl sv no da fi ja ru,,Práctica parcial
+FR,fr,C,0,0,3,3,license_truck phone ped,es en de fr nl sv no da fi ja ru,,Práctica parcial
+FR,fr,D,0,0,3,3,license_bus phone ped,es en de fr nl sv no da fi ja ru,,Práctica parcial
+NL,nl,B,0,0,4,4,license_car phone signal_priority lower_sign,es en de fr nl sv no da fi ja ru,,Práctica parcial
+NL,nl,A,0,0,4,4,license_moto phone signal_priority lower_sign,es en de fr nl sv no da fi ja ru,,Práctica parcial
+NL,nl,C,0,0,4,4,license_truck phone signal_priority lower_sign,es en de fr nl sv no da fi ja ru,,Práctica parcial
+NL,nl,D,0,0,4,4,license_bus phone signal_priority lower_sign,es en de fr nl sv no da fi ja ru,,Práctica parcial
+SE,sv,B,0,0,4,4,license_car winter_light winter_trailer winter_mix,es en de fr nl sv no da fi ja ru,,Práctica parcial
+SE,sv,A,0,0,1,1,license_moto,es en de fr nl sv no da fi ja ru,,Práctica parcial
+SE,sv,C,0,0,3,3,license_truck winter_heavy winter_mix,es en de fr nl sv no da fi ja ru,,Práctica parcial
+SE,sv,D,0,0,3,3,license_bus winter_heavy winter_mix,es en de fr nl sv no da fi ja ru,,Práctica parcial
+NO,no-country,B,0,0,7,7,license_car urban rural safe_speed tunnel convoy belt,es en de fr nl sv no da fi ja ru,,Práctica parcial
+NO,no-country,A,0,0,5,5,license_moto safe_speed tunnel convoy belt,es en de fr nl sv no da fi ja ru,,Práctica parcial
+NO,no-country,C,0,0,5,5,license_truck safe_speed tunnel convoy belt,es en de fr nl sv no da fi ja ru,,Práctica parcial
+NO,no-country,D,0,0,5,5,license_bus safe_speed tunnel convoy belt,es en de fr nl sv no da fi ja ru,,Práctica parcial
+DK,da,B,0,0,5,5,license_car urban rural motorway_dk safe_speed,es en de fr nl sv no da fi ja ru,,Práctica parcial
+DK,da,A,0,0,2,2,license_moto safe_speed,es en de fr nl sv no da fi ja ru,,Práctica parcial
+DK,da,C,0,0,2,2,license_truck safe_speed,es en de fr nl sv no da fi ja ru,,Práctica parcial
+DK,da,D,0,0,2,2,license_bus safe_speed,es en de fr nl sv no da fi ja ru,,Práctica parcial
+FI,fi,B,0,0,7,7,license_car urban rural safe_speed police signal_priority belt,es en de fr nl sv no da fi ja ru,,Práctica parcial
+FI,fi,A,0,0,5,5,license_moto safe_speed police signal_priority belt,es en de fr nl sv no da fi ja ru,,Práctica parcial
+FI,fi,C,0,0,6,6,license_truck safe_speed load police signal_priority belt,es en de fr nl sv no da fi ja ru,,Práctica parcial
+FI,fi,D,0,0,5,5,license_bus safe_speed police signal_priority belt,es en de fr nl sv no da fi ja ru,,Práctica parcial
+JP,ja,普通,0,0,7,7,left rail ped phone stop jp_car turn_right_jp,es en de fr nl sv no da fi ja ru,,Práctica parcial
+JP,ja,普通二輪 / 大型二輪,0,0,7,7,left rail ped phone stop jp_moto turn_right_jp,es en de fr nl sv no da fi ja ru,,Práctica parcial
+JP,ja,中型 / 大型,0,0,7,7,left rail ped phone stop jp_truck turn_right_jp,es en de fr nl sv no da fi ja ru,,Práctica parcial
+JP,ja,第二種,0,0,7,7,left rail ped phone stop jp_bus turn_right_jp,es en de fr nl sv no da fi ja ru,,Práctica parcial
+RU,ru,B,0,0,11,11,license_car urban rural ru_motorway ru_yard belt phone right_priority ped police ru_lights,es en de fr nl sv no da fi ja ru,,Práctica parcial
+RU,ru,A,0,0,9,9,ru_moto ru_yard belt helmet phone right_priority ped police ru_lights,es en de fr nl sv no da fi ja ru,,Práctica parcial
+RU,ru,C,0,0,9,9,license_truck ru_yard belt phone right_priority ped police ru_lights load,es en de fr nl sv no da fi ja ru,,Práctica parcial
+RU,ru,D,0,0,8,8,license_bus ru_yard belt phone right_priority ped police ru_lights,es en de fr nl sv no da fi ja ru,,Práctica parcial

@@ -1,0 +1,72 @@
+[
+  {
+    "id": "ca-on.on_night",
+    "market": "ca-on",
+    "country": "CA",
+    "jurisdiction": "ca-on",
+    "vehicles": "car",
+    "permit_codes": [
+      "G1"
+    ],
+    "exam": "knowledge-practice",
+    "topic": "licensing",
+    "subtopic": "learner-curfew",
+    "difficulty": "basic",
+    "format": "true-false",
+    "prompt": "on_night",
+    "translation_catalog": "strings.tsv",
+    "options": [
+      "no",
+      "yes"
+    ],
+    "answers": [
+      "no"
+    ],
+    "explanation": "why_on_night",
+    "source_url": "https://www.ontario.ca/page/get-g-drivers-licence-new-drivers",
+    "reference": "G1",
+    "reviewed": "2026-12-05",
+    "effective_from": null,
+    "currency": "current",
+    "origin": "original",
+    "license": "CarnetListo original",
+    "media": [],
+    "validation": "verified"
+  },
+  {
+    "id": "ca-on.on_alcohol",
+    "market": "ca-on",
+    "country": "CA",
+    "jurisdiction": "ca-on",
+    "vehicles": "car",
+    "permit_codes": [
+      "G1"
+    ],
+    "exam": "knowledge-practice",
+    "topic": "impairment",
+    "subtopic": "learner-blood-alcohol",
+    "difficulty": "basic",
+    "format": "single",
+    "prompt": "on_alcohol",
+    "translation_catalog": "strings.tsv",
+    "options": [
+      "0",
+      "0.02",
+      "0.05",
+      "0.08"
+    ],
+    "answers": [
+      "0"
+    ],
+    "explanation": "why_on_alcohol",
+    "source_url": "https://www.ontario.ca/page/get-g-drivers-licence-new-drivers",
+    "reference": "G1",
+    "reviewed": "2026-12-05",
+    "effective_from": null,
+    "currency": "current",
+    "origin": "original",
+    "license": "CarnetListo original",
+    "media": [],
+    "validation": "verified"
+  }
+]
