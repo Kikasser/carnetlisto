@@ -1,0 +1,2 @@
+# Cuando tengas tu cuenta de AdSense, sustituye esta línea por la tuya y quita la almohadilla:
+# google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0

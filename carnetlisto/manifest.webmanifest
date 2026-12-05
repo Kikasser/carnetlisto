@@ -1,0 +1,25 @@
+{
+ "name": "CarnetListo",
+ "short_name": "CarnetListo",
+ "description": "Tests del CAP y del REBT con la norma delante",
+ "lang": "es",
+ "start_url": "/",
+ "scope": "/",
+ "display": "standalone",
+ "background_color": "#F1F3F0",
+ "theme_color": "#FFC400",
+ "icons": [
+  {
+   "src": "/img/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any maskable"
+  },
+  {
+   "src": "/img/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}
