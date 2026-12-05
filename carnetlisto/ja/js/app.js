@@ -129,7 +129,7 @@
     setExam: function (v) { CL.ls.set(K("cl_exam"), v); },
     line: function () {
       var n = CL.days.count(), g = CL.days.goal(), st = CL.days.streak();
-      return "今日も持って " + n + " から " + g + " 問" + (st ? " ・連続 " + st + (st === 1 ? " 日々" : " 日々") : "");
+      return "本日： " + n + " から " + g + " 問" + (st ? " ・連続 " + st + (st === 1 ? " 日々" : " 日々") : "");
     }
   };
   CL.errLink = function (q) { return ' · <a href="' + CL.u.contacto + "#error=" + q.id + "\">誤りを報告</a>"; };
@@ -384,7 +384,7 @@
     function calc() {
       var S = +$("#pe-s").value, p = S <= 16 ? S : S <= 35 ? 16 : S / 2;
       var why = S <= 16 ? "段階まで 16 mm² 段階と同じです。" : S <= 35 ? "段階の間で 16 そして、 35 mm², 16 mm²." : "より多くの段階で 35 mm² 段階の半分です。";
-      $("#pe-out").innerHTML = "<div class=\"res\"><b>保護ドライバー: " + fmt(p) + " mm²</b>" + why + "</div>";
+      $("#pe-out").innerHTML = "<div class=\"res\"><b>保護導体: " + fmt(p) + " mm²</b>" + why + "</div>";
     }
     f.addEventListener("input", calc); f.addEventListener("change", calc);
     calc();

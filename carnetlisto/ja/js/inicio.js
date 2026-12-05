@@ -28,11 +28,11 @@
     function chips() {
       return "<fieldset class=\"cfield\"><legend>あなたはどの国から勉強していますか?</legend><div class=\"cchips\">" + D.countries.map(function (c) {
         return '<label class="cchip' + (c.live ? "" : " soon") + '"><input type="radio" name="pais" value="' + c.code + '"' + (c.code === st.country ? " checked" : "") + '><span class="cc">' + esc(c.badge) + '</span><span class="cn">' + esc(c.name) + "</span></label>";
-      }).join("") + "</div><p class=\"small\" style=\"margin:10px 0 0\">テストはまだ、この国にはまだテストがありません。</p></fieldset>";
+      }).join("") + "</div><p class=\"small\" style=\"margin:10px 0 0\">破線の枠：その国に対応した問題はまだありません。</p></fieldset>";
     }
     function certStep() {
       var c = P.country(st.country);
-      if (!c) return "<p class=\"small\" style=\"margin:0\">あなたの国を選択し、あなたが実践できるカードを示します。</p>";
+      if (!c) return "<p class=\"small\" style=\"margin:0\">国を選択すると、練習できる免許・資格が表示されます。</p>";
       if (!c.live) {
         return "<div class=\"note\" style=\"margin:0 0 14px\"><strong>現在は以下のテストがありません " + esc(c.name) + ".</strong> 私たちは1つの国を追加するだけで、それぞれの質問を公式の規格と対立することができ、その規格はスペインではありません。</div>" +
           '<div class="btns" style="margin-top:0"><a class="btn" href="' + CL.u.contacto + "#pedir=" + c.code + "\">私のカードを要求する</a><button type=\"button\" class=\"btn ghost\" data-act=\"demo\">スペインでどのように働くか見てみましょう。</button></div>" +
