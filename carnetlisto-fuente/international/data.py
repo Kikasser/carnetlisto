@@ -49,3 +49,28 @@ MARKETS['us-ca'][2].extend([num('us_signal',100,[25,50,200],'https://www.dmv.ca.
 MARKETS['gb'][2].extend([num('gb_wet',2,[1,3,5],UK,'all','126'),num('gb_tunnel',4,[2,3,6],UK,'truck,bus','126')])
 MARKETS['de'][2].append(yn('de_round_signal',0,DE8,'all','§ 8(1a)'))
 MARKETS['fr'][2].append(num('fr_dual_rain',100,[80,90,110],FR,'car'))
+RU='https://www.consultant.ru/document/cons_doc_LAW_2709/'
+RUL='https://www.consultant.ru/document/cons_doc_LAW_8585/1e24735df982c4fb8bf865fe29270095749ba3bc/'
+MARKETS['ru']=('RU','ПДД РФ · 1090 · 196-ФЗ',[
+ num('license_car','B',['A','C','D'],RUL,'car','196-ФЗ, ст. 25'),
+ num('ru_moto','A',['B','C','D'],RUL,'moto','196-ФЗ, ст. 25'),
+ num('license_truck','C',['A','B','D'],RUL,'truck','196-ФЗ, ст. 25'),
+ num('license_bus','D',['A','B','C'],RUL,'bus','196-ФЗ, ст. 25'),
+ num('urban',60,[30,50,80],RU,'car','ПДД 10.2'),
+ num('rural',90,[60,80,110],RU,'car','ПДД 10.3'),
+ num('ru_motorway',110,[80,90,130],RU,'car','ПДД 10.3'),
+ num('ru_yard',20,[10,30,40],RU,'all','ПДД 10.2'),
+ yn('belt',1,RU,'all','ПДД 2.1.2'),
+ yn('helmet',1,RU,'moto','ПДД 2.1.2'),
+ yn('phone',0,RU,'all','ПДД 2.7'),
+ yn('right_priority',1,RU,'all','ПДД 13.11'),
+ yn('ped',1,RU,'all','ПДД 14.1'),
+ yn('police',1,RU,'all','ПДД 6.15'),
+ yn('ru_lights',1,RU,'all','ПДД 19.5'),
+ yn('load',1,RU,'truck','ПДД 23.2')
+])
+# Representative permits with available practice, not an exhaustive national licence directory.
+PERMITS={
+ 'us-ca':{'car':'C','moto':'M1','truck':'CDL A / B','bus':'CDL + P'},
+ 'ja':{'car':'普通','moto':'普通二輪 / 大型二輪','truck':'中型 / 大型','bus':'第二種'},
+}

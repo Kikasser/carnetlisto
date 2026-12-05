@@ -15,6 +15,9 @@ def main():
     spanish=parseqs(r/"js/preguntas.js")
     pages={x.stem for x in r.glob("*.html")}
     assert len(spanish["questions"])==140 and len(pages)>=48
+    import sys
+    sys.path.insert(0,str(Path(__file__).resolve().parent.parent/"international"))
+    import build_portal as portal
     urls={}
     for lang in active:
         base=r if lang=="es" else r/lang;assert {p.stem for p in base.glob("*.html")}==pages
@@ -26,10 +29,10 @@ def main():
         for name in pages:
             doc=html.parse(str(base/(name+".html")))
             assert doc.getroot().get("lang")==lang,(lang,name)
-            assert len(doc.xpath('//select[@id="site-language"]/option'))==len(active)
+            assert len(doc.xpath('//select[@id="site-language"]/option'))==len(portal.LANGS if name=="index" else active)
             if name!="404":
                 assert doc.xpath('//link[@rel="canonical"]/@href')==[DOMAIN+route(name,lang)],(lang,name,"canonical")
-                assert set(doc.xpath('//link[@rel="alternate"]/@hreflang'))==set(active+["x-default"]),(lang,name)
+                assert set(doc.xpath('//link[@rel="alternate"]/@hreflang'))==set((portal.LANGS if name=="index" else active)+["x-default"]),(lang,name)
             for url in doc.xpath('//@href|//@src'):
                 if not url.startswith("/") or url.startswith("//"):continue
                 up=urlsplit(url).path.strip("/")
@@ -42,16 +45,24 @@ def main():
         sys.path.insert(0,str(Path(__file__).resolve().parent.parent/"international"))
         import build_portal as portal
         expected=0
-        for lang in active:
+        for lang in portal.LANGS:
+            home=r/portal.url(lang).strip("/")/"index.html"
+            d=html.parse(str(home))
+            assert d.getroot().get("lang")==lang
+            assert len(d.xpath('//select[@id="site-language"]/option'))==len(portal.LANGS)
+            assert len(d.xpath('//select[@id="jurisdiction"]/option'))==len(portal.MARKETS)+1
+            urls[DOMAIN+portal.url(lang)]=[]
             for market,(_,_,questions) in portal.MARKETS.items():
                 path=r/portal.url(lang,market).strip("/")/"index.html"
                 doc=html.parse(str(path))
                 assert doc.getroot().get("lang")==lang
                 assert doc.xpath('//link[@rel="canonical"]/@href')==[DOMAIN+portal.url(lang,market)]
                 alts={x.get("hreflang"):x.get("href") for x in doc.xpath('//link[@rel="alternate"]')}
-                assert alts=={x:DOMAIN+portal.url("es" if x=="x-default" else x,market) for x in active+["x-default"]}
-                assert len(doc.xpath('//select[@id="site-language"]/option'))==10
-                assert len(doc.xpath('//select[@id="jurisdiction"]/option'))==12
+                assert alts=={x:DOMAIN+portal.url("es" if x=="x-default" else x,market) for x in portal.LANGS+["x-default"]}
+                assert len(doc.xpath('//select[@id="site-language"]/option'))==len(portal.LANGS)
+                assert len(doc.xpath('//select[@id="jurisdiction"]/option'))==len(portal.MARKETS)+1
+                assert doc.xpath('//select[@id="permit"]/option/@value')==["all","car","moto","truck","bus"]
+                assert doc.xpath('//select[@id="permit-main"]/option/@value')==["all","car","moto","truck","bus"]
                 records=json.loads(doc.xpath('//script[@id="quiz-data"]/text()')[0])["questions"]
                 assert len(records)==len(questions)
                 for q,raw in zip(records,questions):
@@ -62,6 +73,15 @@ def main():
                     assert any(q["vehicle"]=="all" or v in q["vehicle"].split(",") for q in records)
                 urls[DOMAIN+portal.url(lang,market)]=[]
                 expected+=1
+        for page in portal.RU_LEGAL:
+            urls[DOMAIN+portal.old("ru",page)]=[]
+        for lang in portal.LANGS:
+            for m in [None]+list(portal.MARKETS):
+                doc=html.parse(str(r/portal.url(lang,m).strip("/")/"index.html"))
+                for link in doc.xpath('//@href|//@src'):
+                    if link.startswith("/") and not link.startswith("//"):
+                        dest=r/urlsplit(link).path.strip("/")
+                        assert dest.is_file() or (dest/"index.html").is_file() or dest.with_suffix(".html").is_file(),(lang,m,link)
         subprocess.run(["node","--check",str(r/"international/portal.js")],check=True)
         print("PASS international:",expected,"country pages;",sum(len(v[2]) for v in portal.MARKETS.values()),"questions per complete locale")
     tree=etree.parse(str(r/"sitemap.xml"))

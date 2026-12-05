@@ -111,6 +111,6 @@ Edita `preguntas.py` con la función `q(bloque, enunciado, correcta, [3 incorrec
 
 ## CarnetListo Global Drive
 
-La portada es un selector independiente de legislación e idioma (11 jurisdicciones, 10 idiomas). Las páginas de cada país se generan estáticamente con preguntas y sus fuentes oficiales en `carnetlisto-fuente/international/data.py` y `strings.tsv`. California y Gran Bretaña tienen cobertura regional explícita. No son exámenes oficiales completos. El banco previo sigue en `/legacy` y las URLs anteriores siguen activas; el REBT queda como certificación técnica separada.
+La portada es un selector independiente de legislación e idioma (12 jurisdicciones, 11 idiomas). Las páginas de cada país se generan estáticamente con preguntas y sus fuentes oficiales en `carnetlisto-fuente/international/data.py` y `strings.tsv`. California y Gran Bretaña tienen cobertura regional explícita. Rusia cuenta con 16 preguntas basadas en ПДД РФ y 196-ФЗ. La interfaz y las 123 preguntas Global Drive están en ruso, así como las páginas legales y contacto; el archivo anterior sigue en 10 idiomas. Los desplegables de permisos muestran cuatro categorías representativas con práctica disponible por jurisdicción, no un inventario completo de categorías y subcategorías. No son exámenes oficiales completos. El banco previo sigue en `/legacy` y las URLs anteriores siguen activas; el REBT queda como certificación técnica separada.
 
 Tras regenerar el sitio y localizarlo, ejecutar `python carnetlisto-fuente/international/build_portal.py --root carnetlisto` antes de validar.
