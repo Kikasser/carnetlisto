@@ -1,0 +1,1 @@
+window.CL=window.CL||{};CL.sw=true;CL.u={"index": "/da/", "cap": "/da/cap", "rebt": "/da/rebt", "cdl": "/da/cdl", "pb": "/da/permiso-b", "test": "/da/test", "progreso": "/da/progreso", "perfil": "/da/perfil", "paises": "/da/paises", "contacto": "/da/contacto", "sw": "/sw.js"};

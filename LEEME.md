@@ -101,3 +101,10 @@ Edita `preguntas.py` con la función `q(bloque, enunciado, correcta, [3 incorrec
 - La raíz conserva las URLs originales en español. Las traducciones estáticas se generan con el flujo de GitHub Actions en /en, /de, /fr, /nl, /sv, /no, /da, /fi y /ja. El flujo conserva un artefacto de revisión y no publica en producción. La publicación se realiza manualmente después de validar los diccionarios, rutas, referencias, preguntas y sintaxis. Las traducciones de contenido normativo requieren revisión editorial humana.
 - El generador produce el blog, las páginas de presentación, términos, descargo y los textos de transparencia. La dirección de contacto se especifica en el comando de compilación. Completar NIF y domicilio reales antes de la solicitud de monetización; no inventarlos.
 - ads.txt y la etiqueta de verificación de AdSense usan la cuenta de editor del proyecto. La publicidad permanece desactivada, no se solicita ninguna unidad de anuncio. Antes de activar los anuncios, configura el mensaje de consentimiento certificado desde AdSense y revisa la política de privacidad.
+
+## Versión 4 — Route edition
+
+- Diseño de carretera, identidad gráfica, iconos de vehículos, panel de progreso y test renovados.
+- Diez idiomas estáticos, sin servicios de traducción por visita. Los diccionarios se conservan en `carnetlisto-fuente/translations`; la raíz en español no cambia de URL.
+- Para regenerar: `python carnetlisto-fuente/build.py --mode prod --domain https://carnetlisto.pages.dev --out carnetlisto --ads-client ca-pub-2189538164956745`, después `python carnetlisto-fuente/tools/localize.py build --root carnetlisto --dicts carnetlisto-fuente/translations` y `python carnetlisto-fuente/tools/validate.py --root carnetlisto --all-languages`.
+- Los diccionarios son traducciones automáticas con correcciones editoriales de términos e interfaz y comprobaciones estructurales. No equivalen a una revisión jurídica por especialista de cada país. La normativa original enlazada prevalece. El flujo de generación de borradores es manual y no publica.

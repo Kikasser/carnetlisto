@@ -45,6 +45,7 @@ def json_walk(obj,fn,keys=None):
     return obj
 JS_IGNORE={"selected","on","checked","soon","intro","pulse","is-bad","lit","cur","use strict","min","h","W.","ABCD","dominada","dominado"} 
 def split_js(s,fn):
+    if s.strip() in {"Correcto.","No es esa."}:return preserve(s,fn)
     if s.strip() in JS_IGNORE:return s
     if '"' in s and "<" not in s and ">" not in s:
         # Dynamic aria attributes end mid-value; their markup is not a string to translate.

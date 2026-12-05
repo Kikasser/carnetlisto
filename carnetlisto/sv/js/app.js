@@ -1,0 +1,470 @@
+(function () {
+  "use strict";
+  var CL = (window.CL = window.CL || {});
+  var D = window.CL_DATA || { blocks: [], questions: [], src: {}, certs: {} };
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  CL.q = {}; D.questions.forEach(function (q) { CL.q[q.id] = q; });
+  CL.block = {}; D.blocks.forEach(function (b) { CL.block[b.id] = b; });
+  CL.esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+  CL.srcHTML = function (q) {
+    var s = D.src[q.sk] || { n: q.sk, u: "#" };
+    return '<a href="' + s.u + '" rel="noopener" target="_blank">' + CL.esc(s.n) + "</a>, " + CL.esc(q.sd) + " · Bevisad " + CL.esc(D.verified);
+  };
+
+  /* ---------- perfiles locales: país y carnet (todo queda en este navegador) ---------- */
+  var COUNTRY = {}; (D.countries || []).forEach(function (c) { COUNTRY[c.code] = c; });
+  var has = function (o, k) { return Object.prototype.hasOwnProperty.call(o, k); };
+  var PK = "cl_profiles", pdata = null, ALL = ["ES", "UE", "US"];
+  CL.ls = {
+    get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
+    del: function (k) { try { localStorage.removeItem(k); } catch (e) {} }
+  };
+  function psave() { CL.ls.set(PK, JSON.stringify(pdata)); }
+  function pload() {
+    if (pdata) return pdata;
+    try { pdata = JSON.parse(CL.ls.get(PK) || "null"); } catch (e) { pdata = null; }
+    if (!pdata || !Array.isArray(pdata.list) || !pdata.list.length) {
+      pdata = { cur: "p1", list: [{ id: "p1", name: "", country: null, cert: null }] };
+      var moved = false;
+      ["cl_v1", "cl_days", "cl_goal", "cl_exam"].forEach(function (k) { var v = CL.ls.get(k); if (v !== null) { CL.ls.set(k + ":p1", v); CL.ls.del(k); moved = true; } });
+      if (moved) psave();
+    }
+    if (!pdata.list.some(function (p) { return p.id === pdata.cur; })) pdata.cur = pdata.list[0].id;
+    return pdata;
+  }
+  function cur() { var d = pload(); return d.list.filter(function (p) { return p.id === d.cur; })[0]; }
+  function K(base, id) { return base + ":" + (id || cur().id); }
+  function scopesOf(code) { return has(COUNTRY, code || "") ? COUNTRY[code].scopes : ALL; }
+  function certsIn(sc) {
+    return Object.keys(D.certs).filter(function (c) { return D.questions.some(function (q) { return CL.block[q.b].cert === c && sc.indexOf(q.s) > -1; }); });
+  }
+  function inScope(q) { return scopesOf(cur().country).indexOf(q.s) > -1; }
+  CL.inScope = inScope;
+  CL.profile = {
+    data: pload, save: psave, cur: cur, key: K,
+    list: function () { return pload().list; },
+    country: function (code) { code = code === undefined ? cur().country : code; return has(COUNTRY, code || "") ? COUNTRY[code] : null; },
+    scopes: function (code) { return scopesOf(code === undefined ? cur().country : code); },
+    certsFor: function (code) { return certsIn(scopesOf(code)); },
+    certs: function () { return certsIn(scopesOf(cur().country)); },
+    focus: function () { var p = cur(), cs = CL.profile.certs(), l = CL.profile.lic(p); if (l && !l.cert && !p.cert) return []; return p.cert && cs.indexOf(p.cert) > -1 ? [p.cert] : cs; },
+    pool: function () { var f = CL.profile.focus(); return D.questions.filter(function (q) { return inScope(q) && f.indexOf(CL.block[q.b].cert) > -1; }); },
+    info: function (c, code) {
+      var base = D.certs[c], by = (base.by || {})[code === undefined ? cur().country : code];
+      return { name: by && by.name || base.name, short: by && by.short || base.short, desc: by && by.desc || base.desc, ico: base.ico || "" };
+    },
+    set: function (country, cert, lic) { var p = cur(); p.country = country || null; p.cert = cert || null; p.lic = lic || null; psave(); },
+    lic: function (p) { p = p || cur(); var c = has(COUNTRY, p.country || "") ? COUNTRY[p.country] : null; return (c && c.lics || []).filter(function (l) { return l.id === p.lic; })[0] || null; },
+    use: function (id) { var d = pload(); if (d.list.some(function (p) { return p.id === id; })) { d.cur = id; psave(); } },
+    add: function (name, country, cert, lic) {
+      var d = pload(), n = 1;
+      if (d.list.length >= 6) return null;
+      d.list.forEach(function (p) { n = Math.max(n, +p.id.slice(1) + 1); });
+      var p = { id: "p" + n, name: String(name || "").slice(0, 30), country: country || null, cert: cert || null, lic: lic || null };
+      d.list.push(p); psave(); return p;
+    },
+    remove: function (id) {
+      var d = pload();
+      if (d.list.length < 2) return false;
+      d.list = d.list.filter(function (p) { return p.id !== id; });
+      ["cl_v1", "cl_days", "cl_goal", "cl_exam"].forEach(function (k) { CL.ls.del(K(k, id)); });
+      if (d.cur === id) d.cur = d.list[0].id;
+      psave(); return true;
+    },
+    label: function (p) { return p.name || "Profil " + p.id.slice(1); }
+  };
+
+  /* ---------- progreso local (por perfil) ---------- */
+  var mem = null, memId = null;
+  function load() {
+    var id = cur().id;
+    if (mem && memId === id) return mem;
+    memId = id;
+    try { mem = JSON.parse(CL.ls.get(K("cl_v1")) || "{}"); } catch (e) { mem = {}; }
+    if (!mem || typeof mem !== "object") mem = {};
+    return mem;
+  }
+  function save() { CL.ls.set(K("cl_v1"), JSON.stringify(mem)); }
+  CL.store = {
+    all: load,
+    rec: function (id, ok) {
+      var m = load(), r = m[id] || { b: 0, n: 0, c: 0, t: 0, l: 0 };
+      r.n++; r.t = Date.now();
+      if (ok) { r.c++; r.b = Math.min(4, r.b + 1); r.l = 1; } else { r.b = 0; r.l = 0; }
+      m[id] = r; save(); if (CL.days) CL.days.add();
+    },
+    reset: function () { mem = {}; CL.ls.del(K("cl_v1")); CL.ls.del(K("cl_days")); },
+    state: function (id) {
+      var r = load()[id];
+      if (!r) return "new";
+      if (!r.l) return "wrong";
+      return r.b >= 3 ? "mastered" : "learning";
+    },
+    due: function (id) {
+      var r = load()[id];
+      if (!r) return true;
+      return Date.now() - r.t >= [0, 1, 3, 7, 14][r.b] * 864e5;
+    }
+  };
+
+  /* ---------- objetivo diario y racha ---------- */
+  var DAY = 864e5;
+  function dkey(t) { var d = new Date(t); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+  function ldays() { try { return JSON.parse(CL.ls.get(K("cl_days")) || "{}") || {}; } catch (e) { return {}; } }
+  function noon() { var b = new Date(); b.setHours(12, 0, 0, 0); return b.getTime(); }
+  CL.days = {
+    count: function () { return ldays()[dkey(noon())] || 0; },
+    add: function () { var m = ldays(), k = dkey(noon()); m[k] = (m[k] || 0) + 1; CL.ls.set(K("cl_days"), JSON.stringify(m)); },
+    streak: function () {
+      var m = ldays(), n = 0, t = noon(), i = m[dkey(t)] ? 0 : 1;
+      for (; m[dkey(t - i * DAY)]; i++) n++;
+      return n;
+    },
+    goal: function () { return +CL.ls.get(K("cl_goal")) || 10; },
+    setGoal: function (v) { CL.ls.set(K("cl_goal"), String(v)); },
+    exam: function () { return CL.ls.get(K("cl_exam")) || ""; },
+    setExam: function (v) { CL.ls.set(K("cl_exam"), v); },
+    line: function () {
+      var n = CL.days.count(), g = CL.days.goal(), st = CL.days.streak();
+      return "Idag bär du " + n + " av " + g + " frågor" + (st ? " · svit på " + st + (st === 1 ? " dag" : " dagar") : "");
+    }
+  };
+  CL.errLink = function (q) { return ' · <a href="' + CL.u.contacto + "#error=" + q.id + "\">Rapportera ett fel</a>"; };
+
+  /* ---------- disco de dominio ---------- */
+  CL.dial = function (el, certs, lit, intro) {
+    if (!el) return;
+    var blocks = D.blocks.filter(function (b) { return certs.indexOf(b.cert) > -1 && inScope(b); });
+    var qs = D.questions.filter(function (q) { return blocks.some(function (b) { return b.id === q.b; }); });
+    var S = 440, c = S / 2, r1 = 112, r2 = 178, gap = 7;
+    var per = (360 - gap * blocks.length) / Math.max(qs.length, 1);
+    var ang = -90 + gap / 2, out = "", mast = 0, arcs = "", idx = 0;
+    var rad = function (a) { return a * Math.PI / 180; };
+    var P = function (r, a) { return (c + r * Math.cos(rad(a))).toFixed(2) + " " + (c + r * Math.sin(rad(a))).toFixed(2); };
+    var w = Math.max(1.3, Math.min(5, per * rad(1) * r2 * 0.55));
+    blocks.forEach(function (b) {
+      var bq = qs.filter(function (q) { return q.b === b.id; });
+      var start = ang;
+      bq.forEach(function (q) {
+        var a = ang + per / 2, st = CL.store.state(q.id);
+        if (st === "mastered") mast++;
+        var ratio = { "new": 0.42, learning: 0.7, mastered: 1, wrong: 1 }[st];
+        var rin = r2 - (r2 - r1) * ratio;
+        out += '<line class="tk s-' + st + (lit === q.id ? " lit" : "") + '" data-id="' + q.id + '" style="--c:var(--' + b.cert + ');--i:' + (idx++) + ';--L:' + (r2 - rin).toFixed(1) + ';stroke-width:' + w.toFixed(2) + '" x1="' + P(r2, a).split(" ").join('" y1="') + '" x2="' + P(rin, a).split(" ").join('" y2="') + '"/>';
+        if (st === "wrong") out += '<circle class="dot-wrong" cx="' + P(r1 - 8, a).split(" ")[0] + '" cy="' + P(r1 - 8, a).split(" ")[1] + '" r="2.6"/>';
+        ang += per;
+      });
+      var end = ang, ra = r2 + 12, la = end - start > 180 ? 1 : 0;
+      arcs += '<path class="arc" style="--c:var(--' + b.cert + ')" d="M' + P(ra, start + 0.6) + " A" + ra + " " + ra + " 0 " + la + " 1 " + P(ra, end - 0.6) + '"/>';
+      ang += gap;
+    });
+    var pct = qs.length ? Math.round(100 * mast / qs.length) : 0;
+    var label = certs.length === 1 ? CL.profile.info(certs[0]).name : "Framstegsöversikt";
+    el.innerHTML = '<svg class="dial' + (lit ? " pulse" : "") + (intro ? " intro" : "") + '" viewBox="0 0 ' + S + " " + S + "\" role=\"img\" aria-label=\"Framstegsöversikt: " + mast + " av " + qs.length + " behärskade frågor\">" +
+      '<circle class="face" cx="' + c + '" cy="' + c + '" r="' + (r2 + 24) + '"/><circle class="rim" cx="' + c + '" cy="' + c + '" r="' + (r2 + 24) + '"/>' +
+      arcs + out +
+      '<text class="big" x="' + c + '" y="' + (c + 12) + '">' + pct + ' %</text><text class="sub" x="' + c + '" y="' + (c + 38) + "\">behärskat</text>" +
+      '<text class="sub" x="' + c + '" y="' + (c - 40) + '">' + CL.esc(label) + "</text></svg>";
+  };
+  CL.legend = function (el, certs) {
+    if (!el) return;
+    el.innerHTML = D.blocks.filter(function (b) { return certs.indexOf(b.cert) > -1 && inScope(b); }).map(function (b) {
+      var qs = D.questions.filter(function (q) { return q.b === b.id; });
+      var m = qs.filter(function (q) { return CL.store.state(q.id) === "mastered"; }).length;
+      return '<li style="--c:var(--' + b.cert + ')"><span class="sw"></span>' + CL.esc(b.short) + " · " + m + "/" + qs.length + "</li>";
+    }).join("");
+  };
+  CL.rows = function () {
+    $$("[data-block]").forEach(function (a) {
+      var qs = D.questions.filter(function (q) { return q.b === a.dataset.block; });
+      var m = qs.filter(function (q) { return CL.store.state(q.id) === "mastered"; }).length;
+      var bar = $(".bar", a), n = $(".n", a);
+      if (bar) bar.innerHTML = qs.map(function (q) { return "<i" + (CL.store.state(q.id) === "mastered" ? ' class="on"' : "") + "></i>"; }).join("");
+      if (n) n.textContent = qs.length + " frågor" + (m ? " · " + m + " behärskade" : "");
+    });
+  };
+
+  /* ---------- anuncios (solo si la configuración está completa) ---------- */
+  var adsLoaded = false;
+  CL.ads = {
+    scan: function (root) {
+      $$(".ad:not([data-ad])", root).forEach(function (el) {
+        el.dataset.ad = "1";
+        var cfg = window.CL_ADS || {}, slot = (cfg.slots || {})[el.dataset.slot];
+        var ok = cfg.enabled && /^ca-pub-\d{10,}$/.test(cfg.client || "") && /^\d+$/.test(slot || "");
+        if (!ok) {
+          if (cfg.preview) { el.classList.add("ph"); el.textContent = "Publicitet · plats reserverad (förhandsgranskning, visas inte på den publicerade webbplatsen)"; }
+          else el.remove();
+          return;
+        }
+        if (!adsLoaded) {
+          adsLoaded = true;
+          var s = document.createElement("script");
+          s.async = true; s.crossOrigin = "anonymous";
+          s.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" + cfg.client;
+          document.head.appendChild(s);
+        }
+        el.classList.add("on");
+        var ins = document.createElement("ins");
+        ins.className = "adsbygoogle"; ins.style.display = "block";
+        ins.setAttribute("data-ad-client", cfg.client); ins.setAttribute("data-ad-slot", slot);
+        ins.setAttribute("data-ad-format", "auto"); ins.setAttribute("data-full-width-responsive", "true");
+        el.appendChild(ins);
+        try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+      });
+    }
+  };
+
+  /* ---------- tema y menú ---------- */
+  var root = document.documentElement;
+  var tb = $("#theme-btn");
+  if (tb) tb.addEventListener("click", function () {
+    var dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme:dark)").matches;
+    var t = dark ? "light" : "dark";
+    root.dataset.theme = t;
+    try { localStorage.setItem("cl_theme", t); } catch (e) {}
+    tb.setAttribute("aria-pressed", String(t === "dark"));
+  });
+  var mb = $("#menu-btn"), nav = $("#nav");
+  if (mb && nav) mb.addEventListener("click", function () {
+    var o = nav.classList.toggle("open");
+    mb.setAttribute("aria-expanded", String(o));
+  });
+  var ap = $("#ad-prefs");
+  if (ap && (window.CL_ADS || {}).enabled) {
+    ap.hidden = false;
+    ap.addEventListener("click", function () {
+      try { window.googlefc = window.googlefc || {}; googlefc.callbackQueue = googlefc.callbackQueue || []; googlefc.callbackQueue.push(googlefc.showRevocationMessage); } catch (e) {}
+    });
+  }
+
+  /* ---------- pregunta de muestra (portada) ---------- */
+  function demo() {
+    var box = $("#demo-q");
+    if (!box) return;
+    var q = CL.q[box.dataset.q], f = CL.profile.focus();
+    if (!q || !inScope(q) || f.indexOf(CL.block[q.b].cert) < 0) q = CL.profile.pool()[0];
+    if (!q) { var sec = box.closest("section"); if (sec) sec.hidden = true; return; }
+    var order = [0, 1, 2, 3].sort(function () { return Math.random() - 0.5; });
+    box.innerHTML = '<p class="meta">' + CL.esc(CL.block[q.b].name) + '</p><h3 class="qtext" style="font-size:1.5rem">' + CL.esc(q.q) + '</h3><div class="opts">' +
+      order.map(function (i, n) {
+        return '<button class="opt" data-i="' + i + '"><span class="k">' + "ABCD"[n] + "</span><span>" + CL.esc(q.o[i]) + '</span><span class="mark"></span></button>';
+      }).join("") + '</div><div id="demo-ex" aria-live="polite"></div>';
+    $$(".opt", box).forEach(function (b) {
+      b.addEventListener("click", function () {
+        var i = +b.dataset.i, ok = i === q.a;
+        CL.store.rec(q.id, ok);
+        $$(".opt", box).forEach(function (o) {
+          o.disabled = true;
+          if (+o.dataset.i === q.a) { o.classList.add("ok"); $(".mark", o).textContent = "Rätt"; }
+          else if (o === b) { o.classList.add("bad"); $(".mark", o).textContent = "Ditt svar"; }
+          else o.classList.add("dim");
+        });
+        $("#demo-ex").innerHTML = '<div class="expl' + (ok ? "" : " is-bad") + '"><p><strong>' + (ok ? "Rätt." : "Inte riktigt.") + "</strong> " + CL.esc(q.e) + '</p><p class="src">' + CL.srcHTML(q) + CL.errLink(q) + "</p></div>" +
+          "<p class=\"small\">Ditt svar markerar redan en muska på den ovanstående skivan. Det sparas endast i denna webbläsare.</p>";
+        CL.dial($("#dial-hero"), f, q.id);
+        CL.legend($("#legend-hero"), f);
+        CL.rows();
+      });
+    });
+  }
+
+  /* ---------- progreso ---------- */
+  function progress() {
+    var r = $("#progress-root");
+    if (!r) return;
+    var html = "", certs = CL.profile.certs();
+    if (!certs.length) { r.innerHTML = "<div class=\"note\">Din profil har inte testat ännu. <a href=\"" + CL.u.perfil + "\">Byt land eller körkort</a></div>"; return; }
+    certs.forEach(function (c) {
+      var qs = D.questions.filter(function (q) { return CL.block[q.b].cert === c && inScope(q); });
+      var seen = qs.filter(function (q) { return CL.store.all()[q.id]; });
+      var n = 0, k = 0; seen.forEach(function (q) { var x = CL.store.all()[q.id]; n += x.n; k += x.c; });
+      var m = qs.filter(function (q) { return CL.store.state(q.id) === "mastered"; }).length;
+      var due = seen.filter(function (q) { return CL.store.due(q.id); }).length;
+      html += '<section class="cert ' + c + '"><div><h2>' + CL.esc(CL.profile.info(c).name) + '</h2><div id="d-' + c + '"></div><ul class="legend" id="l-' + c + '"></ul></div><div>' +
+        "<table class=\"tbl\"><tbody><tr><td>Frågor syn</td><td><b>" + seen.length + " av " + qs.length + "</b></td></tr>" +
+        "<tr><td>Dominerade</td><td><b>" + m + "</b></td></tr>" +
+        "<tr><td>Rätt om svar</td><td><b>" + (n ? Math.round(100 * k / n) + " %" : "—") + "</b> (" + k + " av " + n + ")</td></tr>" +
+        "<tr><td>Toka återupptäcka idag</td><td><b>" + due + "</b></td></tr></tbody></table>" +
+        '<div class="btns"><a class="btn" href="' + CL.u.test + "#" + c + "-repaso\">Upprepa det hängande</a><a class=\"btn ghost\" href=\"" + CL.u.test + "#" + c + "\">Välj prov</a></div></div></section>";
+    });
+    r.innerHTML = html;
+    certs.forEach(function (c) { CL.dial($("#d-" + c), [c]); CL.legend($("#l-" + c), [c]); });
+    var rs = $("#reset-btn");
+    if (rs) rs.addEventListener("click", function () {
+      if (confirm("För att förbättra profilen »" + CL.profile.label(CL.profile.cur()) + "» i denna webbläsare? det kan inte raderas.")) { CL.store.reset(); goalBox(); progress(); }
+    });
+  }
+
+  /* ---------- calculadora de pausas ---------- */
+  function pausas() {
+    var f = $("#pausas");
+    if (!f) return;
+    var fmt = function (m) { return Math.floor(m / 60) + " h " + ("0" + (m % 60)).slice(-2) + " min"; };
+    function calc() {
+      var v = function (id) { return Math.max(0, +($("#" + id).value) || 0); };
+      var s1 = v("h1") * 60 + v("m1"), s2 = v("h2") * 60 + v("m2"), ext = +$("#ext").value;
+      var allowed = ext < 2 ? 600 : 540;
+      var remBreak = 270 - s1, remDay = allowed - s2, out = [];
+      if (remBreak <= 0) out.push(["warn", "Ta en paus nu", "Du har nått 4 h 30 min körning utan fullständig paus: 45 minuter följt, eller 15 och sedan 30 minuter."]);
+      else out.push(["", "Pausa i " + fmt(remBreak), "Det är den tid du har kvar innan 45 minuters paus (eller din första del av 15)."]);
+      if (s2 < 540) out.push(["", "Fortsätter " + fmt(540 - s2) + " Upp till 9 timmar dagligen", ext < 2 ? "Denna vecka kan du förlänga till 10 timmar. " + (2 - ext) + (2 - ext === 1 ? " En gång ." : " ibland .") : "Du har redan använt de två förlängningarna till 10 timmar denna vecka."]);
+      else if (remDay > 0) out.push(["warn", "Över 9 timmar: endast som förlängning", "Du är kvar " + fmt(remDay) + " Klockan 10 är det en utökning. " + (ext + 1) + " av 2 från denna vecka."]);
+      else out.push(["warn", "Daglig gräns uppnås", "Du kan inte fortsätta köra idag enligt dessa data."]);
+      var can = Math.max(0, Math.min(remBreak, remDay));
+      out.unshift([can > 0 ? "" : "warn", can > 0 ? "Du kan köra " + fmt(can) + " Mer än" : "Du kan inte fortsätta köra nu", "Innan du måste sluta för pausen eller för den dagliga gränsen, vilket kommer innan."]);
+      $("#pausas-out").innerHTML = out.map(function (o) { return '<div class="res ' + o[0] + '"><b>' + CL.esc(o[1]) + "</b>" + CL.esc(o[2]) + "</div>"; }).join("");
+    }
+    f.addEventListener("input", calc);
+    f.addEventListener("submit", function (e) { e.preventDefault(); calc(); });
+    calc();
+  }
+
+  /* ---------- objetivo, racha y plan de estudio ---------- */
+  function goalBox() {
+    var g = $("#goal-root");
+    if (!g) return;
+    var n = CL.days.count(), goal = CL.days.goal(), st = CL.days.streak(), exam = CL.days.exam();
+    var shown = Math.min(goal, 30), fill = Math.min(shown, Math.round(shown * n / goal)), dash = "";
+    for (var i = 0; i < shown; i++) dash += "<i" + (i < fill ? ' class="ok"' : "") + "></i>";
+    var plan = "";
+    if (exam) {
+      var days = Math.ceil((new Date(exam + "T12:00:00") - new Date()) / DAY);
+      var left = CL.profile.pool().filter(function (q) { return CL.store.state(q.id) !== "mastered"; }).length;
+      if (days > 0 && left) plan = "Du är kvar " + left + " Frågor om att behärska och " + days + (days === 1 ? " dag" : " dagar") + ": några " + Math.ceil(left / days) + " på medeltiden.";
+      else if (days > 0) plan = "Du har redan dominerat alla frågor. Gå tillbaka från tid till annan så att de inte glöms.";
+      else plan = "Den tidpunkt du angett är redan över.";
+    }
+    g.innerHTML = "<section class=\"goalbox\"><h2>Idag</h2><p class=\"score\" style=\"margin:0\"><b>" + n + " av " + goal + "</b><span>" + (n >= goal ? "Mål uppfyllt" : "Frågor svarade") + "</span></p>" +
+      '<p>' + (st ? "Racha av <strong>" + st + (st === 1 ? " dag</strong> följt" : " dagar</strong> Följer") + " genom att träna." : "Svara på en fråga idag och börja din råtta.") + '</p><div class="dashes" aria-hidden="true">' + dash + "</div>" +
+      "<div class=\"fields\"><div><label for=\"goal-sel\">Dagliga mål</label><select id=\"goal-sel\">" + [5, 10, 20, 30].map(function (v) { return '<option value="' + v + '"' + (v === goal ? " selected" : "") + ">" + v + " frågor</option>"; }).join("") + "</select></div>" +
+      "<div><label for=\"exam-in\">Datum för din examen</label><input type=\"date\" id=\"exam-in\" value=\"" + CL.esc(exam) + '"></div></div><p id="plan-out">' + plan + "</p></section>";
+    $("#goal-sel").addEventListener("change", function (e) { CL.days.setGoal(+e.target.value); goalBox(); });
+    $("#exam-in").addEventListener("change", function (e) { CL.days.setExam(e.target.value); goalBox(); });
+  }
+
+  /* ---------- calculadora de circuitos de la vivienda ---------- */
+  function circ() {
+    var f = $("#circ-tool");
+    if (!f) return;
+    function calc() {
+      var v = function (id) { return Math.max(0, +$("#" + id).value || 0); }, c = function (id) { return $("#" + id).checked; };
+      var sup = v("c-sup"), luz = Math.max(1, v("c-luz")), tom = Math.max(1, v("c-tom"));
+      var cal = c("c-cal"), aire = c("c-aire"), sec = c("c-sec"), aut = c("c-aut"), ve = c("c-ve");
+      var rows = [["C1", "belysning", 1, "1,5 mm²", "10 A"], ["C2", "Tomater för allmän användning", 1, "2,5 mm²", "16 A"], ["C3", "Köket och ugnen", 1, "6 mm²", "25 A"],
+        ["C4", "Tvättmaskin, tvättmaskin och term", 1, "4 mm²", "20 A"], ["C5", "Badrum och kök", 1, "2,5 mm²", "16 A"]];
+      var x1 = Math.ceil(luz / 30) - 1, x2 = Math.ceil(tom / 20) - 1;
+      if (sup > 160 && x2 < 1) x2 = 1;
+      if (x1 > 0) rows.push(["C6", "Ytterligare belysning (typ C1)", x1, "1,5 mm²", "10 A"]);
+      if (x2 > 0) rows.push(["C7", "Ytterligare tomater (typ C2)", x2, "2,5 mm²", "16 A"]);
+      if (cal) rows.push(["C8", "Värme", 1, "6 mm²", "25 A"]);
+      if (aire) rows.push(["C9", "luftkonditionering", 1, "6 mm²", "25 A"]);
+      if (sec) rows.push(["C10", "torkar", 1, "2,5 mm²", "16 A"]);
+      if (aut) rows.push(["C11", "Automatisering", 1, "1,5 mm²", "10 A"]);
+      if (ve) rows.push(["C13", "Laddning av elfordon", 1, "2,5 mm²", "Enligt ITC-BT52"]);
+      var elev = sup > 160 || cal || aire || sec || aut || ve || x1 > 0 || x2 > 0;
+      var total = rows.reduce(function (a, r) { return a + r[2]; }, 0), dif = Math.ceil(total / 5);
+      $("#circ-out").innerHTML = "<div class=\"res\"><b>Electrificering " + (elev ? "elevada" : "grundläggande") + "</b>Förutsättning för effekt inte lägre än " + (elev ? "9.200" : "5.750") + " W. " + total + " cirklarna och åtminstone " + dif + (dif === 1 ? " Differentiell avbrytare" : " Differentiella avbrytare") + " från 30 mA.</div>" +
+        "<div class=\"tbl-wrap\"><table class=\"tbl keep\"><thead><tr><th>cirkel</th><th>Destination</th><th>Antalet</th><th>Minimal sektion</th><th>Automatiska</th></tr></thead><tbody>" +
+        rows.map(function (r) { return "<tr><td><strong>" + r[0] + "</strong></td><td>" + r[1] + "</td><td>" + r[2] + "</td><td>" + r[3] + "</td><td>" + r[4] + "</td></tr>"; }).join("") + "</tbody></table></div>";
+    }
+    f.addEventListener("input", calc); f.addEventListener("change", calc);
+    f.addEventListener("submit", function (e) { e.preventDefault(); calc(); });
+    calc();
+  }
+
+  /* ---------- sección del conductor de protección ---------- */
+  function pe() {
+    var f = $("#pe-tool");
+    if (!f) return;
+    var fmt = function (n) { return String(n).replace(".", ","); };
+    function calc() {
+      var S = +$("#pe-s").value, p = S <= 16 ? S : S <= 35 ? 16 : S / 2;
+      var why = S <= 16 ? "Med faser till 16 mm² Precis som i fasen." : S <= 35 ? "Med faser mellan 16 och 35 mm², 16 mm²." : "Med fler faser av 35 mm² hälften av fasen.";
+      $("#pe-out").innerHTML = "<div class=\"res\"><b>Förare för skydd: " + fmt(p) + " mm²</b>" + why + "</div>";
+    }
+    f.addEventListener("input", calc); f.addEventListener("change", calc);
+    calc();
+  }
+
+  /* ---------- aviso de error: referencia de la pregunta ---------- */
+  function contactoErr() {
+    var b = $("#err-box");
+    if (!b) return;
+    var m = location.hash.match(/^#error=([\w-]+)/);
+    if (!m || !CL.q[m[1]]) return;
+    var q = CL.q[m[1]];
+    b.hidden = false;
+    b.innerHTML = "<strong>Du kommer att varna om ett misstag i denna fråga</strong><p style=\"margin:8px 0 0\">" + CL.esc(q.q) + "</p><p class=\"small\" style=\"margin:6px 0 0\">Referens till: " + q.id + ". Copia la referencia en tu mensaje e indica qué norma contradice la respuesta.</p>";
+  }
+
+  /* ---------- contacto: petición de un carnet nuevo ---------- */
+  function contactoReq() {
+    var b = $("#req-box");
+    if (!b) return;
+    var m = location.hash.match(/^#pedir(?:=(\w+)(?:-(\w+))?)?/);
+    if (!m) return;
+    var c = m[1] && has(COUNTRY, m[1]) ? COUNTRY[m[1]] : null;
+    var l = c && m[2] ? (c.lics || []).filter(function (x) { return x.id === m[2]; })[0] : null;
+    b.hidden = false;
+    b.innerHTML = "<strong>Du kommer att be om en ny bokning" + (c ? " För " + CL.esc(c.name) : "") + (l ? " (" + CL.esc(l.name) + ")" : "") + "</strong><p style=\"margin:8px 0 0\">Berätta vad du behöver, vilken organisation som undersöker det och, om du kan, länken till normen eller det officiella temat.</p>";
+  }
+
+  /* ---------- contenido según el perfil: ámbito de cada página y sección ---------- */
+  function scopeUI() {
+    var p = cur(), c = CL.profile.country(), sc = CL.profile.scopes(), certs = CL.profile.certs();
+    $$("[data-scope]").forEach(function (el) { if (el.tagName !== "MAIN" && sc.indexOf(el.dataset.scope) < 0) el.hidden = true; });
+    $$("[data-only]").forEach(function (el) { el.hidden = el.dataset.only !== p.country; });
+    $$("[data-not]").forEach(function (el) { if (el.dataset.not === p.country) el.hidden = true; });
+    $$("[data-cert]").forEach(function (el) { if (certs.indexOf(el.dataset.cert) < 0) el.hidden = true; });
+    $$("[data-anycert]").forEach(function (el) { if (!certs.length) el.hidden = true; });
+    $$("[data-sim]").forEach(function (el) {
+      var n = Math.min(30, D.questions.filter(function (q) { return CL.block[q.b].cert === el.dataset.sim && inScope(q); }).length);
+      if (n) el.textContent = "Simulator av " + n + " frågor";
+    });
+    $$("ul.rows").forEach(function (ul) {
+      if ($$("li", ul).some(function (li) { return !li.hidden; })) return;
+      ul.hidden = true;
+      var h = ul.previousElementSibling;
+      if (h && h.tagName === "H2") h.hidden = true;
+    });
+    $$("section").forEach(function (sec) {
+      var uls = $$("ul.rows", sec);
+      if (uls.length && uls.every(function (u) { return u.hidden; })) sec.hidden = true;
+    });
+    var m = $("main[data-scope]");
+    var ms = m ? m.dataset.scope.split(",") : [], names = { ES: "Spanien", UE: "och EU", US: "EE. UU." };
+    if (m && c && !ms.some(function (x) { return sc.indexOf(x) > -1; })) {
+      var w = document.createElement("div");
+      w.className = "wrap";
+      w.innerHTML = "<div class=\"note warn\"><strong>Denna sida behandlar regler för " + ms.map(function (x) { return names[x] || "Ett annat land"; }).join(" och ") + ".</strong> Din profil är ”" + CL.esc(c.name) + "”Det kan inte tillämpas på dig. <a href=\"" + CL.u.paises + "\">Länder som omfattas</a></div>";
+      m.insertBefore(w, m.firstChild);
+    }
+    var nv = $("#nav");
+    if (nv) {
+      var a = document.createElement("a");
+      a.className = "profchip"; a.href = CL.u.perfil;
+      var pl = CL.profile.lic();
+      a.textContent = c ? c.badge + (p.cert && certs.indexOf(p.cert) > -1 ? " · " + CL.profile.info(p.cert).short : pl ? " · " + pl.name : "") : "Välj land";
+      a.title = "Ditt land och ditt brev: " + CL.profile.label(p);
+      nv.appendChild(a);
+    }
+  }
+
+  /* ---------- arranque ---------- */
+  scopeUI();
+  var focus = CL.profile.focus();
+  CL.dial($("#dial-hero"), focus, null, true);
+  CL.legend($("#legend-hero"), focus);
+  if (!focus.length && $(".hero-dial")) $(".hero-dial").hidden = true;
+  var chip = $("#streak-chip");
+  if (chip && CL.days.count() + CL.days.streak() > 0) { chip.hidden = false; chip.textContent = CL.days.line(); }
+  $$("[data-dial]").forEach(function (el) { CL.dial(el, el.dataset.dial.split(",")); });
+  $$("[data-legend]").forEach(function (el) { CL.legend(el, el.dataset.legend.split(",")); });
+  CL.rows(); demo(); progress(); goalBox(); pausas(); circ(); pe(); contactoErr(); contactoReq();
+  CL.ads.scan(document);
+  if (CL.sw && "serviceWorker" in navigator) { try { navigator.serviceWorker.register(CL.u.sw); } catch (e) {} }
+})();

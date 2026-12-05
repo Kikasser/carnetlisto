@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kalkulator für Pausen und tägliche Fahrt | CarnetListo</title>
+<meta name="description" content="Berechnen Sie, wie viel Sie vor der 45-Minute-Pause fahren können und wie viel Sie von der täglichen 9 oder 10 Stunden-Grenze verbleiben.">
+<link rel="canonical" href="https://carnetlisto.pages.dev/de/calculadora-pausas">
+<meta name="theme-color" content="#FFC400">
+<meta name="google-adsense-account" content="ca-pub-2189538164956745">
+<meta property="og:type" content="website"><meta property="og:site_name" content="CarnetListo"><meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Kalkulator für Pausen und tägliche Fahrt | CarnetListo"><meta property="og:description" content="Berechnen Sie, wie viel Sie vor der 45-Minute-Pause fahren können und wie viel Sie von der täglichen 9 oder 10 Stunden-Grenze verbleiben."><meta property="og:image" content="https://carnetlisto.pages.dev/img/og.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml"><link rel="manifest" href="/de/manifest.webmanifest"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<script>try{var t=localStorage.getItem("cl_theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preload" href="/fonts/cl-display.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/css/style.css?v=f0862f00">
+<link rel="alternate" hreflang="es" href="https://carnetlisto.pages.dev/calculadora-pausas"><link rel="alternate" hreflang="en" href="https://carnetlisto.pages.dev/en/calculadora-pausas"><link rel="alternate" hreflang="de" href="https://carnetlisto.pages.dev/de/calculadora-pausas"><link rel="alternate" hreflang="fr" href="https://carnetlisto.pages.dev/fr/calculadora-pausas"><link rel="alternate" hreflang="nl" href="https://carnetlisto.pages.dev/nl/calculadora-pausas"><link rel="alternate" hreflang="sv" href="https://carnetlisto.pages.dev/sv/calculadora-pausas"><link rel="alternate" hreflang="no" href="https://carnetlisto.pages.dev/no/calculadora-pausas"><link rel="alternate" hreflang="da" href="https://carnetlisto.pages.dev/da/calculadora-pausas"><link rel="alternate" hreflang="fi" href="https://carnetlisto.pages.dev/fi/calculadora-pausas"><link rel="alternate" hreflang="ja" href="https://carnetlisto.pages.dev/ja/calculadora-pausas"><link rel="alternate" hreflang="x-default" href="https://carnetlisto.pages.dev/calculadora-pausas"><style>.ad.on::before{content:"Anzeige"}</style></head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<header class="site-head"><div class="wrap head-in">
+<a class="brand" href="/de/" aria-label="CarnetListo, Startseite"><svg viewbox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#FFD154"></rect><path d="M27 9h10L57 55H7Z" fill="#14263B"></path><path d="M32 14v7m0 6v8m0 7v9" stroke="#FFD154" stroke-width="3.5" stroke-linecap="round"></path><path d="M25 11 11 51M39 11l14 40" stroke="#FFF" stroke-width="1.2" stroke-linecap="round"></path></svg><span>CarnetListo</span></a>
+<nav class="nav" id="nav" aria-label="Hauptnavigation"><a href="/de/cap" data-cert="cap">CAP</a><a href="/de/rebt" data-cert="rebt">REBT</a><a href="/de/cdl" data-cert="cdl">CDL</a><a href="/de/permiso-b" data-cert="pb">Führerschein Klasse B</a><a href="/de/guias">Ratgeber</a><a href="/de/blog">Blog</a><a href="/de/calculadora-pausas" aria-current="page">Fahrpausen</a><a href="/de/progreso">Mein Fortschritt</a></nav>
+<div class="lang-switch"><select class="lang-select" id="site-language" aria-label="Sprache" title="Sprache"><option value="/calculadora-pausas">Español</option><option value="/en/calculadora-pausas">English</option><option value="/de/calculadora-pausas" selected>Deutsch</option><option value="/fr/calculadora-pausas">Français</option><option value="/nl/calculadora-pausas">Nederlands</option><option value="/sv/calculadora-pausas">Svenska</option><option value="/no/calculadora-pausas">Norsk</option><option value="/da/calculadora-pausas">Dansk</option><option value="/fi/calculadora-pausas">Suomi</option><option value="/ja/calculadora-pausas">日本語</option></select></div><button class="iconbtn" id="theme-btn" aria-label="Zwischen hellem und dunklem Design wechseln" title="Helles oder dunkles Design"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"></path></svg></button>
+<button class="iconbtn" id="menu-btn" aria-label="Menü öffnen" aria-expanded="false" aria-controls="nav"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
+</div></header>
+<main id="main">
+
+<p class="locale-notice wrap small" role="note">Die Sprache ändert nicht die geltenden Vorschriften. Übersetzung zu Lernzwecken; maßgeblich ist die amtliche Originalfassung.</p><section class="band tight"><div class="wrap">
+<p class="crumbs"><a href="/de/">Beginn</a></p>
+<h1>Kalkulator für Pausen und tägliche Fahrt</h1>
+<p class="lead">Angeben Sie, wie viel Sie fahren, und wir sagen Ihnen, wie viel Margen Sie vor der Pause und der Tagesgrenze bleiben.</p>
+<form class="tool" id="pausas" novalidate>
+<div class="fields">
+<div><label for="h1">Fahrt ab der letzten vollständigen Pause</label><div class="pair"><input id="h1" type="number" min="0" max="12" value="3" inputmode="numeric" aria-label="Stunden"><input id="m1" type="number" min="0" max="59" value="15" inputmode="numeric" aria-label="Minuten"></div><p class="small" style="margin:4px 0 0">Stunden und Minuten</p></div>
+<div><label for="h2">Gesamtbewegung heute</label><div class="pair"><input id="h2" type="number" min="0" max="12" value="7" inputmode="numeric" aria-label="Stunden"><input id="m2" type="number" min="0" max="59" value="30" inputmode="numeric" aria-label="Minuten"></div><p class="small" style="margin:4px 0 0">Stunden und Minuten</p></div>
+<div><label for="ext">Amplungen bis 10 Uhr bereits in dieser Woche genutzt</label><select id="ext"><option value="0">Keine</option><option value="1">Eine</option><option value="2">Zwei</option></select></div>
+</div>
+<div class="out" id="pausas-out" aria-live="polite"></div>
+</form>
+<div class="note warn"><strong>Das didaktische Werkzeug.</strong> Es ersetzt weder den Takograph noch die Vorschriften. Es berechnet weder die wöchentliche Grenze (56 h) noch die bisjährige (90 h), noch die täglichen und wöchentlichen Pause.</div>
+</div></section>
+<div class="wrap"><div class="ad" data-slot="tool"></div></div>
+<section class="band tight"><div class="wrap">
+<h2>Die Regeln, die Sie verwenden</h2>
+<ul class="facts-list">
+<li>tägliche Fahrt: 9 Stunden, bis zu 10 Stunden maximal zweimal pro Woche erweitert.<span class="s">Verordnung (EG) Nr. 561/2006, Art. 6</span></li>
+<li>45 Minuten Pause nach 4,5 Stunden Fahrt. Es kann in einem ersten Teil von mindestens 15 Minuten und einem zweiten Teil von mindestens 30 Minuten gebrochen werden.<span class="s">Verordnung (EG) Nr. 561/2006, Art. 7</span></li>
+</ul>
+<p>Möchten Sie diese Regeln üben? <a href="/de/test#cap-conduccion">Führungstest und Entspannung</a>.</p>
+</div></section>
+</main>
+<footer class="foot"><div class="wrap">
+<div class="foot-grid"><div><a class="brand" href="/de/"><svg viewbox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#FFD154"></rect><path d="M27 9h10L57 55H7Z" fill="#14263B"></path><path d="M32 14v7m0 6v8m0 7v9" stroke="#FFD154" stroke-width="3.5" stroke-linecap="round"></path><path d="M25 11 11 51M39 11l14 40" stroke="#FFF" stroke-width="1.2" stroke-linecap="round"></path></svg><span>CarnetListo</span></a><p class="small" style="margin-top:12px">Professionelle Zertifizierungstests mit der Norm vor. 140 Originalfragen, jede mit ihrer Quelle.</p></div><div><h3>Üben</h3><ul><li><a href="/de/cap">CAP-Übungstest</a></li><li><a href="/de/rebt">REBT-Übungstest</a></li><li><a href="/de/cdl">CDL-Übungstest (USA)</a></li><li><a href="/de/permiso-b">Übungstest Klasse B</a></li><li><a href="/de/calculadora-pausas">Fahrpausenrechner</a></li><li><a href="/de/progreso">Mein Lernfortschritt</a></li><li><a href="/de/perfil">Meine Profile</a></li></ul></div><div><h3>Ressourcen</h3><ul><li><a href="/de/blog">Blog</a></li><li><a href="/de/sobre-nosotros">Über uns</a></li><li><a href="/de/guias">Illustrierte Ratgeber</a></li><li><a href="/de/normativa">Vorschriften und Quellen</a></li><li><a href="/de/convocatorias">Prüfungstermine</a></li><li><a href="/de/paises">Abgedeckte Länder</a></li><li><a href="/de/metodologia">Wie wir Fragen erstellen</a></li></ul></div><div><h3>Rechtliches</h3><ul><li><a href="/de/terminos">Nutzungsbedingungen</a></li><li><a href="/de/descargo">Haftungsausschluss</a></li><li><a href="/de/aviso-legal">Impressum</a></li><li><a href="/de/privacidad">Datenschutz</a></li><li><a href="/de/cookies">Cookies</a></li><li><a href="/de/contacto">Kontakt</a></li><li><button class="linkbtn" id="ad-prefs" hidden>Werbepräferenzen</button></li></ul></div></div>
+<p class="fine">CarnetListo ist ein unabhängiges Projekt: Es ist nicht mit der DGT, dem Verkehrsministerium oder einem Prüfungsorgan verbunden. Die Fragen sind von eigener Redaktion und sind keine offiziellen Prüfungsfragen.</p>
+</div></footer>
+<script src="/de/config/config.js?v=f0862f00"></script><script src="/config/ads-config.js?v=f0862f00"></script><script src="/de/js/preguntas.js?v=f0862f00"></script><script src="/de/js/app.js?v=f0862f00"></script>
+<script>document.getElementById("site-language").addEventListener("change",function(){location.href=this.value+location.hash;});</script></body>
+</html>

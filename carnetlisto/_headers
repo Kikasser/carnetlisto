@@ -15,3 +15,48 @@
   Cache-Control: no-cache
 /sw.js
   Cache-Control: no-cache
+
+/en/js/*
+  Cache-Control: no-cache
+/en/config/*
+  Cache-Control: no-cache
+
+/de/js/*
+  Cache-Control: no-cache
+/de/config/*
+  Cache-Control: no-cache
+
+/fr/js/*
+  Cache-Control: no-cache
+/fr/config/*
+  Cache-Control: no-cache
+
+/nl/js/*
+  Cache-Control: no-cache
+/nl/config/*
+  Cache-Control: no-cache
+
+/sv/js/*
+  Cache-Control: no-cache
+/sv/config/*
+  Cache-Control: no-cache
+
+/no/js/*
+  Cache-Control: no-cache
+/no/config/*
+  Cache-Control: no-cache
+
+/da/js/*
+  Cache-Control: no-cache
+/da/config/*
+  Cache-Control: no-cache
+
+/fi/js/*
+  Cache-Control: no-cache
+/fi/config/*
+  Cache-Control: no-cache
+
+/ja/js/*
+  Cache-Control: no-cache
+/ja/config/*
+  Cache-Control: no-cache

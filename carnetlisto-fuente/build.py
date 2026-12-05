@@ -124,8 +124,7 @@ def A(path):
 def AV(path):
     return A(path) + "?v=" + VER
 
-ICON = ('<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#FFC400"/><g stroke="#172033" stroke-width="3.5" stroke-linecap="round">'
-        '<path d="M32 8v10M32 46v10M8 32h10M46 32h10M15 15l7 7M42 42l7 7M49 15l-7 7M22 42l-7 7"/></g><circle cx="32" cy="32" r="7" fill="#172033"/></svg>')
+ICON = '<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#FFD154"/><path d="M27 9h10L57 55H7Z" fill="#14263B"/><path d="M32 14v7m0 6v8m0 7v9" stroke="#FFD154" stroke-width="3.5" stroke-linecap="round"/><path d="M25 11 11 51M39 11l14 40" stroke="#FFF" stroke-width="1.2" stroke-linecap="round"/></svg>'
 MOON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg>'
 MENU = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>'
 
