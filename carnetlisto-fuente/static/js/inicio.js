@@ -44,7 +44,7 @@
       }).join("") + '</div><div id="lic-info" class="licinfo" aria-live="polite">' + licInfo(c, cur) + "</div></fieldset>" : "";
       return licHtml + '<fieldset class="cfield"><legend>' + (lics.length ? "O elige un carnet profesional" : "¿Qué carnet quieres sacar?") + '</legend><div class="picker" style="margin:0">' + P.certsFor(c.code).map(function (k) {
         var i = P.info(k, c.code);
-        return '<button type="button" class="pick ' + k + '" data-cert="' + k + '"><b>' + esc(i.name) + "</b><span>" + esc(i.desc) + " " + count(k, c.code) + " preguntas.</span></button>";
+        return '<button type="button" class="pick ' + k + '" data-cert="' + k + '"><i class="ico" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false">' + i.ico + "</svg></i><b>" + esc(i.name) + "</b><span>" + esc(i.desc) + " " + count(k, c.code) + " preguntas.</span></button>";
       }).join("") + "</div></fieldset>";
     }
     function licInfo(c, l) {

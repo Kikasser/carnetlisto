@@ -90,3 +90,8 @@ Edita `preguntas.py` con la función `q(bloque, enunciado, correcta, [3 incorrec
 - El Real Decreto 487/2026 reforma el 284/2021 (junio de 2026). No se ha verificado su fecha de entrada en vigor.
 - Los perfiles no se sincronizan entre dispositivos; si borras los datos del navegador sin copia, pierdes el progreso.
 - Las páginas legales son un borrador.
+
+## Diseño: fichas por carnet y desplegables
+
+- Cada carnet tiene un pictograma propio y un motivo en la cabecera de su ficha (anillos de disco de tacógrafo, trama de circuito, cuadrícula de registro de horas y línea discontinua de carretera). Están en `ICONS` de `build.py`; para un carnet nuevo, añade su pictograma y su clase `.cert.<clave>` en `style.css`.
+- Los selectores (`select`) llevan una pestaña amarilla con flecha y los desplegables de preguntas frecuentes son fichas que se abren; el menú del móvil es una cuadrícula de dos columnas. Todo se ajusta al modo oscuro y respeta `prefers-reduced-motion`.

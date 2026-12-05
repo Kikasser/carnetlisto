@@ -54,7 +54,7 @@
     pool: function () { var f = CL.profile.focus(); return D.questions.filter(function (q) { return inScope(q) && f.indexOf(CL.block[q.b].cert) > -1; }); },
     info: function (c, code) {
       var base = D.certs[c], by = (base.by || {})[code === undefined ? cur().country : code];
-      return { name: by && by.name || base.name, short: by && by.short || base.short, desc: by && by.desc || base.desc };
+      return { name: by && by.name || base.name, short: by && by.short || base.short, desc: by && by.desc || base.desc, ico: base.ico || "" };
     },
     set: function (country, cert, lic) { var p = cur(); p.country = country || null; p.cert = cert || null; p.lic = lic || null; psave(); },
     lic: function (p) { p = p || cur(); var c = has(COUNTRY, p.country || "") ? COUNTRY[p.country] : null; return (c && c.lics || []).filter(function (l) { return l.id === p.lic; })[0] || null; },

@@ -54,6 +54,16 @@ SRC = {
 CERTS = {"cap": {"name": "CAP de conductores", "short": "CAP"}, "rebt": {"name": "REBT de baja tensión", "short": "REBT"},
          "cdl": {"name": "CDL de conductores de carga (EE. UU.)", "short": "CDL"},
          "pb": {"name": "Permiso B: normas de circulación", "short": "Permiso B"}}
+# Pictogramas propios (trazo), uno por carnet: camión, cuadro eléctrico, escudo con registro de horas y coche.
+ICONS = {
+    "cap": '<rect x="4" y="11" width="24" height="21" rx="2"/><path d="M28 18h8.5l6.5 8v6H28z"/><circle cx="13" cy="35" r="4.5" fill="currentColor" stroke="none"/><circle cx="36" cy="35" r="4.5" fill="currentColor" stroke="none"/>',
+    "rebt": '<rect x="9" y="5" width="30" height="38" rx="4"/><path d="M27 11 17 26h7l-3 11 10-15h-7z" fill="currentColor" stroke="none"/>',
+    "cdl": '<path d="M24 5c6 3.5 12 4.5 17 4.5V23c0 10-7 17-17 21C14 40 7 33 7 23V9.5C12 9.5 18 8.5 24 5z"/><path d="M15 31h5v-9h9v9h5"/>',
+    "pb": '<rect x="5" y="27" width="38" height="12" rx="3"/><path d="M10 27l4-10c.8-2 2-2.5 4-2.5h12c2 0 3.2.5 4 2.5l4 10"/><circle cx="14" cy="39" r="4.5" fill="currentColor" stroke="none"/><circle cx="34" cy="39" r="4.5" fill="currentColor" stroke="none"/>',
+}
+def ico(k):
+    return '<span class="ico" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false">%s</svg></span>' % ICONS[k]
+CHEAD_RE = re.compile(r'(<div class="cert (cap|rebt|cdl|pb)"[^>]*>)<div><h2>(.*?)</h2>')
 CERT_PAGE = {"pb": "permiso-b"}  # el carnet "pb" vive en /permiso-b
 PAGE_CERT = {v: k for k, v in CERT_PAGE.items()}
 CP = lambda c: CERT_PAGE.get(c, c)
@@ -78,7 +88,7 @@ for b in BLOCKS:
     BSCOPE[b["id"]] = sc.pop()
 NUE = len([q for q in questions if q["s"] == "UE"])
 NUS = len([q for q in questions if q["s"] == "US"])
-data = dict(verified=VERIFIED, certs={k: {"name": v["name"], "short": v["short"], "desc": CERT_INFO[k]["desc"], "by": CERT_INFO[k]["by_country"]} for k, v in CERTS.items()},
+data = dict(verified=VERIFIED, certs={k: {"name": v["name"], "short": v["short"], "desc": CERT_INFO[k]["desc"], "by": CERT_INFO[k]["by_country"], "ico": ICONS[k]} for k, v in CERTS.items()},
             countries=[dict({k: c[k] for k in ("code", "badge", "name", "live", "scopes")}, lics=c.get("lics", [])) for c in COUNTRIES], scopeLabel=SCOPE_LABEL,
             blocks=[dict({k: b[k] for k in ("id", "cert", "name", "short")}, s=BSCOPE[b["id"]]) for b in BLOCKS],
             src={k: {"n": v[0], "u": v[1]} for k, v in SRC.items()}, questions=questions)
@@ -122,6 +132,7 @@ NAV = [("cap", "CAP"), ("rebt", "REBT"), ("cdl", "CDL"), ("permiso-b", "Permiso 
 PAGES = {}  # nombre -> html
 
 def page(name, title, desc, body, scripts=("app",), noindex=False, current=None, full_title=None, ld=None, scope=None):
+    body = CHEAD_RE.sub(lambda m: '%s<header class="chead">%s<h2>%s</h2></header><div>' % (m.group(1), ico(m.group(2)), m.group(3)), body)
     ttl = full_title or ("%s | CarnetListo" % title)
     canon = "" if (not PROD or name == "404") else '<link rel="canonical" href="%s%s">' % (DOMAIN, "/" if name == "index" else "/" + name)
     pwa = ('<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png">' if PROD else "")
@@ -243,7 +254,7 @@ index_body = """
 <section class="hero"><div class="wrap hero-grid">
 <div>
 <h1>Practica el test con la norma delante</h1>
-<p class="lead">Simuladores del CAP de conductores y del REBT. Cada pregunta explica la respuesta y cita el artículo del que sale, con la fecha en que lo comprobamos.</p>
+<p class="lead">Tests del CAP de conductores, del REBT, del CDL de EE. UU. y del permiso B. Cada pregunta explica la respuesta y cita el artículo del que sale, con la fecha en que lo comprobamos.</p>
 <div class="btns" id="hero-btns"><a class="btn" href="%(cap)s">Test del CAP</a><a class="btn ghost" href="%(rebt)s">Test del REBT</a><a class="btn ghost" href="%(cdl)s">Test del CDL (EE. UU.)</a><a class="btn ghost" href="%(pb)s">Test del permiso B</a></div>
 <div id="start-root"></div>
 <p class="small" style="margin-top:18px">%(nq)s preguntas originales por ahora, en %(nb)d bloques. Es un banco inicial en ampliación.</p>
@@ -264,7 +275,7 @@ index_body = """
 
 <section class="band" data-anycert><div class="wrap">
 <h2>Cuatro certificaciones, %(nb)d bloques</h2>
-<p class="lead" style="margin-bottom:28px">Empezamos por tres exámenes con mucha norma y mucha cifra que memorizar.</p>
+<p class="lead" style="margin-bottom:28px">Cuatro carnets con mucha norma y mucha cifra que memorizar. Cada uno, con las fuentes que lo respaldan.</p>
 <div class="cert cap" data-cert="cap"><div><h2>CAP de conductores</h2><p>Tiempos de conducción y descansos, tacógrafo y formación del CAP. Las cifras salen del Reglamento (CE) 561/2006, del Reglamento (UE) 165/2014 y del Real Decreto 284/2021.</p>
 <div class="btns"><a class="btn" href="%(tcap)s">Hacer un simulacro</a><a class="btn ghost" href="%(cap)s">Ver el CAP</a></div></div>
 <div>%(rows_cap)s</div></div>
@@ -393,7 +404,7 @@ pb_body = """
 <h1>Test del permiso B: normas de circulación</h1>
 <p class="lead">Un primer test con las normas del permiso B que hemos podido contrastar con fuentes oficiales: velocidad, prioridad y glorietas, señales, alcohol, puntos, multas, ITV y baliza V-16. Cada respuesta lleva su fuente.</p>
 <div class="btns"><a class="btn" data-sim="pb" href="%(sim)s">Simulacro de %(n)d preguntas</a><a class="btn ghost" href="%(rep)s">Repaso inteligente</a></div>
-<div class="note" style="margin-top:18px"><strong>Qué es y qué no es.</strong> No es el examen teórico de la DGT ni reproduce sus preguntas. Es un banco inicial de %(nb)d preguntas originales sobre ocho temas. Faltan, entre otros, las señales, la prioridad de paso y la mecánica básica. Si necesitas esos temas, pídenoslos desde <a href="%(con)s#pedir=ES-B">contacto</a>.</div>
+<div class="note" style="margin-top:18px"><strong>Qué es y qué no es.</strong> No es el examen teórico de la DGT ni reproduce sus preguntas. Es un banco inicial de %(nb)d preguntas originales sobre ocho temas. Faltan, entre otros, reconocer las señales por su dibujo, los adelantamientos, la distancia de seguridad y la mecánica básica. Si necesitas esos temas, pídenoslos desde <a href="%(con)s#pedir=ES-B">contacto</a>.</div>
 </div></section>
 <div class="road" aria-hidden="true"></div>
 <section class="band tight"><div class="wrap"><div class="cert pb" style="grid-template-columns:1fr"><div><h2>Elige un bloque</h2>%(rows)s</div></div></div></section>
