@@ -4,6 +4,29 @@
   if (!app || !CL) return;
   var esc = CL.esc;
   var shuffle = function (a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
+  // Track displayed questions, so abandoning a test never consumes unseen items.
+  var sessionCounts = {};
+  function exposureCounts(cert) {
+    var key = CL.profile.key('cl_rotation_v1:' + cert);
+    try {
+      var counts = JSON.parse(CL.ls.get(key) || 'null');
+      if (counts && typeof counts === 'object' && !Array.isArray(counts)) sessionCounts[key] = counts;
+    } catch (e) {}
+    return {key: key, counts: sessionCounts[key] || (sessionCounts[key] = {})};
+  }
+  function rotatingSample(pool, cert, size) {
+    var counts = exposureCounts(cert).counts;
+    return shuffle(pool).sort(function (left, right) {
+      return (counts[left.id] || 0) - (counts[right.id] || 0);
+    }).slice(0, size);
+  }
+  function markDisplayed(item) {
+    if (item.displayed || run.mode !== "sim") return;
+    var state = exposureCounts(run.cert);
+    state.counts[item.q.id] = (state.counts[item.q.id] || 0) + 1;
+    CL.ls.set(state.key, JSON.stringify(state.counts));
+    item.displayed = true;
+  }
   var run = null, timerId = null;
   var certName = function (c) { return CL.profile.info(c).name; };
   var inCert = function (c) { return D.questions.filter(function (q) { return CL.block[q.b].cert === c && CL.inScope(q); }); };
@@ -48,7 +71,11 @@
   }
 
   function start(mode, list, title, cert) {
-    run = { mode: mode, list: list.map(function (q) { var o = shuffle([0, 1, 2, 3]); return { q: q, order: o, pick: null }; }), i: 0, t0: Date.now(), title: title, cert: cert };
+    run = { mode: mode, list: list.map(function (q) { var o = q.o.map(function (_, i) { return i; });
+      if (mode === "sim" && cert === "pb") {
+        o = [q.a].concat(shuffle(o.filter(function (i) { return i !== q.a; })).slice(0, 2));
+      }
+      o = shuffle(o); return { q: q, order: o, pick: null }; }), i: 0, t0: Date.now(), title: title, cert: cert };
     setTitle(title); question();
     if (mode === "sim") { stopTimer(); timerId = setInterval(tick, 1000); }
   }
@@ -64,6 +91,7 @@
 
   function question() {
     var it = run.list[run.i], q = it.q, sim = run.mode === "sim", last = run.i === run.list.length - 1;
+    markDisplayed(it);
     app.innerHTML = dashes() +
       '<p class="meta">' + esc(run.title) + " · pregunta " + (run.i + 1) + " de " + run.list.length + (run.title === CL.block[q.b].name ? "" : " · " + esc(CL.block[q.b].short)) + (sim ? ' · <span class="timer" id="timer">' + fmtT(Math.floor((Date.now() - run.t0) / 1000)) + "</span>" : "") + "</p>" +
       '<h1 class="qtext">' + esc(q.q) + '</h1><div class="opts" role="group" aria-label="Respuestas">' +
@@ -148,7 +176,7 @@
     if ((m = h.match(/^(\w+)-(simulacro|repaso|falladas)$/)) && D.certs[m[1]]) {
       var c = m[1], qs = inCert(c);
       if (!qs.length) return unavailable();
-      if (m[2] === "simulacro") return start("sim", shuffle(qs).slice(0, 30), "Simulacro " + certName(c), c);
+      if (m[2] === "simulacro") return start("sim", rotatingSample(qs, c, 30), "Simulacro " + certName(c), c);
       if (m[2] === "repaso") return start("pra", pickRepaso(c), "Repaso " + certName(c), c);
       var w = shuffle(qs.filter(function (q) { return CL.store.state(q.id) === "wrong"; })).slice(0, 10);
       if (!w.length) return certHome(c);

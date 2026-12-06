@@ -62,6 +62,15 @@ const historyKey = 'cl-study-v1:' + (market || location.pathname.split('/').filt
 let history = {};
 try { history = JSON.parse(localStorage.getItem(historyKey)) || {}; } catch {}
 const mode = $('#mode');
+const visitsKey = historyKey + ':exposures:'; 
+let visits = {};
+function readVisits() {
+  try {
+    const stored = JSON.parse(localStorage.getItem(visitsKey + filter));
+    if (stored && typeof stored === 'object' && !Array.isArray(stored)) visits[filter] = stored;
+  } catch {}
+  return visits[filter] || (visits[filter] = {});
+}
 function updateStats() {
   if (!$('#study-count')) return;
   const pool = eligible(filter);
@@ -71,10 +80,20 @@ function begin(){
 const pool = eligible(filter);
 const active = mode?.value || 'all';
 list = shuffle(pool.filter(q => active === 'unseen' ? !(q.kind in history) : active === 'mistakes' ? history[q.kind] === false : true));
+if (active === 'all' || active === 'quick') {
+  const counts = readVisits();
+  list.sort((a,b) => (counts[a.kind] || 0) - (counts[b.kind] || 0));
+}
 if (active === 'quick') list = list.slice(0, 10);
 updateStats();index=0;score=0;setHidden('#result',true);setHidden('#stage',false);render()}
 function render(){if(index>=list.length){setHidden('#stage',true);setHidden('#result',false);setText('#result-score',list.length ? score+' / '+list.length+' · '+Math.round(score/list.length*100)+'%' : t.empty);$('#progress-bar').style.width='100%';setText('#progress-text',list.length+' / '+list.length);$('#result').focus();return}
-answered=false;const q=list[index];setText('#progress-text',(index+1)+' / '+list.length);$('#progress-bar').style.width=(index/list.length*100)+'%';setText('#question',q.prompt);draw(q);setHidden('#feedback',true);setHidden('#next',true);const box=$('#options');box.replaceChildren();
+answered=false;const q=list[index];
+if (!mode || ['all','quick'].includes(mode.value)) {
+  const counts = readVisits();
+  counts[q.kind] = (counts[q.kind] || 0) + 1;
+  try {localStorage.setItem(visitsKey + filter, JSON.stringify(counts));} catch {}
+}
+setText('#progress-text',(index+1)+' / '+list.length);$('#progress-bar').style.width=(index/list.length*100)+'%';setText('#question',q.prompt);draw(q);setHidden('#feedback',true);setHidden('#next',true);const box=$('#options');box.replaceChildren();
 for(const option of shuffle(q.options)){const b=document.createElement('button');b.textContent=option;b.type='button';b.addEventListener('click',()=>answer(q,option,b));box.append(b)}$('#question').focus({preventScroll:true});}
 function answer(q,option,b){if(answered)return;answered=true;let correct=option===q.correct;history[q.kind] = correct;
 try { localStorage.setItem(historyKey, JSON.stringify(history)); } catch {}

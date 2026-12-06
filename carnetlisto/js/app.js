@@ -248,7 +248,7 @@
     var q = CL.q[box.dataset.q], f = CL.profile.focus();
     if (!q || !inScope(q) || f.indexOf(CL.block[q.b].cert) < 0) q = CL.profile.pool()[0];
     if (!q) { var sec = box.closest("section"); if (sec) sec.hidden = true; return; }
-    var order = [0, 1, 2, 3].sort(function () { return Math.random() - 0.5; });
+    var order = q.o.map(function (_, i) { return i; }).sort(function () { return Math.random() - 0.5; });
     box.innerHTML = '<p class="meta">' + CL.esc(CL.block[q.b].name) + '</p><h3 class="qtext" style="font-size:1.5rem">' + CL.esc(q.q) + '</h3><div class="opts">' +
       order.map(function (i, n) {
         return '<button class="opt" data-i="' + i + '"><span class="k">' + "ABCD"[n] + "</span><span>" + CL.esc(q.o[i]) + '</span><span class="mark"></span></button>';

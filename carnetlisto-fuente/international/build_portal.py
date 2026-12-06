@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
+import hashlib, re
 import argparse, html, json, shutil, sys
 from pathlib import Path
 from lxml import html as LH, etree
 from data import MARKETS, PERMITS
+from spanish_b import extend_spanish_bank
 ROOT=Path(__file__).parent
 LANGS=['es','en','de','fr','nl','sv','no','da','fi','ja','ru']
 NAMES=['Español','English','Deutsch','Français','Nederlands','Svenska','Norsk','Dansk','Suomi','日本語','Русский']
@@ -42,7 +44,7 @@ def hub(l):
   note=T('ca_note') if m=='us-ca' else T('gb_note') if m=='gb' else T('shared')
   cards.append(f'<a class="country" href="{url(l,m)}"><span class="code">{code}</span><strong>{T(m)}</strong><small>{e(authority)}</small><small>{note}</small><span class="go">{len(qs)} {T("questions")} · {T("test")} →</span></a>')
  return f'<section class="hero"><div class="shell"><div class="eyebrow">CARNETLISTO · GLOBAL DRIVE</div><h1>{T("title")}</h1><p>{T("subtitle")}</p><div class="dashboard"><div class="stat"><strong>{len({entry[0] for entry in MARKETS.values()})}</strong><span>{T("country")}</span></div><div class="stat"><strong>{len(LANGS)}</strong><span>{T("language")}</span></div><div class="stat"><strong>{counts}</strong><span>{T("questions")} · {T("rules")}</span></div><div class="stat"><strong>4</strong><span>{T("vehicles")}</span></div></div></div></section><section class="shell section"><h2>{T("choose")}</h2><div class="grid">{"".join(cards)}</div><p class="notice">{T("coverage")} {T("notice")}</p></section><section class="shell section"><h2>{T("legacy")}</h2><p>{T("legacy_note")}</p><div class="grid"><a class="country" href="{old(l,"permiso-b")}"><strong>🇪🇸 B · DGT</strong></a><a class="country" href="{old(l,"cap")}"><strong>🇪🇺 CAP</strong></a><a class="country" href="{old(l,"cdl")}"><strong>{T("federal")}</strong></a><a class="country" href="{old(l,"rebt")}"><strong>REBT</strong></a></div><p><a href="{old(l,"legacy")}">{T("legacy")} →</a></p></section>'
-def country(l,m):
+def country(l,m,spanish_b_count=None):
  T=lambda k:e(txt(l,k));code,authority,qs=MARKETS[m]
  questions=[]
  for kind,correct,alts,v,src,ref in qs:
@@ -57,8 +59,10 @@ def country(l,m):
  modes=''.join(f'<option value="{key}">{T(key)}</option>' for key in ['all','quick','unseen','mistakes'])
  review=''.join(f'<details><summary>{e(q["prompt"])}</summary><p><strong>{T("answer")}: {e(q["correct"])}</strong> {e(q["explanation"])} · <a href="{e(q["source"])}" target="_blank" rel="noopener noreferrer">{T("source")} {e(q["ref"])}</a></p></details>' for q in questions)
  extra= f'<p><a href="{old(l,"cdl")}">{T("federal")} →</a></p>' if m=='us-ca' else f'<p><a href="{old(l,"permiso-b")}">DGT · B →</a> · <a href="{old(l,"cap")}">CAP →</a></p>' if m=='es' else ''
+ if (l,m)==('es','es') and spanish_b_count:
+  extra=f'<p><a class="button primary" href="/test#pb-simulacro">Permiso B · Test de 30 preguntas</a></p><p>Banco de {spanish_b_count} preguntas. El siguiente test da prioridad a las que todavía no has visto en este perfil.</p>'+extra
  scene='<svg class="question-scene" viewBox="0 0 900 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="900" height="220" fill="#273c52"/><circle cx="745" cy="64" r="48" fill="#ffd154" opacity=".65"/><path d="M0 128 130 55 235 118 335 65 440 125 570 50 770 125 900 48V220H0Z" fill="#172e42"/><path d="M350 220 435 100H465L550 220Z" fill="#465667"/><path d="M450 124V144M450 155V185M450 198V220" stroke="#ffd154" stroke-width="4" stroke-dasharray="12 8"/><rect x="618" y="56" width="58" height="58" rx="10" fill="#ffd154" stroke="#fff" stroke-width="2"/><text id="scene-label" x="647" y="91" text-anchor="middle" font-size="23" font-weight="900" fill="#14263b">?</text><text id="scene-country" x="40" y="43" fill="#fff" font-weight="800" font-size="21"></text><text id="scene-car" x="450" y="211" fill="#fff" font-size="38" text-anchor="middle">◇</text></svg>'
- return f'<section class="hero"><div class="shell"><div class="eyebrow">{code} · {e(authority)}</div><h1>{T(m)}</h1><p>{T("shared")} {note}</p><div class="dashboard"><div class="stat"><strong>{len(qs)}</strong><span>{T("questions")}</span></div><div class="stat"><strong>{len(vehicles)}</strong><span>{T("vehicles")}</span></div></div></div></section><section class="shell section"><div class="crumb"><a href="{url(l)}">← {T("home")}</a></div><h2>{T("license")}</h2><label class="practice-permit">{T("license")}<select id="permit-main">{permit_options(l,m)}</select></label><div class="filters">{filters}</div><label class="practice-permit">{T("mode")}<select id="mode">{modes}</select></label><p id="study-count"></p><p class="notice">{T("coverage")} {T("notice")}</p><div class="panel">{scene}<div class="roadprogress"><span id="progress-bar"></span></div><div class="panelbody"><div class="mini">{T("progress")} · <span id="progress-text"></span></div><div id="stage"><div id="question" class="question" tabindex="-1"></div><div id="options" class="options"></div><div id="feedback" class="feedback" aria-live="polite" hidden><strong id="verdict"></strong><p id="answer"></p><p id="explanation"></p><a id="question-source" target="_blank" rel="noopener noreferrer"></a></div><button class="button primary" id="next" type="button" hidden style="margin-top:16px">{T("next")} →</button></div><div id="result" tabindex="-1" hidden><h2>{T("results")}</h2><p id="result-score" class="question"></p><button class="button primary" id="again" type="button">{T("again")}</button></div></div></div><script id="quiz-data" type="application/json">{data}</script>{extra}</section><section class="shell section review"><h2>{T("review")}</h2>{review}</section><section class="shell section"><h2>{T("sources")}</h2><p>{T("check")} · 2026-12-05</p><ul class="sources">{source_list}</ul></section>'
+ return f'<section class="hero"><div class="shell"><div class="eyebrow">{code} · {e(authority)}</div><h1>{T(m)}</h1><p>{T("shared")} {note}</p><div class="dashboard"><div class="stat"><strong>{len(qs)}</strong><span>{T("questions")}</span></div><div class="stat"><strong>{len(vehicles)}</strong><span>{T("vehicles")}</span></div></div></div></section><section class="shell section"><div class="crumb"><a href="{url(l)}">← {T("home")}</a></div><h2>{T("license")}</h2>{extra if (l,m)==("es","es") else ""}<label class="practice-permit">{T("license")}<select id="permit-main">{permit_options(l,m)}</select></label><div class="filters">{filters}</div><label class="practice-permit">{T("mode")}<select id="mode">{modes}</select></label><p id="study-count"></p><p class="notice">{T("coverage")} {T("notice")}</p><div class="panel">{scene}<div class="roadprogress"><span id="progress-bar"></span></div><div class="panelbody"><div class="mini">{T("progress")} · <span id="progress-text"></span></div><div id="stage"><div id="question" class="question" tabindex="-1"></div><div id="options" class="options"></div><div id="feedback" class="feedback" aria-live="polite" hidden><strong id="verdict"></strong><p id="answer"></p><p id="explanation"></p><a id="question-source" target="_blank" rel="noopener noreferrer"></a></div><button class="button primary" id="next" type="button" hidden style="margin-top:16px">{T("next")} →</button></div><div id="result" tabindex="-1" hidden><h2>{T("results")}</h2><p id="result-score" class="question"></p><button class="button primary" id="again" type="button">{T("again")}</button></div></div></div><script id="quiz-data" type="application/json">{data}</script>{extra if (l,m)!=("es","es") else ""}</section><section class="shell section review"><h2>{T("review")}</h2>{review}</section><section class="shell section"><h2>{T("sources")}</h2><p>{T("check")} · 2026-12-05</p><ul class="sources">{source_list}</ul></section>'
 def preserve_legacy(root,l):
  if l=="ru":return
  folder=root if l=='es' else root/l
@@ -79,6 +83,7 @@ def legal_page(title,page,body):
  return f'<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(title)} | CarnetListo</title><link rel="canonical" href="{DOMAIN}{old("ru",page)}"><link rel="icon" href="/img/favicon.svg"><link rel="stylesheet" href="/international/portal.css?v=2"><script defer src="/international/portal.js?v=3"></script></head><body>{header("ru",None)}<main id="main" class="shell section"><h1>{e(title)}</h1>{body}</main>{footer("ru")}</body></html>'
 def build(root):
  root=Path(root);(root/'international').mkdir(exist_ok=True)
+ spanish_b_count=extend_spanish_bank(root)
  for filename in ['portal.css','portal.js']:shutil.copyfile(ROOT/filename,root/'international'/filename)
  for l in LANGS:
   preserve_legacy(root,l)
@@ -86,7 +91,7 @@ def build(root):
   folder.mkdir(exist_ok=True)
   (folder/'index.html').write_text(wrap(l,None,hub(l)),encoding='utf-8')
   for m in MARKETS:
-   dest=folder/'drive'/m;dest.mkdir(parents=True,exist_ok=True);(dest/'index.html').write_text(wrap(l,m,country(l,m)),encoding='utf-8')
+   dest=folder/'drive'/m;dest.mkdir(parents=True,exist_ok=True);(dest/'index.html').write_text(wrap(l,m,country(l,m,spanish_b_count)),encoding='utf-8')
  for page,(title,body) in RU_LEGAL.items():
   (root/"ru"/(page+".html")).write_text(legal_page(title,page,body),encoding="utf-8")
  # All old canonical URLs remain, and country-specific canonical pages enter the sitemap.
@@ -107,7 +112,9 @@ def build(root):
    n=etree.SubElement(rootel,'{'+ns+'}url');etree.SubElement(n,'{'+ns+'}loc').text=loc
  sm.write(str(root/'sitemap.xml'),encoding='utf-8',xml_declaration=True,pretty_print=True)
  # Old service worker should not retain the previous home for offline users.
- sw=root/'sw.js';s=sw.read_text();s=s.replace('const V="global-v1-cl-','const V="global-v2-cl-',1).replace('const V="cl-','const V="global-v2-cl-',1);sw.write_text(s)
+ sw=root/'sw.js'
+ revision=hashlib.sha256(b''.join((root/'js'/name).read_bytes() for name in ['preguntas.js','engine.js','app.js'])).hexdigest()[:12]
+ sw.write_text(re.sub(r'const V="[^"]+";', f'const V="global-bank-{revision}";', sw.read_text(), count=1))
  print(f'Global portal: {len(LANGS)} languages, {len(MARKETS)} jurisdictions, {sum(len(v[2]) for v in MARKETS.values())} new questions, {len(LANGS)*len(MARKETS)} country pages')
 if __name__=='__main__':
  p=argparse.ArgumentParser();p.add_argument('--root',type=Path,required=True);a=p.parse_args();build(a.root)
