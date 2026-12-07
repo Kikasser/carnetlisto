@@ -14,15 +14,24 @@ def main():
     if a.all_languages:assert len(active)==10,active
     spanish=parseqs(r/"js/preguntas.js")
     pages={x.stem for x in r.glob("*.html")}
-    assert len(spanish["questions"])==140 and len(pages)>=48
-    import sys
+    # El banco de permiso B (international/permit_banks/es/b.tsv) solo se añade al español, con tres opciones por pregunta.
+    import csv,sys
+    RGC="es-b-rgc-"
+    core=lambda qs:[q for q in qs if not q["id"].startswith(RGC)]
+    bank=[q for q in spanish["questions"] if q["id"].startswith(RGC)]
+    tsv=Path(__file__).resolve().parent.parent/"international/permit_banks/es/b.tsv"
+    rows=list(csv.DictReader(tsv.open(encoding="utf-8",newline=""),delimiter="\t"))
+    assert len(core(spanish["questions"]))==140 and len(pages)>=48
+    assert len(bank)==len(rows) and len({q["id"] for q in bank})==len(bank),(len(bank),len(rows))
+    for q in bank:assert len(q["o"])==3 and len(set(q["o"]))==3 and q["a"]==0 and q["e"] and q["sk"],q["id"]
     sys.path.insert(0,str(Path(__file__).resolve().parent.parent/"international"))
     import build_portal as portal
     urls={}
     for lang in active:
         base=r if lang=="es" else r/lang;assert {p.stem for p in base.glob("*.html")}==pages
         data=parseqs(base/"js/preguntas.js")
-        for o,q in zip(spanish["questions"],data["questions"]):
+        assert len(core(data["questions"]))==140 and len(data["questions"])==(140+len(rows) if lang=="es" else 140),lang
+        for o,q in zip(core(spanish["questions"]),core(data["questions"])):
             for k in ("id","b","sk","s","a"):assert o[k]==q[k],(lang,o["id"],k)
             assert len(q["o"])==4 and len(set(q["o"]))==4,(lang,q["id"],q["o"])
         for p in (base/"js").glob("*.js"):subprocess.run(["node","--check",str(p)],check=True)
@@ -61,15 +70,16 @@ def main():
                 assert alts=={x:DOMAIN+portal.url("es" if x=="x-default" else x,market) for x in portal.LANGS+["x-default"]}
                 assert len(doc.xpath('//select[@id="site-language"]/option'))==len(portal.LANGS)
                 assert len(doc.xpath('//select[@id="jurisdiction"]/option'))==len(portal.MARKETS)+1
-                assert doc.xpath('//select[@id="permit"]/option/@value')==["all","car","moto","truck","bus"]
-                assert doc.xpath('//select[@id="permit-main"]/option/@value')==["all","car","moto","truck","bus"]
+                vehicles=list(portal.PERMITS.get(market,dict.fromkeys(["car","moto","truck","bus"])))
+                assert doc.xpath('//select[@id="permit"]/option/@value')==["all",*vehicles]
+                assert doc.xpath('//select[@id="permit-main"]/option/@value')==["all",*vehicles]
                 records=json.loads(doc.xpath('//script[@id="quiz-data"]/text()')[0])["questions"]
                 assert len(records)==len(questions)
                 for q,raw in zip(records,questions):
                     assert q["correct"]==portal.txt(lang,raw[1]) and q["source"]==raw[4]
                     assert len(q["options"])==len(set(q["options"])) and q["correct"] in q["options"]
                     assert q["source"].startswith("https://") and q["prompt"]!=q["kind"]
-                for v in ("car","moto","truck","bus"):
+                for v in vehicles:
                     assert any(q["vehicle"]=="all" or v in q["vehicle"].split(",") for q in records)
                 urls[DOMAIN+portal.url(lang,market)]=[]
                 expected+=1
@@ -89,5 +99,5 @@ def main():
         assert loc in urls and not any("noindex" in x for x in urls[loc]),loc
     assert (r/"ads.txt").read_text().strip()=="google.com, pub-2189538164956745, DIRECT, f08c47fec0942fa0"
     assert '"enabled": false' in (r/"config/ads-config.js").read_text()
-    print("PASS",len(active),"languages",len(pages)*len(active),"HTML pages; 140 questions each")
+    print("PASS",len(active),"languages",len(pages)*len(active),f"HTML pages; 140 questions each, plus {len(rows)} Spanish B bank questions in es")
 if __name__=="__main__":main()
