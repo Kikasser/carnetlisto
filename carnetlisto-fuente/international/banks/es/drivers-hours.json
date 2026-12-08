@@ -1,0 +1,259 @@
+[
+ {
+  "id": "es.eu_drive_day",
+  "market": "es",
+  "country": "ES",
+  "jurisdiction": "es",
+  "vehicles": "truck,bus",
+  "permit_codes": [
+   "C",
+   "D"
+  ],
+  "exam": "knowledge-practice",
+  "topic": "professional-drivers",
+  "subtopic": "driving-time",
+  "difficulty": "basic",
+  "format": "single",
+  "prompt": "eu_drive_day",
+  "translation_catalog": "strings.tsv",
+  "options": [
+   "9",
+   "8",
+   "10",
+   "11"
+  ],
+  "answers": [
+   "9"
+  ],
+  "explanation": "why_eu_drive_day",
+  "source_url": "https://transport.ec.europa.eu/transport-modes/road/social-provisions/driving-time-and-rest-periods_en",
+  "reference": "Reg. 561/2006, art. 6",
+  "reviewed": "2026-12-08",
+  "effective_from": null,
+  "currency": "current",
+  "origin": "original",
+  "license": "CarnetListo original",
+  "media": [],
+  "validation": "verified"
+ },
+ {
+  "id": "es.eu_drive_week",
+  "market": "es",
+  "country": "ES",
+  "jurisdiction": "es",
+  "vehicles": "truck,bus",
+  "permit_codes": [
+   "C",
+   "D"
+  ],
+  "exam": "knowledge-practice",
+  "topic": "professional-drivers",
+  "subtopic": "driving-time",
+  "difficulty": "basic",
+  "format": "single",
+  "prompt": "eu_drive_week",
+  "translation_catalog": "strings.tsv",
+  "options": [
+   "56",
+   "48",
+   "60",
+   "70"
+  ],
+  "answers": [
+   "56"
+  ],
+  "explanation": "why_eu_drive_week",
+  "source_url": "https://transport.ec.europa.eu/transport-modes/road/social-provisions/driving-time-and-rest-periods_en",
+  "reference": "Reg. 561/2006, art. 6",
+  "reviewed": "2026-12-08",
+  "effective_from": null,
+  "currency": "current",
+  "origin": "original",
+  "license": "CarnetListo original",
+  "media": [],
+  "validation": "verified"
+ },
+ {
+  "id": "es.eu_fortnight",
+  "market": "es",
+  "country": "ES",
+  "jurisdiction": "es",
+  "vehicles": "truck,bus",
+  "permit_codes": [
+   "C",
+   "D"
+  ],
+  "exam": "knowledge-practice",
+  "topic": "professional-drivers",
+  "subtopic": "driving-time",
+  "difficulty": "basic",
+  "format": "single",
+  "prompt": "eu_fortnight",
+  "translation_catalog": "strings.tsv",
+  "options": [
+   "90",
+   "100",
+   "112",
+   "120"
+  ],
+  "answers": [
+   "90"
+  ],
+  "explanation": "why_eu_fortnight",
+  "source_url": "https://transport.ec.europa.eu/transport-modes/road/social-provisions/driving-time-and-rest-periods_en",
+  "reference": "Reg. 561/2006, art. 6",
+  "reviewed": "2026-12-08",
+  "effective_from": null,
+  "currency": "current",
+  "origin": "original",
+  "license": "CarnetListo original",
+  "media": [],
+  "validation": "verified"
+ },
+ {
+  "id": "es.eu_ten_hours",
+  "market": "es",
+  "country": "ES",
+  "jurisdiction": "es",
+  "vehicles": "truck,bus",
+  "permit_codes": [
+   "C",
+   "D"
+  ],
+  "exam": "knowledge-practice",
+  "topic": "professional-drivers",
+  "subtopic": "driving-time",
+  "difficulty": "basic",
+  "format": "true-false",
+  "prompt": "eu_ten_hours",
+  "translation_catalog": "strings.tsv",
+  "options": [
+   "no",
+   "yes"
+  ],
+  "answers": [
+   "no"
+  ],
+  "explanation": "why_eu_ten_hours",
+  "source_url": "https://transport.ec.europa.eu/transport-modes/road/social-provisions/driving-time-and-rest-periods_en",
+  "reference": "Reg. 561/2006, art. 6",
+  "reviewed": "2026-12-08",
+  "effective_from": null,
+  "currency": "current",
+  "origin": "original",
+  "license": "CarnetListo original",
+  "media": [],
+  "validation": "verified"
+ },
+ {
+  "id": "es.eu_break",
+  "market": "es",
+  "country": "ES",
+  "jurisdiction": "es",
+  "vehicles": "truck,bus",
+  "permit_codes": [
+   "C",
+   "D"
+  ],
+  "exam": "knowledge-practice",
+  "topic": "professional-drivers",
+  "subtopic": "breaks",
+  "difficulty": "basic",
+  "format": "single",
+  "prompt": "eu_break",
+  "translation_catalog": "strings.tsv",
+  "options": [
+   "45",
+   "15",
+   "30",
+   "60"
+  ],
+  "answers": [
+   "45"
+  ],
+  "explanation": "why_eu_break",
+  "source_url": "https://transport.ec.europa.eu/transport-modes/road/social-provisions/driving-time-and-rest-periods_en",
+  "reference": "Reg. 561/2006, art. 7",
+  "reviewed": "2026-12-08",
+  "effective_from": null,
+  "currency": "current",
+  "origin": "original",
+  "license": "CarnetListo original",
+  "media": [],
+  "validation": "verified"
+ },
+ {
+  "id": "es.eu_rest_day",
+  "market": "es",
+  "country": "ES",
+  "jurisdiction": "es",
+  "vehicles": "truck,bus",
+  "permit_codes": [
+   "C",
+   "D"
+  ],
+  "exam": "knowledge-practice",
+  "topic": "professional-drivers",
+  "subtopic": "rest",
+  "difficulty": "basic",
+  "format": "single",
+  "prompt": "eu_rest_day",
+  "translation_catalog": "strings.tsv",
+  "options": [
+   "11",
+   "8",
+   "9",
+   "10"
+  ],
+  "answers": [
+   "11"
+  ],
+  "explanation": "why_eu_rest_day",
+  "source_url": "https://transport.ec.europa.eu/transport-modes/road/social-provisions/driving-time-and-rest-periods_en",
+  "reference": "Reg. 561/2006, art. 8",
+  "reviewed": "2026-12-08",
+  "effective_from": null,
+  "currency": "current",
+  "origin": "original",
+  "license": "CarnetListo original",
+  "media": [],
+  "validation": "verified"
+ },
+ {
+  "id": "es.eu_rest_week",
+  "market": "es",
+  "country": "ES",
+  "jurisdiction": "es",
+  "vehicles": "truck,bus",
+  "permit_codes": [
+   "C",
+   "D"
+  ],
+  "exam": "knowledge-practice",
+  "topic": "professional-drivers",
+  "subtopic": "rest",
+  "difficulty": "basic",
+  "format": "single",
+  "prompt": "eu_rest_week",
+  "translation_catalog": "strings.tsv",
+  "options": [
+   "45",
+   "24",
+   "36",
+   "48"
+  ],
+  "answers": [
+   "45"
+  ],
+  "explanation": "why_eu_rest_week",
+  "source_url": "https://transport.ec.europa.eu/transport-modes/road/social-provisions/driving-time-and-rest-periods_en",
+  "reference": "Reg. 561/2006, art. 8",
+  "reviewed": "2026-12-08",
+  "effective_from": null,
+  "currency": "current",
+  "origin": "original",
+  "license": "CarnetListo original",
+  "media": [],
+  "validation": "verified"
+ }
+]

@@ -77,6 +77,10 @@ PERMITS={
 
 from bank_records import load_banks
 REVIEWED_BANKS = load_banks()
+# Reviewed banks add to the earlier template rows of markets that already exist (EU drivers' hours, FMCSA hours of service).
+for _market, _rows in REVIEWED_BANKS.items():
+    if _market in MARKETS:
+        MARKETS[_market][2].extend(_rows)
 MARKETS['us-ny'] = ('US', 'New York State DMV', REVIEWED_BANKS['us-ny'])
 PERMITS['us-ny'] = {'car': 'D', 'moto': 'M', 'truck': 'CDL A / B', 'bus': 'CDL + P'}
 # Market codes identify routes; jurisdiction counts are separate from country counts.

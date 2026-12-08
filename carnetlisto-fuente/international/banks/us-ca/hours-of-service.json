@@ -1,0 +1,146 @@
+[
+ {
+  "id": "us-ca.us_hos_drive",
+  "market": "us-ca",
+  "country": "US",
+  "jurisdiction": "us-ca",
+  "vehicles": "truck",
+  "permit_codes": [
+   "CDL A / B"
+  ],
+  "exam": "knowledge-practice",
+  "topic": "professional-drivers",
+  "subtopic": "hours-of-service",
+  "difficulty": "basic",
+  "format": "single",
+  "prompt": "us_hos_drive",
+  "translation_catalog": "strings.tsv",
+  "options": [
+   "11",
+   "8",
+   "10",
+   "12"
+  ],
+  "answers": [
+   "11"
+  ],
+  "explanation": "why_us_hos_drive",
+  "source_url": "https://www.fmcsa.dot.gov/regulations/hours-service/summary-hours-service-regulations",
+  "reference": "49 CFR 395.3",
+  "reviewed": "2026-12-08",
+  "effective_from": null,
+  "currency": "current",
+  "origin": "original",
+  "license": "CarnetListo original",
+  "media": [],
+  "validation": "verified"
+ },
+ {
+  "id": "us-ca.us_hos_window",
+  "market": "us-ca",
+  "country": "US",
+  "jurisdiction": "us-ca",
+  "vehicles": "truck",
+  "permit_codes": [
+   "CDL A / B"
+  ],
+  "exam": "knowledge-practice",
+  "topic": "professional-drivers",
+  "subtopic": "hours-of-service",
+  "difficulty": "basic",
+  "format": "single",
+  "prompt": "us_hos_window",
+  "translation_catalog": "strings.tsv",
+  "options": [
+   "14",
+   "11",
+   "12",
+   "16"
+  ],
+  "answers": [
+   "14"
+  ],
+  "explanation": "why_us_hos_window",
+  "source_url": "https://www.fmcsa.dot.gov/regulations/hours-service/summary-hours-service-regulations",
+  "reference": "49 CFR 395.3",
+  "reviewed": "2026-12-08",
+  "effective_from": null,
+  "currency": "current",
+  "origin": "original",
+  "license": "CarnetListo original",
+  "media": [],
+  "validation": "verified"
+ },
+ {
+  "id": "us-ca.us_hos_break",
+  "market": "us-ca",
+  "country": "US",
+  "jurisdiction": "us-ca",
+  "vehicles": "truck",
+  "permit_codes": [
+   "CDL A / B"
+  ],
+  "exam": "knowledge-practice",
+  "topic": "professional-drivers",
+  "subtopic": "hours-of-service",
+  "difficulty": "basic",
+  "format": "single",
+  "prompt": "us_hos_break",
+  "translation_catalog": "strings.tsv",
+  "options": [
+   "8",
+   "4",
+   "6",
+   "10"
+  ],
+  "answers": [
+   "8"
+  ],
+  "explanation": "why_us_hos_break",
+  "source_url": "https://www.fmcsa.dot.gov/regulations/hours-service/summary-hours-service-regulations",
+  "reference": "49 CFR 395.3",
+  "reviewed": "2026-12-08",
+  "effective_from": null,
+  "currency": "current",
+  "origin": "original",
+  "license": "CarnetListo original",
+  "media": [],
+  "validation": "verified"
+ },
+ {
+  "id": "us-ca.us_hos_bus",
+  "market": "us-ca",
+  "country": "US",
+  "jurisdiction": "us-ca",
+  "vehicles": "bus",
+  "permit_codes": [
+   "CDL + P"
+  ],
+  "exam": "knowledge-practice",
+  "topic": "professional-drivers",
+  "subtopic": "hours-of-service",
+  "difficulty": "basic",
+  "format": "single",
+  "prompt": "us_hos_bus",
+  "translation_catalog": "strings.tsv",
+  "options": [
+   "10",
+   "8",
+   "11",
+   "12"
+  ],
+  "answers": [
+   "10"
+  ],
+  "explanation": "why_us_hos_bus",
+  "source_url": "https://www.fmcsa.dot.gov/regulations/hours-service/summary-hours-service-regulations",
+  "reference": "49 CFR 395.5",
+  "reviewed": "2026-12-08",
+  "effective_from": null,
+  "currency": "current",
+  "origin": "original",
+  "license": "CarnetListo original",
+  "media": [],
+  "validation": "verified"
+ }
+]
