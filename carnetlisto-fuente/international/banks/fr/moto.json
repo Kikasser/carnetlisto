@@ -1,0 +1,340 @@
+[
+ {
+  "id": "fr.eu_a1_cc",
+  "market": "fr",
+  "country": "FR",
+  "jurisdiction": "fr",
+  "vehicles": "moto",
+  "permit_codes": [
+   "A1",
+   "A2",
+   "A"
+  ],
+  "exam": "knowledge-practice",
+  "topic": "motorcycles",
+  "subtopic": "categories",
+  "difficulty": "basic",
+  "format": "single",
+  "prompt": "eu_a1_cc",
+  "translation_catalog": "strings.tsv",
+  "options": [
+   "125",
+   "50",
+   "80",
+   "250"
+  ],
+  "answers": [
+   "125"
+  ],
+  "explanation": "why_eu_a1_cc",
+  "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02006L0126-20201101",
+  "reference": "Directiva 2006/126/CE, art. 4",
+  "reviewed": "2026-12-09",
+  "effective_from": null,
+  "currency": "current",
+  "origin": "original",
+  "license": "CarnetListo original",
+  "media": [],
+  "validation": "verified"
+ },
+ {
+  "id": "fr.eu_a1_kw",
+  "market": "fr",
+  "country": "FR",
+  "jurisdiction": "fr",
+  "vehicles": "moto",
+  "permit_codes": [
+   "A1",
+   "A2",
+   "A"
+  ],
+  "exam": "knowledge-practice",
+  "topic": "motorcycles",
+  "subtopic": "categories",
+  "difficulty": "basic",
+  "format": "single",
+  "prompt": "eu_a1_kw",
+  "translation_catalog": "strings.tsv",
+  "options": [
+   "11",
+   "4",
+   "15",
+   "35"
+  ],
+  "answers": [
+   "11"
+  ],
+  "explanation": "why_eu_a1_kw",
+  "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02006L0126-20201101",
+  "reference": "Directiva 2006/126/CE, art. 4",
+  "reviewed": "2026-12-09",
+  "effective_from": null,
+  "currency": "current",
+  "origin": "original",
+  "license": "CarnetListo original",
+  "media": [],
+  "validation": "verified"
+ },
+ {
+  "id": "fr.eu_a2_kw",
+  "market": "fr",
+  "country": "FR",
+  "jurisdiction": "fr",
+  "vehicles": "moto",
+  "permit_codes": [
+   "A1",
+   "A2",
+   "A"
+  ],
+  "exam": "knowledge-practice",
+  "topic": "motorcycles",
+  "subtopic": "categories",
+  "difficulty": "basic",
+  "format": "single",
+  "prompt": "eu_a2_kw",
+  "translation_catalog": "strings.tsv",
+  "options": [
+   "35",
+   "11",
+   "25",
+   "50"
+  ],
+  "answers": [
+   "35"
+  ],
+  "explanation": "why_eu_a2_kw",
+  "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02006L0126-20201101",
+  "reference": "Directiva 2006/126/CE, art. 4",
+  "reviewed": "2026-12-09",
+  "effective_from": null,
+  "currency": "current",
+  "origin": "original",
+  "license": "CarnetListo original",
+  "media": [],
+  "validation": "verified"
+ },
+ {
+  "id": "fr.eu_a2_derived",
+  "market": "fr",
+  "country": "FR",
+  "jurisdiction": "fr",
+  "vehicles": "moto",
+  "permit_codes": [
+   "A1",
+   "A2",
+   "A"
+  ],
+  "exam": "knowledge-practice",
+  "topic": "motorcycles",
+  "subtopic": "categories",
+  "difficulty": "basic",
+  "format": "true-false",
+  "prompt": "eu_a2_derived",
+  "translation_catalog": "strings.tsv",
+  "options": [
+   "no",
+   "yes"
+  ],
+  "answers": [
+   "no"
+  ],
+  "explanation": "why_eu_a2_derived",
+  "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02006L0126-20201101",
+  "reference": "Directiva 2006/126/CE, art. 4",
+  "reviewed": "2026-12-09",
+  "effective_from": null,
+  "currency": "current",
+  "origin": "original",
+  "license": "CarnetListo original",
+  "media": [],
+  "validation": "verified"
+ },
+ {
+  "id": "fr.eu_a2_age",
+  "market": "fr",
+  "country": "FR",
+  "jurisdiction": "fr",
+  "vehicles": "moto",
+  "permit_codes": [
+   "A1",
+   "A2",
+   "A"
+  ],
+  "exam": "knowledge-practice",
+  "topic": "motorcycles",
+  "subtopic": "minimum-age",
+  "difficulty": "basic",
+  "format": "single",
+  "prompt": "eu_a2_age",
+  "translation_catalog": "strings.tsv",
+  "options": [
+   "18",
+   "16",
+   "20",
+   "21"
+  ],
+  "answers": [
+   "18"
+  ],
+  "explanation": "why_eu_a2_age",
+  "source_url": "https://europa.eu/youreurope/citizens/vehicles/driving-licence/get-driving-licence/index_en.htm",
+  "reference": "Directiva 2006/126/CE, art. 4",
+  "reviewed": "2026-12-09",
+  "effective_from": null,
+  "currency": "current",
+  "origin": "original",
+  "license": "CarnetListo original",
+  "media": [],
+  "validation": "verified"
+ },
+ {
+  "id": "fr.eu_a_years",
+  "market": "fr",
+  "country": "FR",
+  "jurisdiction": "fr",
+  "vehicles": "moto",
+  "permit_codes": [
+   "A1",
+   "A2",
+   "A"
+  ],
+  "exam": "knowledge-practice",
+  "topic": "motorcycles",
+  "subtopic": "minimum-age",
+  "difficulty": "basic",
+  "format": "single",
+  "prompt": "eu_a_years",
+  "translation_catalog": "strings.tsv",
+  "options": [
+   "2",
+   "1",
+   "3",
+   "5"
+  ],
+  "answers": [
+   "2"
+  ],
+  "explanation": "why_eu_a_years",
+  "source_url": "https://europa.eu/youreurope/citizens/vehicles/driving-licence/get-driving-licence/index_en.htm",
+  "reference": "Directiva 2006/126/CE, art. 4",
+  "reviewed": "2026-12-09",
+  "effective_from": null,
+  "currency": "current",
+  "origin": "original",
+  "license": "CarnetListo original",
+  "media": [],
+  "validation": "verified"
+ },
+ {
+  "id": "fr.fr_gloves",
+  "market": "fr",
+  "country": "FR",
+  "jurisdiction": "fr",
+  "vehicles": "moto",
+  "permit_codes": [
+   "A1",
+   "A2",
+   "A"
+  ],
+  "exam": "knowledge-practice",
+  "topic": "motorcycles",
+  "subtopic": "equipment",
+  "difficulty": "basic",
+  "format": "true-false",
+  "prompt": "fr_gloves",
+  "translation_catalog": "strings.tsv",
+  "options": [
+   "yes",
+   "no"
+  ],
+  "answers": [
+   "yes"
+  ],
+  "explanation": "why_fr_gloves",
+  "source_url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F34168",
+  "reference": "Service-Public F34168",
+  "reviewed": "2026-12-09",
+  "effective_from": null,
+  "currency": "current",
+  "origin": "original",
+  "license": "CarnetListo original",
+  "media": [],
+  "validation": "verified"
+ },
+ {
+  "id": "fr.fr_helmet_points",
+  "market": "fr",
+  "country": "FR",
+  "jurisdiction": "fr",
+  "vehicles": "moto",
+  "permit_codes": [
+   "A1",
+   "A2",
+   "A"
+  ],
+  "exam": "knowledge-practice",
+  "topic": "motorcycles",
+  "subtopic": "equipment",
+  "difficulty": "basic",
+  "format": "single",
+  "prompt": "fr_helmet_points",
+  "translation_catalog": "strings.tsv",
+  "options": [
+   "3",
+   "1",
+   "2",
+   "4"
+  ],
+  "answers": [
+   "3"
+  ],
+  "explanation": "why_fr_helmet_points",
+  "source_url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F34168",
+  "reference": "Service-Public F34168",
+  "reviewed": "2026-12-09",
+  "effective_from": null,
+  "currency": "current",
+  "origin": "original",
+  "license": "CarnetListo original",
+  "media": [],
+  "validation": "verified"
+ },
+ {
+  "id": "fr.fr_helmet_reflect",
+  "market": "fr",
+  "country": "FR",
+  "jurisdiction": "fr",
+  "vehicles": "moto",
+  "permit_codes": [
+   "A1",
+   "A2",
+   "A"
+  ],
+  "exam": "knowledge-practice",
+  "topic": "motorcycles",
+  "subtopic": "equipment",
+  "difficulty": "basic",
+  "format": "single",
+  "prompt": "fr_helmet_reflect",
+  "translation_catalog": "strings.tsv",
+  "options": [
+   "4",
+   "2",
+   "3",
+   "6"
+  ],
+  "answers": [
+   "4"
+  ],
+  "explanation": "why_fr_helmet_reflect",
+  "source_url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F34168",
+  "reference": "Service-Public F34168",
+  "reviewed": "2026-12-09",
+  "effective_from": null,
+  "currency": "current",
+  "origin": "original",
+  "license": "CarnetListo original",
+  "media": [],
+  "validation": "verified"
+ }
+]
