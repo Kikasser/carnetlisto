@@ -1,0 +1,110 @@
+[
+ {
+  "id": "fi.eu_b_mass",
+  "market": "fi",
+  "country": "FI",
+  "jurisdiction": "fi",
+  "vehicles": "car",
+  "permit_codes": [
+   "B"
+  ],
+  "exam": "knowledge-practice",
+  "topic": "vehicle-categories",
+  "subtopic": "category-b",
+  "difficulty": "basic",
+  "format": "single",
+  "prompt": "eu_b_mass",
+  "translation_catalog": "strings.tsv",
+  "options": [
+   "3500",
+   "2500",
+   "3000",
+   "7500"
+  ],
+  "answers": [
+   "3500"
+  ],
+  "explanation": "why_eu_b_mass",
+  "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02006L0126-20201101",
+  "reference": "Directiva 2006/126/CE, art. 4(4)(b)",
+  "reviewed": "2026-12-09",
+  "effective_from": null,
+  "currency": "current",
+  "origin": "original",
+  "license": "CarnetListo original",
+  "media": [],
+  "validation": "verified"
+ },
+ {
+  "id": "fi.eu_b_seats",
+  "market": "fi",
+  "country": "FI",
+  "jurisdiction": "fi",
+  "vehicles": "car",
+  "permit_codes": [
+   "B"
+  ],
+  "exam": "knowledge-practice",
+  "topic": "vehicle-categories",
+  "subtopic": "category-b",
+  "difficulty": "basic",
+  "format": "single",
+  "prompt": "eu_b_seats",
+  "translation_catalog": "strings.tsv",
+  "options": [
+   "8",
+   "5",
+   "7",
+   "9"
+  ],
+  "answers": [
+   "8"
+  ],
+  "explanation": "why_eu_b_seats",
+  "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02006L0126-20201101",
+  "reference": "Directiva 2006/126/CE, art. 4(4)(b)",
+  "reviewed": "2026-12-09",
+  "effective_from": null,
+  "currency": "current",
+  "origin": "original",
+  "license": "CarnetListo original",
+  "media": [],
+  "validation": "verified"
+ },
+ {
+  "id": "fi.eu_b_trailer",
+  "market": "fi",
+  "country": "FI",
+  "jurisdiction": "fi",
+  "vehicles": "car",
+  "permit_codes": [
+   "B"
+  ],
+  "exam": "knowledge-practice",
+  "topic": "vehicle-categories",
+  "subtopic": "category-b",
+  "difficulty": "basic",
+  "format": "single",
+  "prompt": "eu_b_trailer",
+  "translation_catalog": "strings.tsv",
+  "options": [
+   "750",
+   "500",
+   "1000",
+   "1500"
+  ],
+  "answers": [
+   "750"
+  ],
+  "explanation": "why_eu_b_trailer",
+  "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02006L0126-20201101",
+  "reference": "Directiva 2006/126/CE, art. 4(4)(b)",
+  "reviewed": "2026-12-09",
+  "effective_from": null,
+  "currency": "current",
+  "origin": "original",
+  "license": "CarnetListo original",
+  "media": [],
+  "validation": "verified"
+ }
+]
