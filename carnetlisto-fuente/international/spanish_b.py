@@ -6,6 +6,7 @@ from pathlib import Path
 SOURCE = Path(__file__).parent / 'permit_banks/es/b.tsv'
 BOE = 'https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514'
 GUIDES = {
+    'catalogo': ('Catálogo oficial de señales · RD 465/2025', 'https://www.boe.es/buscar/doc.php?id=BOE-A-2025-12199'),
     'lluvia': ('DGT · Conducción bajo la lluvia', 'https://www.dgt.es/comunicacion/noticias/todo-lo-que-necesitas-saber-para-circular-bajo-la-lluvia'),
     'sueno': ('DGT · Conducir con sueño o cansancio', 'https://www.dgt.es/muevete-con-seguridad/evita-conductas-de-riesgo/Conducir-con-sueno-o-cansancio'),
 }
@@ -31,7 +32,7 @@ def extend_spanish_bank(root):
             prompts.add(prompt)
             theme = row['tema']
             if theme not in themes:
-                slug = PREFIX + theme.split()[0].lower()
+                slug = PREFIX + ('visual' if theme == 'Señalización ilustrada' else theme.split()[0].lower())
                 data['blocks'].append(dict(id=slug, cert='pb',name=theme,short=theme,s='ES'))
                 themes[theme] = slug
             article = row['articulo']
@@ -42,6 +43,8 @@ def extend_spanish_bank(root):
                 article = str(int(article))
                 name, url = 'Reglamento General de Circulación', BOE+'#a'+article
                 detail = 'Art. '+article
+            if article == 'catalogo':
+                detail = 'Anexo I · R-' + row['id'].split('-')[1]
             source_key = PREFIX + article
             data['src'][source_key] = dict(n=name,u=url)
             data['questions'].append(dict(id=key,b=themes[theme],q=row['pregunta'],o=choices,a=0,

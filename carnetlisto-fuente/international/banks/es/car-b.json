@@ -106,5 +106,221 @@
   "license": "CarnetListo original",
   "media": [],
   "validation": "verified"
+ },
+ {
+  "id": "es.es_speed_shared",
+  "market": "es",
+  "country": "ES",
+  "jurisdiction": "es",
+  "vehicles": "car",
+  "permit_codes": [
+   "B"
+  ],
+  "exam": "knowledge-practice",
+  "topic": "speed",
+  "subtopic": "urban-speed",
+  "difficulty": "basic",
+  "format": "single",
+  "prompt": "es_speed_shared",
+  "translation_catalog": "strings.tsv",
+  "options": [
+   "20 km/h",
+   "30 km/h",
+   "50 km/h",
+   "80 km/h"
+  ],
+  "answers": [
+   "20 km/h"
+  ],
+  "explanation": "why_es_speed_shared",
+  "source_url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a50",
+  "reference": "RGC, art. 50.1 a)",
+  "reviewed": "2026-12-12",
+  "effective_from": null,
+  "currency": "current",
+  "origin": "original",
+  "license": "CarnetListo original",
+  "media": [],
+  "validation": "verified"
+ },
+ {
+  "id": "es.es_speed_one",
+  "market": "es",
+  "country": "ES",
+  "jurisdiction": "es",
+  "vehicles": "car",
+  "permit_codes": [
+   "B"
+  ],
+  "exam": "knowledge-practice",
+  "topic": "speed",
+  "subtopic": "urban-speed",
+  "difficulty": "basic",
+  "format": "single",
+  "prompt": "es_speed_one",
+  "translation_catalog": "strings.tsv",
+  "options": [
+   "20 km/h",
+   "30 km/h",
+   "50 km/h",
+   "80 km/h"
+  ],
+  "answers": [
+   "30 km/h"
+  ],
+  "explanation": "why_es_speed_one",
+  "source_url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a50",
+  "reference": "RGC, art. 50.1 b)",
+  "reviewed": "2026-12-12",
+  "effective_from": null,
+  "currency": "current",
+  "origin": "original",
+  "license": "CarnetListo original",
+  "media": [],
+  "validation": "verified"
+ },
+ {
+  "id": "es.es_speed_bus",
+  "market": "es",
+  "country": "ES",
+  "jurisdiction": "es",
+  "vehicles": "car",
+  "permit_codes": [
+   "B"
+  ],
+  "exam": "knowledge-practice",
+  "topic": "speed",
+  "subtopic": "urban-speed",
+  "difficulty": "basic",
+  "format": "single",
+  "prompt": "es_speed_bus",
+  "translation_catalog": "strings.tsv",
+  "options": [
+   "20 km/h",
+   "30 km/h",
+   "50 km/h",
+   "80 km/h"
+  ],
+  "answers": [
+   "30 km/h"
+  ],
+  "explanation": "why_es_speed_bus",
+  "source_url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a50",
+  "reference": "RGC, art. 50.1",
+  "reviewed": "2026-12-12",
+  "effective_from": null,
+  "currency": "current",
+  "origin": "original",
+  "license": "CarnetListo original",
+  "media": [],
+  "validation": "verified"
+ },
+ {
+  "id": "es.es_speed_two",
+  "market": "es",
+  "country": "ES",
+  "jurisdiction": "es",
+  "vehicles": "car",
+  "permit_codes": [
+   "B"
+  ],
+  "exam": "knowledge-practice",
+  "topic": "speed",
+  "subtopic": "urban-speed",
+  "difficulty": "basic",
+  "format": "single",
+  "prompt": "es_speed_two",
+  "translation_catalog": "strings.tsv",
+  "options": [
+   "20 km/h",
+   "30 km/h",
+   "50 km/h",
+   "80 km/h"
+  ],
+  "answers": [
+   "50 km/h"
+  ],
+  "explanation": "why_es_speed_two",
+  "source_url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a50",
+  "reference": "RGC, art. 50.1 c)",
+  "reviewed": "2026-12-12",
+  "effective_from": null,
+  "currency": "current",
+  "origin": "original",
+  "license": "CarnetListo original",
+  "media": [],
+  "validation": "verified"
+ },
+ {
+  "id": "es.es_speed_crossing",
+  "market": "es",
+  "country": "ES",
+  "jurisdiction": "es",
+  "vehicles": "car",
+  "permit_codes": [
+   "B"
+  ],
+  "exam": "knowledge-practice",
+  "topic": "speed",
+  "subtopic": "urban-speed",
+  "difficulty": "basic",
+  "format": "single",
+  "prompt": "es_speed_crossing",
+  "translation_catalog": "strings.tsv",
+  "options": [
+   "20 km/h",
+   "30 km/h",
+   "50 km/h",
+   "80 km/h"
+  ],
+  "answers": [
+   "50 km/h"
+  ],
+  "explanation": "why_es_speed_crossing",
+  "source_url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a50",
+  "reference": "RGC, art. 50.5",
+  "reviewed": "2026-12-12",
+  "effective_from": null,
+  "currency": "current",
+  "origin": "original",
+  "license": "CarnetListo original",
+  "media": [],
+  "validation": "verified"
+ },
+ {
+  "id": "es.es_speed_motorway",
+  "market": "es",
+  "country": "ES",
+  "jurisdiction": "es",
+  "vehicles": "car",
+  "permit_codes": [
+   "B"
+  ],
+  "exam": "knowledge-practice",
+  "topic": "speed",
+  "subtopic": "urban-speed",
+  "difficulty": "basic",
+  "format": "single",
+  "prompt": "es_speed_motorway",
+  "translation_catalog": "strings.tsv",
+  "options": [
+   "20 km/h",
+   "30 km/h",
+   "50 km/h",
+   "80 km/h"
+  ],
+  "answers": [
+   "80 km/h"
+  ],
+  "explanation": "why_es_speed_motorway",
+  "source_url": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a50",
+  "reference": "RGC, art. 50.6",
+  "reviewed": "2026-12-12",
+  "effective_from": null,
+  "currency": "current",
+  "origin": "original",
+  "license": "CarnetListo original",
+  "media": [],
+  "validation": "verified"
  }
 ]

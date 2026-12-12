@@ -16,10 +16,10 @@ DE,de,A,0,6,8,14,license_moto safe_speed fog50 round_in right_priority belt helm
 DE,de,C,0,7,7,14,license_truck safe_speed fog50 round_in right_priority belt de_round_signal eu_drive_day eu_drive_week eu_fortnight eu_ten_hours eu_break eu_rest_day eu_rest_week,es en de fr nl sv no da fi ja ru,2026-12-09,Práctica parcial
 DE,de,D,0,7,7,14,license_bus safe_speed fog50 round_in right_priority belt de_round_signal eu_drive_day eu_drive_week eu_fortnight eu_ten_hours eu_break eu_rest_day eu_rest_week,es en de fr nl sv no da fi ja ru,2026-12-09,Práctica parcial
 CA,ca-on,G1,0,2,0,2,on_night on_alcohol,es en de fr nl sv no da fi ja ru,2026-12-05,Práctica parcial
-ES,es,B,0,3,4,7,license_car belt round_in right_priority eu_b_mass eu_b_seats eu_b_trailer,es en de fr nl sv no da fi ja ru,2026-12-09,Práctica parcial
-ES,es,A,0,6,5,11,license_moto belt helmet round_in right_priority eu_a1_cc eu_a1_kw eu_a2_kw eu_a2_derived eu_a2_age eu_a_years,es en de fr nl sv no da fi ja ru,2026-12-09,Práctica parcial
-ES,es,C,0,7,4,11,license_truck belt round_in right_priority eu_drive_day eu_drive_week eu_fortnight eu_ten_hours eu_break eu_rest_day eu_rest_week,es en de fr nl sv no da fi ja ru,2026-12-09,Práctica parcial
-ES,es,D,0,7,4,11,license_bus belt round_in right_priority eu_drive_day eu_drive_week eu_fortnight eu_ten_hours eu_break eu_rest_day eu_rest_week,es en de fr nl sv no da fi ja ru,2026-12-09,Práctica parcial
+ES,es,B,0,9,4,13,license_car belt round_in right_priority eu_b_mass eu_b_seats eu_b_trailer es_speed_shared es_speed_one es_speed_bus es_speed_two es_speed_crossing es_speed_motorway,es en de fr nl sv no da fi ja ru,2026-12-12,Práctica parcial
+ES,es,A,0,6,5,11,license_moto belt helmet round_in right_priority eu_a1_cc eu_a1_kw eu_a2_kw eu_a2_derived eu_a2_age eu_a_years,es en de fr nl sv no da fi ja ru,2026-12-12,Práctica parcial
+ES,es,C,0,7,4,11,license_truck belt round_in right_priority eu_drive_day eu_drive_week eu_fortnight eu_ten_hours eu_break eu_rest_day eu_rest_week,es en de fr nl sv no da fi ja ru,2026-12-12,Práctica parcial
+ES,es,D,0,7,4,11,license_bus belt round_in right_priority eu_drive_day eu_drive_week eu_fortnight eu_ten_hours eu_break eu_rest_day eu_rest_week,es en de fr nl sv no da fi ja ru,2026-12-12,Práctica parcial
 FR,fr,B,0,3,7,10,license_car urban rain_motorway fog50 phone ped fr_dual_rain eu_b_mass eu_b_seats eu_b_trailer,es en de fr nl sv no da fi ja ru,2026-12-09,Práctica parcial
 FR,fr,A,0,9,3,12,license_moto phone ped eu_a1_cc eu_a1_kw eu_a2_kw eu_a2_derived eu_a2_age eu_a_years fr_gloves fr_helmet_points fr_helmet_reflect,es en de fr nl sv no da fi ja ru,2026-12-09,Práctica parcial
 FR,fr,C,0,7,3,10,license_truck phone ped eu_drive_day eu_drive_week eu_fortnight eu_ten_hours eu_break eu_rest_day eu_rest_week,es en de fr nl sv no da fi ja ru,2026-12-09,Práctica parcial
