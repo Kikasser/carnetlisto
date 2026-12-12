@@ -89,12 +89,34 @@
     }).join("") + "</div>";
   }
 
+  // Schematic study diagrams, keyed to the official catalogue entry.
+  function diagram(q) {
+    var match = /^es-b-rgc-visual-(\d+)-/.exec(q.id);
+    if (!match) return "";
+    var code = match[1], red = "#c31128";
+    var circle = '<circle cx="60" cy="60" r="52" stroke="'+red+'" stroke-width="12" fill="white"/>';
+    var diamond = '<path d="M60 2L118 60 60 118 2 60Z" fill="white" stroke="#191919"/><path d="M60 15L105 60 60 105 15 60Z" fill="#ffcf19" stroke="#191919"/>';
+    var bar = '<path d="M20 100L100 20" stroke="#171717" stroke-width="9"/>';
+    var signs = {
+      1: ['Triángulo invertido blanco con borde rojo','<path d="M9 15H111L60 105Z" fill="white" stroke="'+red+'" stroke-width="12" stroke-linejoin="round"/>'],
+      2: ['Octógono rojo con la palabra STOP','<path d="M37 5H83L115 37V83L83 115H37L5 83V37Z" stroke="white" stroke-width="5" fill="'+red+'"/><text x="60" y="71" font-size="32" fill="white">STOP</text>'],
+      3: ['Rombo amarillo con borde blanco',diamond],
+      4: ['Rombo amarillo con borde blanco y franja diagonal negra',diamond+bar],
+      100: ['Disco blanco con borde rojo',circle],
+      101: ['Disco rojo con barra horizontal blanca','<circle cx="60" cy="60" r="57" fill="'+red+'"/><path stroke="white" stroke-width="19" d="M20 60H100"/>'],
+      201: ['Disco de borde rojo con inscripción 2,5 t',circle+'<text x="60" y="70">2,5 t</text>'],
+      204: ['Disco de borde rojo con inscripción 2 m',circle+'<text x="60" y="70">2 m</text>'],
+      205: ['Disco de borde rojo con inscripción 2,5 m entre dos triángulos verticales',circle+'<path d="M49 14H71L60 32Z M49 106H71L60 88Z"/><text x="60" y="69" font-size="28">2,5 m</text>']
+    };
+    var s = signs[code];
+    return s ? '<svg role="img" aria-label="'+esc(s[0])+'" viewBox="0 0 120 120" width="116" height="116" style="display:block;margin:12px auto;filter:drop-shadow(0 2px 3px #0003)" fill="#111" font-family="Arial,sans-serif" font-size="30" font-weight="bold" text-anchor="middle">'+s[1]+'</svg>' : '';
+  }
   function question() {
     var it = run.list[run.i], q = it.q, sim = run.mode === "sim", last = run.i === run.list.length - 1;
     markDisplayed(it);
     app.innerHTML = dashes() +
       '<p class="meta">' + esc(run.title) + " · pregunta " + (run.i + 1) + " de " + run.list.length + (run.title === CL.block[q.b].name ? "" : " · " + esc(CL.block[q.b].short)) + (sim ? ' · <span class="timer" id="timer">' + fmtT(Math.floor((Date.now() - run.t0) / 1000)) + "</span>" : "") + "</p>" +
-      '<h1 class="qtext">' + esc(q.q) + '</h1><div class="opts" role="group" aria-label="Respuestas">' +
+      diagram(q) + '<h1 class="qtext">' + esc(q.q) + '</h1><div class="opts" role="group" aria-label="Respuestas">' +
       it.order.map(function (oi, n) {
         return '<button class="opt" data-i="' + oi + '" aria-keyshortcuts="' + (n + 1) + '"><span class="k">' + "ABCD"[n] + "</span><span>" + esc(q.o[oi]) + '</span><span class="mark"></span></button>';
       }).join("") + '</div><div id="fb" aria-live="polite"></div><div class="bar-actions"><a class="small" href="#' + run.cert + '">Salir al menú</a>' +
@@ -152,7 +174,7 @@
       '<div class="ad" data-slot="results"></div>' +
       (wrong.length ? '<h2>Preguntas para repasar</h2><ol class="review">' + wrong.map(function (it) {
         var q = it.q;
-        return "<li><h3>" + esc(q.q) + "</h3>" + (it.pick !== null ? '<p class="you">Tu respuesta: ' + esc(q.o[it.pick]) + "</p>" : '<p class="you">Sin responder</p>') + '<p class="right">Correcta: ' + esc(q.o[q.a]) + "</p><p>" + esc(q.e) + '</p><p class="small">' + CL.srcHTML(q) + CL.errLink(q) + "</p></li>";
+        return "<li>" + diagram(q) + "<h3>" + esc(q.q) + "</h3>" + (it.pick !== null ? '<p class="you">Tu respuesta: ' + esc(q.o[it.pick]) + "</p>" : '<p class="you">Sin responder</p>') + '<p class="right">Correcta: ' + esc(q.o[q.a]) + "</p><p>" + esc(q.e) + '</p><p class="small">' + CL.srcHTML(q) + CL.errLink(q) + "</p></li>";
       }).join("") + "</ol>" : "");
     document.getElementById("again").addEventListener("click", function () { route(true); });
     CL.ads.scan(app);

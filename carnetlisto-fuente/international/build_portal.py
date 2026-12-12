@@ -34,16 +34,25 @@ def footer(l):
  return '<footer class="footer"><div class="shell"><strong>CarnetListo</strong>'+''.join(f'<a href="{old(l,p)}">{e(n)}</a>' for n,p in zip(terms[l],['contacto','privacidad','cookies','aviso-legal','terminos','blog','guias']))+'</div></footer>'
 def wrap(l,m,main):
  title=txt(l,'title')+(' · '+txt(l,m) if m else '')+' | CarnetListo'
+ if l=='es' and not m:
+  title='Test de conducir por país y simulacro del permiso B | CarnetListo'
  desc=(txt(l,m)+'. ' if m else '')+txt(l,'subtitle')
+ if l=='es' and not m:
+  desc='Practica el permiso B de España con señales ilustradas, simulacros de 30 preguntas y explicaciones. Elige país e idioma para estudiar otras normas.'
  return f'<!doctype html><html lang="{l}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(title)}</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{DOMAIN}{url(l,m)}">{alternates(l,m)}<meta name="theme-color" content="#14263b"><meta name="google-adsense-account" content="ca-pub-2189538164956745"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:image" content="{DOMAIN}/img/og.png"><link rel="icon" href="/img/favicon.svg"><link rel="stylesheet" href="/international/portal.css?v=2"><script defer src="/international/portal.js?v=3"></script></head><body>{header(l,m)}<main id="main">{main}</main>{footer(l)}</body></html>'
-def hub(l):
+def hub(l, count):
+ practice = f'''<section class="shell section"><h2>Permiso B · España</h2><p>{count} preguntas para practicar a tu ritmo. Guarda tus resultados en este navegador.</p><div class="grid">
+ <a class="country" href="/test#pb-simulacro"><strong>Simulacro de 30 preguntas →</strong><small>Con cronómetro y corrección al final</small></a>
+ <a class="country" href="/test#es-b-rgc-visual"><strong>Señales ilustradas →</strong><small>Identifica la señal y decide cómo actuar</small></a>
+ <a class="country" href="/progreso"><strong>Mi progreso →</strong><small>Consulta tus aciertos por tema</small></a>
+ </div></section>''' if l=='es' else ''
  T=lambda k:e(txt(l,k))
  counts=len({(row[0], row[1]) for _, _, rows in MARKETS.values() for row in rows})
  cards=[]
  for m,(code,authority,qs) in MARKETS.items():
   note=T('ca_note') if m=='us-ca' else T('gb_note') if m=='gb' else T('shared')
   cards.append(f'<a class="country" href="{url(l,m)}"><span class="code">{code}</span><strong>{T(m)}</strong><small>{e(authority)}</small><small>{note}</small><span class="go">{len(qs)} {T("questions")} · {T("test")} →</span></a>')
- return f'<section class="hero"><div class="shell"><div class="eyebrow">CARNETLISTO · GLOBAL DRIVE</div><h1>{T("title")}</h1><p>{T("subtitle")}</p><div class="dashboard"><div class="stat"><strong>{len({entry[0] for entry in MARKETS.values()})}</strong><span>{T("country")}</span></div><div class="stat"><strong>{len(LANGS)}</strong><span>{T("language")}</span></div><div class="stat"><strong>{counts}</strong><span>{T("questions")} · {T("rules")}</span></div><div class="stat"><strong>4</strong><span>{T("vehicles")}</span></div></div></div></section><section class="shell section"><h2>{T("choose")}</h2><div class="grid">{"".join(cards)}</div><p class="notice">{T("coverage")} {T("notice")}</p></section><section class="shell section"><h2>{T("legacy")}</h2><p>{T("legacy_note")}</p><div class="grid"><a class="country" href="{old(l,"permiso-b")}"><strong>🇪🇸 B · DGT</strong></a><a class="country" href="{old(l,"cap")}"><strong>🇪🇺 CAP</strong></a><a class="country" href="{old(l,"cdl")}"><strong>{T("federal")}</strong></a><a class="country" href="{old(l,"rebt")}"><strong>REBT</strong></a></div><p><a href="{old(l,"legacy")}">{T("legacy")} →</a></p></section>'
+ return f'<section class="hero"><div class="shell"><div class="eyebrow">CARNETLISTO · GLOBAL DRIVE</div><h1>{T("title")}</h1><p>{T("subtitle")}</p><div class="dashboard"><div class="stat"><strong>{len({entry[0] for entry in MARKETS.values()})}</strong><span>{T("country")}</span></div><div class="stat"><strong>{len(LANGS)}</strong><span>{T("language")}</span></div><div class="stat"><strong>{counts}</strong><span>{T("questions")} · {T("rules")}</span></div><div class="stat"><strong>4</strong><span>{T("vehicles")}</span></div></div></div></section>{practice}<section class="shell section"><h2>{T("choose")}</h2><div class="grid">{"".join(cards)}</div><p class="notice">{T("coverage")} {T("notice")}</p></section><section class="shell section"><h2>{T("legacy")}</h2><p>{T("legacy_note")}</p><div class="grid"><a class="country" href="{old(l,"permiso-b")}"><strong>🇪🇸 B · DGT</strong></a><a class="country" href="{old(l,"cap")}"><strong>🇪🇺 CAP</strong></a><a class="country" href="{old(l,"cdl")}"><strong>{T("federal")}</strong></a><a class="country" href="{old(l,"rebt")}"><strong>REBT</strong></a></div><p><a href="{old(l,"legacy")}">{T("legacy")} →</a></p></section>'
 def country(l,m,spanish_b_count=None):
  T=lambda k:e(txt(l,k));code,authority,qs=MARKETS[m]
  questions=[]
@@ -89,7 +98,7 @@ def build(root):
   preserve_legacy(root,l)
   folder=root if l=='es' else root/l
   folder.mkdir(exist_ok=True)
-  (folder/'index.html').write_text(wrap(l,None,hub(l)),encoding='utf-8')
+  (folder/'index.html').write_text(wrap(l,None,hub(l,spanish_b_count)),encoding='utf-8')
   for m in MARKETS:
    dest=folder/'drive'/m;dest.mkdir(parents=True,exist_ok=True);(dest/'index.html').write_text(wrap(l,m,country(l,m,spanish_b_count)),encoding='utf-8')
  for page,(title,body) in RU_LEGAL.items():

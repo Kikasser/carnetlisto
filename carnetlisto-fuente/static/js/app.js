@@ -290,6 +290,25 @@
         "<tr><td>Aciertos sobre respuestas</td><td><b>" + (n ? Math.round(100 * k / n) + " %" : "—") + "</b> (" + k + " de " + n + ")</td></tr>" +
         "<tr><td>Toca repasar hoy</td><td><b>" + due + "</b></td></tr></tbody></table>" +
         '<div class="btns"><a class="btn" href="' + CL.u.test + "#" + c + '-repaso">Repasar lo pendiente</a><a class="btn ghost" href="' + CL.u.test + "#" + c + '">Elegir test</a></div></div></section>';
+      if (c === "pb") {
+        var topics = {};
+        seen.forEach(function (q) {
+          var x = CL.store.all()[q.id];
+          var row = topics[q.b] || (topics[q.b] = {n:0, k:0});
+          row.n += x.n;
+          row.k += x.c;
+        });
+        var ids = Object.keys(topics).filter(function (id) { return topics[id].n; });
+        ids.sort(function (a,b) { return topics[a].k/topics[a].n - topics[b].k/topics[b].n; });
+        html += '<section><h2>Permiso B · Aciertos por tema</h2>';
+        if (!ids.length) html += '<p>Responde a tu primer <a href="'+CL.u.test+'#pb-simulacro">simulacro</a> para ver aquí tus resultados.</p>';
+        else html += '<p>Empieza por los temas con menor porcentaje de aciertos. Pulsa un tema para practicarlo.</p><table class="tbl"><thead><tr><th>Tema</th><th>Aciertos</th><th>%</th></tr></thead><tbody>' +
+          ids.map(function (id) {
+            var row = topics[id];
+            return '<tr><td><a href="'+CL.u.test+'#'+CL.esc(id)+'">'+CL.esc(CL.block[id].name)+'</a></td><td>'+row.k+'/'+row.n+'</td><td>'+Math.round(100*row.k/row.n)+'%</td></tr>';
+          }).join("") + '</tbody></table>';
+        html += '</section>';
+      }
     });
     r.innerHTML = html;
     certs.forEach(function (c) { CL.dial($("#d-" + c), [c]); CL.legend($("#l-" + c), [c]); });
