@@ -57,7 +57,7 @@ const {questions,t,code,market}=JSON.parse(data.textContent);let filter='all',li
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const eligible=f=>questions.filter(q=>f==='all'||q.vehicle==='all'||q.vehicle.split(',').includes(f));
 const setText=(s,v)=>{$(s).textContent=v}; const setHidden=(s,v)=>{$(s).hidden=v};
-function draw(q){const sign=$('#scene-label');sign.textContent=q.kind==='stop'?'STOP':q.kind==='round_in'||q.kind==='gb_round'?'↻':q.kind==='left'?'↔':q.kind.includes('speed')||q.kind.includes('urban')||q.kind.includes('rural')?'!':q.kind.includes('license')?'ID':'?';$('#scene-car').textContent=icons[filter];$('#scene-country').textContent=code;}
+function draw(q){const sign=$('#scene-label');sign.textContent=q.kind==='stop'?'STOP':q.kind==='round_in'||q.kind==='gb_round'?'↻':q.kind==='left'?'↔':q.kind.includes('speed')||q.kind.includes('urban')||q.kind.includes('rural')?'!':q.kind.includes('license')?'ID':'?';$('#scene-car').textContent=icons[filter] || icons.all;$('#scene-country').textContent=code;}
 const historyKey = 'cl-study-v1:' + (market || location.pathname.split('/').filter(Boolean).pop());
 let history = {};
 try { history = JSON.parse(localStorage.getItem(historyKey)) || {}; } catch {}

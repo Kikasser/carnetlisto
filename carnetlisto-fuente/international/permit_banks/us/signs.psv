@@ -1,0 +1,114 @@
+#controls
+stop|STOP|Detenerse por completo y ceder el paso antes de avanzar|Stop completely and yield before proceeding
+yield|YIELD|Reducir la velocidad y detenerse si es necesario para ceder el paso|Slow down and stop if needed to give way
+all-way|ALL WAY, bajo un STOP|Esperar que todas las entradas del cruce tengan obligación de parar|Expect traffic on every approach to have a stop sign
+entry|DO NOT ENTER|Buscar otro acceso porque está prohibida la entrada desde este lado|Find another entrance because entry from this approach is prohibited
+one-way|ONE WAY →|Circular por esa calle únicamente hacia la derecha de la imagen|Travel along that street only in the direction of the arrow
+keep-right|KEEP RIGHT|Pasar por la derecha del obstáculo señalado|Pass to the right of the marked obstruction
+keep-left|KEEP LEFT|Dejar el obstáculo a la derecha al pasar por su izquierda|Leave the obstruction on your right by passing to its left
+no-uturn|NO U TURN|No invertir el sentido de marcha en ese punto|Avoid reversing your direction of travel at that location
+no-left|NO LEFT TURN|Descartar el giro a la izquierda|Rule out a left turn
+no-right|NO RIGHT TURN|Buscar otra ruta si querías girar a la derecha|Find another route if you planned a right turn
+no-red|NO TURN ON RED|Esperar a que el semáforo permita girar aunque no venga nadie|Wait for a signal permitting the turn even if the road is clear
+left-only|LEFT LANE MUST TURN LEFT|Girar a la izquierda si permaneces en el carril izquierdo|Turn left if you stay in the left lane
+right-only|RIGHT LANE MUST TURN RIGHT|Girar a la derecha si continúas en el carril derecho|Turn right if you remain in the right lane
+left-yield|LEFT TURN YIELD ON GREEN|Ceder al tráfico de frente al girar con luz verde circular|Yield to oncoming traffic when turning on a circular green
+stop-here|STOP HERE ON RED|Detenerse en la ubicación señalada cuando la luz esté roja|Stop at the indicated location when the signal is red
+do-not-block|DO NOT BLOCK INTERSECTION|Esperar fuera del cruce si no hay espacio al otro lado|Wait outside the intersection if there is no room beyond it
+#lanes
+pass|DO NOT PASS|Abstenerse de adelantar en el tramo indicado|Refrain from passing on the indicated stretch
+pass-care|PASS WITH CARE|Adelantar solo tras comprobar que está permitido y es seguro|Pass only after checking that it is legal and safe
+slow|SLOWER TRAFFIC KEEP RIGHT|Usar la derecha si circulas más despacio que el resto|Keep right when traveling more slowly than other traffic
+center|CENTER LANE ONLY, con flechas de giro a la izquierda en ambos sentidos|Reservar el carril central para los giros indicados desde ambos sentidos|Reserve the center lane for the indicated turns from either direction
+hov|HOV 2+ ONLY|Comprobar que viajan al menos dos personas incluido el conductor, salvo excepciones|Check for at least two occupants including the driver unless exempt
+bikes|BIKE LANE|Identificar un carril destinado a la circulación de bicicletas|Identify a lane designated for bicycle travel
+bus|BUS ONLY|Evitar usar ese carril como carril ordinario de un turismo particular|Keep a private car out of this lane for ordinary through travel
+truck|TRUCKS USE RIGHT LANE|Prever que los camiones deben usar el carril derecho|Expect trucks to be directed into the right lane
+escape|RUNAWAY TRUCK RAMP|Dejar libre la rampa de emergencia para vehículos sin control de frenado|Keep the emergency ramp clear for vehicles that have lost braking ability
+shoulder|DO NOT DRIVE ON SHOULDER|Mantenerse fuera del arcén como carril de circulación|Avoid using the shoulder as a travel lane
+no-trucks|NO TRUCKS|Reconocer una restricción de acceso dirigida a los camiones|Recognize an entry restriction directed at trucks
+no-bike|NO BICYCLES|Identificar una vía a la que no se permite entrar en bicicleta|Identify a road where bicycles are not permitted to enter
+no-ped|NO PEDESTRIANS|Reconocer que no se permite el acceso a pie|Recognize that pedestrian access is prohibited
+#speed
+limit|SPEED LIMIT 45|No superar 45 mph en condiciones normales y reducir si hace falta|Stay at or below 45 mph and slow further as conditions require
+minimum|MINIMUM SPEED 40|Reconocer una velocidad mínima de 40 mph cuando las condiciones lo permiten|Recognize a 40 mph minimum when conditions permit
+ahead|SPEED LIMIT 35 AHEAD|Prepararse para alcanzar el nuevo límite al llegar a la señal de 35 mph|Prepare to meet the new limit at the upcoming 35 mph sign
+advisory|30 MPH (panel amarillo bajo una curva)|Interpretar 30 mph como velocidad aconsejada para la curva|Treat 30 mph as the advisory speed for the bend
+exit|EXIT 25 MPH (panel amarillo)|Preparar la salida para una velocidad aconsejada de 25 mph|Prepare for a recommended exit speed of 25 mph
+school|SCHOOL SPEED LIMIT 20 WHEN FLASHING|Aplicar el límite escolar de 20 mph cuando parpadeen las luces de la señal|Observe the 20 mph school limit while the sign lights flash
+weight|WEIGHT LIMIT 10 TONS|Comprobar la masa del vehículo antes de cruzar|Check vehicle weight before crossing
+height|LOW CLEARANCE 12 FT 6 IN|Comprobar la altura total incluido lo que llevas en el techo|Check total height including rooftop cargo
+width|MAX WIDTH 8 FT|Comprobar que el ancho del vehículo cabe dentro del límite señalado|Check that vehicle width complies with the posted restriction
+length|MAX LENGTH 40 FT|Verificar la longitud total frente al máximo indicado|Check overall length against the posted maximum
+#road
+merge|MERGE|Prever que dos corrientes de tráfico van a unirse|Anticipate two streams of traffic joining
+added|ADDED LANE|Prever que la vía que se incorpora aporta su propio carril|Expect entering traffic to continue in a new lane of its own
+end-r|RIGHT LANE ENDS|Si vas por la derecha, buscar un hueco seguro hacia la izquierda|If in the right lane, find a safe gap to the left
+end-l|LEFT LANE ENDS|Prepararse para dejar el carril izquierdo que desaparece|Prepare to leave the disappearing left lane
+narrow|ROAD NARROWS|Anticipar una reducción del ancho disponible de la calzada|Expect less roadway width ahead
+bridge|NARROW BRIDGE|Comprobar el espacio lateral disponible al llegar a un puente estrecho|Check side clearance approaching a narrow bridge
+one-bridge|ONE LANE BRIDGE|Prever que un solo carril atiende a ambos sentidos sobre el puente|Expect both directions to share one lane across the bridge
+divided|DIVIDED HIGHWAY|Anticipar el inicio de una separación física entre sentidos|Expect physical separation between opposing directions to begin
+undivided|DIVIDED HIGHWAY ENDS|Prever que desaparece la mediana que separaba los sentidos|Expect the median separating opposing traffic to end
+two-way|TWO WAY TRAFFIC|Contar con vehículos que se acercan de frente en la misma calzada|Expect opposing traffic on the same roadway
+dead-end|DEAD END|Prever que la calle termina sin continuidad para vehículos|Expect the street to terminate without a through connection
+intersection|CROSS ROAD|Vigilar el tráfico lateral que podría cruzar desde ambos lados|Watch for cross traffic from both sides
+side|SIDE ROAD (ramal derecho)|Vigilar una vía lateral que se une desde la derecha|Watch for a side road joining from the right
+t|T INTERSECTION|Prepararse para elegir entre izquierda y derecha donde termina la vía|Prepare to choose left or right where the road ends
+roundabout|ROUNDABOUT AHEAD|Anticipar un cruce en el que se circula alrededor de una isleta|Expect an intersection with traffic circulating around an island
+signal|SIGNAL AHEAD|Prever que se aproxima un semáforo aunque aún no lo veas|Anticipate a traffic light that may still be out of view
+stop-ahead|STOP AHEAD|Prepararse para una parada obligatoria más adelante|Prepare for a mandatory stop farther ahead
+yield-ahead|YIELD AHEAD|Prepararse para ceder el paso en el punto próximo|Prepare to give way at the upcoming location
+#hazards
+wind|GUSTY WINDS AREA|Prever desplazamientos laterales por ráfagas|Expect gusts that may push the vehicle sideways
+flood|ROAD MAY FLOOD|Evaluar si el agua podría cubrir la vía y exigir un desvío|Consider whether water may cover the road and require a detour
+fog|FOG AREA|Prever pérdida de visibilidad por niebla|Expect reduced visibility from fog
+ice|BRIDGE ICES BEFORE ROAD|Anticipar hielo en el puente aunque los accesos estén secos|Expect ice on the bridge even when the approaches are dry
+gravel|LOOSE GRAVEL|Aumentar el margen ante piedras que pueden salir despedidas|Allow extra space for loose stones thrown by tires
+shoulder-soft|SOFT SHOULDER|Evitar confiar en que el borde sin pavimentar soporte el vehículo|Avoid relying on a soft roadside surface to support the vehicle
+bump|BUMP|Anticipar una elevación brusca del pavimento|Prepare for a sudden rise in the pavement
+dip|DIP|Prever una depresión en el perfil de la carretera|Expect a depression in the road surface
+rough|ROUGH ROAD|Reducir la velocidad por irregularidades repetidas en el firme|Slow for an uneven road surface over a stretch
+slip|SLIPPERY WHEN WET|Extremar la precaución cuando la lluvia reduzca la adherencia|Use extra caution when rain reduces tire grip
+grade|HILL 7% (descenso)|Controlar la velocidad ante una bajada pronunciada|Control speed on a steep descent
+fall|FALLING ROCKS|Vigilar piedras caídas de la ladera sobre la vía|Watch for rocks that may have fallen onto the roadway
+pavement|PAVEMENT ENDS|Prepararse para circular por una superficie sin pavimentar|Prepare for a transition to an unpaved surface
+grooved|GROOVED PAVEMENT|Prever surcos que pueden afectar a la estabilidad de una moto|Expect pavement grooves that can affect motorcycle stability
+uneven|UNEVEN LANES|Anticipar un desnivel al pasar de un carril a otro|Expect a height difference between adjacent lanes
+shoulder-drop|SHOULDER DROP-OFF|Prever un escalón entre el carril y el arcén|Watch for a drop between the travel lane and shoulder
+steel|STEEL BRIDGE DECK|Prever que el tablero metálico del puente puede afectar al agarre|Expect a metal bridge surface that may affect traction
+#work
+work|ROAD WORK AHEAD|Buscar operarios, maquinaria y cambios temporales de carril|Watch for workers, equipment and temporary lane changes
+flagger|FLAGGER AHEAD|Prepararse para seguir las instrucciones de una persona que regula el paso|Prepare to follow a traffic controller's directions
+detour|DETOUR →|Tomar el itinerario alternativo indicado por la flecha|Follow the alternate route in the arrow's direction
+closed|ROAD CLOSED|No entrar al tramo cerrado al tráfico|Stay out of the closed section
+local|ROAD CLOSED TO THRU TRAFFIC|Buscar otra ruta si solo pretendías atravesar la zona|Find another route if merely passing through the area
+one-lane|ONE LANE ROAD AHEAD|Prever circulación alterna por un único carril|Expect opposing traffic to take turns sharing a lane
+pilot|PILOT CAR FOLLOW ME|Seguir al vehículo guía por el tramo controlado|Follow the guide vehicle through the controlled area
+pattern|NEW TRAFFIC PATTERN AHEAD|Revisar el trazado aunque conozcas bien la zona|Check for a changed layout even on a familiar route
+no-shoulder|NO SHOULDER|Prever que no hay espacio de arcén junto al carril|Expect no shoulder alongside the lane
+end-work|END ROAD WORK|Reconocer el final de la zona de trabajos y comprobar la señalización siguiente|Recognize the end of the work zone and check signs ahead
+#crossings
+deer|DEER CROSSING|Anticipar que animales silvestres crucen la carretera|Watch for deer entering the roadway
+farm|FARM MACHINERY|Prever tractores y otros vehículos agrícolas lentos|Expect tractors and other slow farm equipment
+cattle|CATTLE CROSSING|Estar atento a ganado que atraviesa la carretera|Watch for livestock crossing the road
+ped|PEDESTRIAN CROSSING|Buscar personas que puedan cruzar a pie|Watch for people crossing on foot
+bike|BICYCLE CROSSING|Vigilar trayectorias de bicicletas que cruzan la vía|Watch for bicycle traffic crossing the road
+children|SCHOOL BUS STOP AHEAD|Anticipar la parada de un autobús escolar más adelante|Prepare for a school bus stop ahead
+track|2 TRACKS (bajo el aspa ferroviaria)|Comprobar las dos vías antes de cruzar, incluso tras el paso de un tren|Check both tracks before crossing, even after a train passes
+block|DO NOT STOP ON TRACKS|Esperar fuera de las vías hasta tener espacio al otro lado|Wait clear of the tracks until there is room beyond them
+train|LOW GROUND CLEARANCE (cruce ferroviario)|Comprobar si los bajos del vehículo podrían quedar atrapados sobre los raíles|Check whether a low vehicle could get stuck on the tracks
+emergency|EMERGENCY VEHICLE ENTRANCE|Anticipar vehículos de emergencia que salen a la carretera|Expect emergency vehicles entering the roadway
+#services
+parking|NO PARKING ANY TIME|Buscar otro lugar para dejar el coche a cualquier hora|Find another place to park regardless of the hour
+accessible|RESERVED PARKING con símbolo de accesibilidad|Comprobar que tienes autorización para utilizar la plaza accesible|Check for authorization to use an accessible space
+rest|REST AREA 1 MILE|Prever un área de descanso a una milla|Expect a rest area one mile ahead
+hospital|HOSPITAL →|Localizar el acceso a un centro hospitalario|Locate the route to a hospital
+fuel|GAS NEXT EXIT|Tomar la próxima salida si necesitas repostar gasolina|Take the next exit if you need gasoline
+charge|EV CHARGING|Localizar un punto de recarga eléctrica|Locate electric vehicle charging
+airport|AIRPORT|Identificar la ruta al aeropuerto|Identify the route to the airport
+park|PARK AND RIDE|Localizar aparcamiento para continuar el viaje en transporte compartido o público|Locate parking for a transfer to shared or public transportation
+weigh|WEIGH STATION|Identificar un punto de control de peso de vehículos|Identify a vehicle weighing facility
+toll|TOLL ROAD|Prever el cobro por utilizar la carretera|Expect a charge for using the road
+cash|NO CASH|Preparar un medio de pago distinto del efectivo|Prepare a payment method other than cash
+exit-only|EXIT ONLY|Cambiar de carril con tiempo si quieres seguir por la vía principal|Change lanes safely in advance to stay on the main road
