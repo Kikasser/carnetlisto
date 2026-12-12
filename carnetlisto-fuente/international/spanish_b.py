@@ -44,7 +44,8 @@ def extend_spanish_bank(root):
                 name, url = 'Reglamento General de Circulación', BOE+'#a'+article
                 detail = 'Art. '+article
             if article == 'catalogo':
-                detail = 'Anexo I · R-' + row['id'].split('-')[1]
+                code = row['id'].split('-')
+                detail = 'Anexo I · ' + ('R-' + code[1] if code[0] == 'visual' else '-'.join(code[1:3]))
             source_key = PREFIX + article
             data['src'][source_key] = dict(n=name,u=url)
             data['questions'].append(dict(id=key,b=themes[theme],q=row['pregunta'],o=choices,a=0,
