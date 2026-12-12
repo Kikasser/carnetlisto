@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tests de la revista de la DGT por fecha | CarnetListo</title>
+<meta name="description" content="Practica con las preguntas de Tráfico y Seguridad Vial, consulta la solución publicada en cada edición y repasa los fallos.">
+<link rel="canonical" href="https://carnetlisto.pages.dev/revista/">
+<link rel="stylesheet" href="/international/portal.css?v=2"><link rel="icon" href="/img/favicon.svg">
+<script defer src="/international/portal.js?v=3"></script>
+<style>
+.shell{max-width:950px}.hero{padding:30px 0}.hero h1{font-size:clamp(2rem,5vw,3rem)}.hero p{margin:0}.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.controls{display:grid;grid-template-columns:1fr 2fr;gap:14px}.controls label{min-width:0;max-width:none}
+.options{grid-template-columns:1fr}.question{font-size:clamp(1.16rem,3vw,1.52rem);line-height:1.35;scroll-margin-top:7rem}
+#status{justify-content:space-between;font-size:.95rem;color:var(--muted);font-weight:700}
+.note{line-height:1.55;color:var(--muted)}.source{margin:14px 0;display:block;font-weight:650}
+#reply{margin-bottom:14px}#next{margin-left:auto}.button{text-decoration:none}
+@media(max-width:540px){.controls{grid-template-columns:1fr;gap:0}.topbar .brand{flex:auto}.row button{flex:1 1 auto}}
+</style></head>
+<body><header class="top"><div class="shell topbar"><a class="brand" href="/"><img src="/img/favicon.svg" alt="">CarnetListo</a><button type="button" class="button" id="theme">Tema</button></div></header>
+<main><div class="hero"><div class="shell"><div class="eyebrow">HEMEROTECA · ESPAÑA</div><h1>Tests de la revista de la DGT</h1>
+<p>@@COUNT@@ preguntas en @@ISSUES@@ ediciones de <cite>Tráfico y Seguridad Vial</cite>. Elige una edición o practica por tema.</p></div></div>
+<section class="shell section" aria-label="Practicar">
+<div class="controls"><label class="practice-permit">Año o tema<select id="year"><option value="">Todas las ediciones</option><option value="motos">Motos</option></select></label>
+<label class="practice-permit">Test<select id="edition"></select></label></div>
+<p class="note"><strong>Archivo histórico.</strong> Las soluciones corresponden a la fecha de publicación y pueden haber cambiado. Estos tests de divulgación son distintos del examen del permiso B. Algunas preguntas se repiten entre ediciones.</p>
+<div class="panel"><div class="roadprogress"><span id="bar"></span></div><div class="panelbody">
+<div class="row" id="status"><span id="place"></span><span id="score"></span></div>
+<h2 class="question" tabindex="-1" id="prompt"></h2>
+<a class="source" id="photo" target="_blank" rel="noopener noreferrer"></a>
+<div class="options" id="answers"></div>
+<p id="reply" aria-live="polite"></p>
+<div class="row"><button id="back" class="button">Anterior</button><button id="retry" class="button" hidden>Repasar fallos y pendientes</button><button id="next" class="button primary">Siguiente</button></div>
+</div></div>
+<p class="note">Fuente de los textos y soluciones: revista <a href="https://revista.dgt.es/es/test/">Tráfico y Seguridad Vial</a>, Dirección General de Tráfico. <a href="https://revista.dgt.es/es/aviso-legal.shtml">Condiciones de reproducción</a>. Las imágenes se consultan en la revista. CarnetListo es independiente de la DGT.</p>
+<div class="row"><a class="button" href="/test#pb-simulacro">Simulacro propio del permiso B</a><a class="button" href="https://sedeweb.dgt.gob.es/WEB_AUTO-9/examen/Instrucciones.xhtml" target="_blank" rel="noopener">Exámenes de práctica de la DGT ↗</a></div>
+</section></main>
+<script type="application/json" id="archive">@@DATA@@</script>
+<script>
+const $=id=>document.getElementById(id);
+const issues=JSON.parse($('archive').textContent);
+const years=[...new Set(issues.map(issue=>issue.date.slice(-4)))];
+for(const y of years) $('year').add(new Option(y,y));
+let list, picks, pos, done;
+function show(move=true){
+ const hit=list.filter((row,i)=>row.key===picks[i]).length;
+ const count=picks.filter(n=>n!==null).length;
+ $('place').textContent=done?'Resultado':(pos+1)+' / '+list.length;
+ $('score').textContent=hit+' aciertos · '+count+' respondidas';
+ $('bar').style.width=(count/list.length*100)+'%';
+ $('answers').replaceChildren();
+ $('back').hidden=pos===0&&!done;
+ $('retry').hidden=!done||hit===list.length;
+ $('photo').hidden=done;
+ if(done){
+   $('prompt').textContent=hit+' de '+list.length+' aciertos';
+   $('reply').textContent=(count-hit)+' fallos · '+(list.length-count)+' sin responder';
+   $('next').textContent='Repetir test';
+ }else{
+   const row=list[pos], picked=picks[pos];
+   $('prompt').textContent=row.title;
+   $('photo').href='https://revista.dgt.es/es/test/'+row.issue.id+'.shtml#:~:text='+encodeURIComponent(row.title).replaceAll('-','%2D');
+   $('photo').textContent='Ver imagen y original · '+row.issue.date+' · pregunta '+row.title.split('.')[0]+' ↗';
+   row.opts.forEach((s,i)=>{
+     const btn=document.createElement('button');
+     btn.dataset.letter='ABC'[i];btn.textContent=s;
+     if(picked!==null){
+       btn.disabled=true;
+       if(i===row.key)btn.className='right';
+       else if(i===picked)btn.className='wrong';
+     }
+     btn.onclick=()=>{picks[pos]=i;show(false);$('next').focus({preventScroll:true});$('reply').scrollIntoView({block:'nearest'})};
+     $('answers').append(btn);
+   });
+   $('reply').textContent=picked===null?'Si necesitas la imagen, abre el original o salta esta pregunta.':
+    (picked===row.key?'¡Acierto! ':'Respuesta incorrecta. ')+'Solución publicada en '+row.issue.date+': '+'ABC'[row.key]+'. '+row.opts[row.key];
+   $('next').textContent=pos===list.length-1?'Ver resultado':picked===null?'Saltar →':'Siguiente →';
+ }
+ if(move)$('prompt').focus();
+}
+function begin(rows,move=true){list=rows;picks=list.map(()=>null);pos=0;done=false;show(move)}
+function rowsOf(issue){return issue.items.map(([title,opts,key])=>({title,opts,key,issue}))}
+function choose(move=true){
+ const id=$('edition').value;
+ if(id==='motos'){
+   const rows=issues.flatMap(rowsOf).filter(r=>r.issue.id.endsWith('Motos-6')||/\b(motocicletas?|motos?|motoristas?|ciclomotores?)\b/i.test(r.title));
+   begin(rows,move);
+ }else begin(rowsOf(issues.find(i=>i.id===id)),move);
+ history.replaceState(null,'','#'+id);
+}
+function options(initial){
+ const y=$('year').value, sel=$('edition');
+ sel.replaceChildren();
+ if(y==='motos')sel.add(new Option('Motos y ciclomotores · selección temática','motos'));
+ for(const i of issues.filter(i=>!y||i.date.endsWith(y)||(y==='motos'&&i.id.endsWith('Motos-6'))))
+    sel.add(new Option(i.date+' · '+i.items.length+' preguntas',i.id));
+ if(initial&&[...sel.options].some(o=>o.value===initial))sel.value=initial;
+ choose(false);
+}
+$('year').onchange=()=>options('');
+$('edition').onchange=()=>choose(false);
+$('back').onclick=()=>{if(done)done=false;else pos--;show()};
+$('next').onclick=()=>{if(done)return choose();if(pos===list.length-1)done=true;else pos++;show()};
+$('retry').onclick=()=>begin(list.filter((r,i)=>picks[i]!==r.key));
+const start=location.hash.slice(1);
+if(start==='motos')$('year').value='motos';
+options(start);
+</script></body></html>
