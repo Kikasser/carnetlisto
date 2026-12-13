@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Test general tipo DGT · Simulacro por permiso | CarnetListo</title>
+<meta name="description" content="Practica con un examen cronometrado de 30 o 20 preguntas. Elige el permiso, marca dudas y revisa tus fallos al terminar.">
+<link rel="canonical" href="https://carnetlisto.pages.dev/simulacro/"><link rel="icon" href="/img/favicon.svg">
+<link rel="stylesheet" href="/international/portal.css?v=5">
+<script defer src="/international/portal.js?v=5"></script>
+<script defer src="/js/preguntas.js"></script>
+<script defer src="/simulacro/exam.js"></script>
+<style>
+.shell{max-width:980px}.top{position:static}.topbar{justify-content:space-between}
+main{padding:26px 0 64px}h1{font-size:clamp(1.8rem,5vw,3rem);line-height:1.13;margin:12px 0}h2{font-size:clamp(1.14rem,3vw,1.45rem);line-height:1.4;margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(15px,3vw,28px);margin-top:20px}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.spread{justify-content:space-between}
+#intro{max-width:760px;margin:auto}.facts{display:grid;grid-template-columns:repeat(3,1fr);margin:24px 0;text-align:center}.facts div+div{border-left:1px solid var(--line)}.facts b{display:block;font-size:2rem;line-height:1.2}
+small,.muted{color:var(--muted)}.practice-permit{display:block;max-width:none}#start{width:100%;font-size:1.12rem}
+#bar{position:sticky;top:0;background:var(--paper);padding:10px 0;z-index:2}#clock{background:var(--road);color:white;border-radius:10px;font:700 1.28rem monospace;padding:6px 12px}
+#clock.urgent{background:#a82d28}.layout{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:18px;align-items:start}
+.options{grid-template-columns:1fr;margin:18px 0}.options button[aria-pressed=true],#map button.current{outline:3px solid #da9c00;outline-offset:1px}
+.options button[aria-pressed=true]{background:#fff3ce;color:#12243a}
+#map{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:14px 0}
+#map button{position:relative;padding:0;min-height:39px;border-radius:8px}#map .answered{color:white;background:#225575}
+#map .flagged:after{content:'';position:absolute;top:-3px;right:-2px;border-radius:50%;width:10px;height:10px;background:#ffb61d;border:1px solid #794e00}
+#flag[aria-pressed=true]{background:#ffd154;color:#14263b}button:disabled{opacity:.55;cursor:default}
+#submit{width:100%}dialog{border:1px solid var(--line);border-radius:15px;max-width:min(420px,92vw);background:var(--card);color:var(--ink)}dialog::backdrop{background:#091728aa}
+details{margin-top:12px;padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--card)}summary{cursor:pointer;font-weight:650}
+[hidden]{display:none!important}@media(max-width:740px){.layout{grid-template-columns:1fr;gap:0}.card{margin-top:10px}#map{grid-template-columns:repeat(6,1fr)}.topbar .brand{flex:auto}.row .button{padding:10px}.facts{font-size:.87rem}}
+</style></head>
+<body><header class="top"><div class="shell topbar"><a class="brand" href="/"><img src="/img/favicon.svg" alt="">CarnetListo</a><button type="button" class="button" id="theme">Tema</button></div></header>
+<main class="shell">
+<section id="intro"><a href="/espana/">← Todos los tests de España</a>
+<h1>Test general tipo DGT</h1><p>Elige un permiso y practica con preguntas de distintos temas. Puedes cambiar tus respuestas hasta entregar.</p>
+<div class="card">
+<label class="practice-permit">Permiso o licencia<select id="permit">
+<option value="B">B · Prueba común</option>
+<optgroup label="Dos ruedas"><option value="AM">AM · Ciclomotor</option><option value="A1">A1 · Moto</option><option value="A2">A2 · Moto</option></optgroup>
+<optgroup label="Mercancías y pasajeros"><option value="C1">C1 · Camión ligero</option><option value="C">C · Camión</option><option value="D1">D1 · Minibús</option><option value="D">D · Autobús</option></optgroup>
+<optgroup label="Remolques"><option>B+E</option><option>C1+E</option><option>C+E</option><option>D1+E</option><option>D+E</option></optgroup>
+<optgroup label="Licencias"><option value="LVA">LVA · Vehículos agrícolas</option><option value="LCM">LCM · Movilidad reducida</option></optgroup>
+<option value="ADR">ADR · Autorización básica (repaso parcial)</option></select></label>
+<div class="facts"><div><b id="quantity">30</b>preguntas</div><div><b id="minutes">30</b>minutos</div><div><b id="limit">3</b>fallos máx.</div></div>
+<button class="button primary" id="start" disabled>Preparando test…</button>
+<p id="info" role="status"></p><small>Una respuesta por pregunta. Las que dejes en blanco cuentan como fallo. Al agotarse el tiempo se corregirá el test.</small>
+</div>
+<p class="notice">Simulación independiente de CarnetListo con preguntas propias. El resultado es orientativo. Los específicos son de repaso parcial y comparten contenidos entre categorías. El formato es de texto e ilustraciones, sin vídeo.</p>
+<p><a href="https://sedeweb.dgt.gob.es/WEB_AUTO-9/examen/Instrucciones.xhtml">Simulador oficial de la DGT ↗</a> · <a href="/cap-oficial/">Exámenes CAP</a></p></section>
+<section id="exam" hidden>
+<div class="row spread" id="bar"><strong id="counter"></strong><span id="clock" role="timer"></span></div>
+<div class="layout"><article class="card"><h2 id="prompt" tabindex="-1"></h2><div id="image"></div><div class="options" id="answers"></div>
+<div class="row spread"><button class="button" id="prev">← Atrás</button><button class="button" id="flag">Marcar duda</button><button class="button primary" id="next">Siguiente →</button></div></article>
+<aside class="card"><strong id="progress"></strong><div id="map" aria-label="Ir a la pregunta"></div><small>Azul · contestada &nbsp; ● Amarillo · duda</small><p id="blank"></p><button class="button primary" id="submit">Finalizar test</button></aside></div>
+</section>
+<dialog id="confirm"><h2>¿Entregar el test?</h2><p id="pending"></p><div class="row"><button class="button" id="cancel">Volver</button><button class="button primary" id="finish">Entregar y corregir</button></div></dialog>
+<section id="result" hidden><h1 id="score" tabindex="-1"></h1><p id="stats"></p><div class="row"><button class="button primary" id="again">Nuevo test</button><button class="button" id="change">Cambiar permiso</button><a href="/espana/">Todos los tests</a></div>
+<p><label><input type="checkbox" id="only"> Ver solo fallos y preguntas en blanco</label></p><div id="review"></div></section>
+</main></body></html>
