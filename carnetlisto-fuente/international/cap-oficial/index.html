@@ -14,10 +14,10 @@ progress{width:100%;accent-color:#27885a}#next{margin-left:auto}[hidden]{display
 </style></head>
 <body><header class="top"><div class="shell topbar"><a class="brand" href="/"><img src="/img/favicon.svg" alt="">CarnetListo</a><button type="button" class="button" id="theme">Tema</button></div></header>
 <main class="shell"><div class="hero"><a href="/espana/">← Permisos de España</a>
-<h1>Exámenes CAP</h1><p>192 modelos de la Generalitat de Catalunya · 2023–2026</p></div>
+<h1>Exámenes CAP</h1><p>192 modelos de la Generalitat de Catalunya · 2023–2026 · 142 tests por temas</p></div>
 <div class="controls" id="controls" hidden>
 <label class="practice-permit">Modalidad<select id="kind"><option>Mercancías</option><option>Mercancías · Promoción acelerada</option><option>Viajeros</option><option>Viajeros · Promoción acelerada</option></select></label>
-<label class="practice-permit">Fecha y modelo<select id="exam"></select></label>
+<label class="practice-permit">Modelo o test<select id="exam"></select></label>
 <label class="practice-permit">Preguntas<select id="lang"><option>Español</option><option>Català</option></select></label>
 </div>
 <p id="loading" role="status">Cargando cuestionarios…</p>
@@ -26,9 +26,9 @@ progress{width:100%;accent-color:#27885a}#next{margin-left:auto}[hidden]{display
 <h2 id="prompt" tabindex="-1"></h2><div class="options" id="options"></div>
 <p role="status" id="reply"></p><div class="row"><button class="button" id="prev">← Volver</button><button class="button" id="retry">Repasar pendientes</button><button class="button primary" id="next">Siguiente →</button></div>
 </div></section>
-<p class="row" id="sources" hidden>Originales en PDF <a id="es">Español</a><a id="ca">Català</a><a id="key">Plantilla de corrección</a></p>
+<div id="origin"></div><p class="row" id="sources" hidden>Originales en PDF <a id="es">Español</a><a id="ca">Català</a><a id="key">Plantilla de corrección</a></p>
 <p id="omitted"></p>
 <p class="notice">El CAP es una cualificación profesional independiente de los permisos C y D. La corrección sigue la plantilla de cada convocatoria y la normativa puede haber cambiado. Los resultados son de práctica.</p>
 <p>11.996 preguntas puntuables entre todos los modelos, con repeticiones. Hay 2.724 enunciados distintos en español. Se excluyen las reservas, dos preguntas anuladas y dos con opciones repetidas.</p>
 <p>Fuente: <a href="https://territori.gencat.cat/ca/03_infraestructures_i_mobilitat/activitats_i_professionals_del_transport/competencia_professional_i_formacio/certificat_aptitud_conductors_professionals/models-questionaris-proves-CAP/index.html">Generalitat de Catalunya · Departament de Territori, Habitatge i Transició Ecològica</a>. Última convocatoria incluida el 13/11/2026. Archivo revisado el 13/12/2026. <a href="https://web.gencat.cat/ca/ajuda/avis_legal/">Condiciones de reutilización</a>.</p></main>
-<script src="/cap-oficial/test.js"></script></body></html>
+<script src="/cap-oficial/test.js?v=2"></script></body></html>

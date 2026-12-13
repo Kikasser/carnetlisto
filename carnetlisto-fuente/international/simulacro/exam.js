@@ -4,7 +4,7 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 /*DIAGRAM*/
 const permit = $('permit');
-let extra, pool, size, items, pos, deadline, timer, full=false, minutes;
+let extra, pool, size, items, pos, deadline, timer, full=false, part=0, minutes;
 const shuffle = list => {
   const copy = [...list];
   for(let i=copy.length-1;i>0;i--){
@@ -28,15 +28,24 @@ function setup(){
     $('info').textContent='No se ha podido cargar el banco específico. Recarga la página.';
     return;
   }
+  if(p==='B' && extra)pool.push(...extra.filter(q=>q.permits.includes(p)).map(q=>({...q,a:0})));
+  if(part){
+    const extension=pool.filter(q=>q.extension);
+    const n=Math.ceil(extension.length/20);
+    if(part<=n){
+      pool=extension.slice(Math.floor((part-1)*extension.length/n),Math.floor(part*extension.length/n));
+      full=true;
+    }else part=0;
+  }else if(full)pool=pool.filter(q=>!q.extension);
   if(full)size=pool.length;
   minutes=size*(p==='ADR'?2:1);
   $('quantity').textContent=size;
   $('minutes').textContent=minutes;
   $('limit').textContent=Math.ceil(size/10);
-  if(full)history.replaceState(null,'','#'+p+'-serie-1');
+  if(full)history.replaceState(null,'','#'+p+(part?'-casos-'+part:'-serie-1'));
   $('info').textContent=pool.length+' preguntas disponibles · Se da prioridad a las menos vistas.';
   $('start').disabled=pool.length<size;
-  $('start').textContent=(full?'Test 01 · Banco completo · ':'Empezar test · ')+p;
+  $('start').textContent=(full?'Test '+(part||1)+' · '+(part?'Casos prácticos':'Serie completa')+' · ':'Empezar test · ')+p;
   if(full)$('info').textContent='Serie completa en orden. Corrección al final con umbral orientativo.';
   if(p==='ADR')$('info').textContent+=' ADR · Autorización, trámites y velocidad. No cubre el temario completo.';
 }
@@ -46,6 +55,11 @@ function sample(){
   try{visits=JSON.parse(localStorage.getItem(key))||{}}catch{}
   const count=q=>Number(visits[q.q])||0;
   const candidates=full?[...pool]:shuffle(pool).sort((a,b)=>count(a)-count(b));
+  if(!full){
+    // Avoid a run dominated by comparisons between pairs of vehicles.
+    const pairs=candidates.filter(q=>q.b==='Estrechamientos');
+    for(const q of pairs.slice(2)) candidates.splice(candidates.indexOf(q),1);
+  }
   const selected=[], topics=new Map();
   while(selected.length<size){
     const floor=count(candidates[0]);
@@ -167,9 +181,11 @@ $('flag').onclick=()=>{items[pos].flag=!items[pos].flag;paint()};
 $('submit').onclick=confirmEnd;
 $('finish').onclick=finish;
 $('cancel').onclick=()=>$('confirm').close();
-const initial=location.hash.slice(1).replace(/-serie-1$/, '');
+const route=location.hash.slice(1);
+const initial=route.replace(/-(serie-1|casos-\d+)$/, '');
+part=Number(route.match(/-casos-(\d+)$/)?.[1])||0;
 full=location.hash.endsWith('-serie-1') && !['B','A1','A2'].includes(initial) && [...permit.options].some(o=>o.value===initial);
 if([...permit.options].some(o=>o.value===initial))permit.value=initial;
-permit.onchange=()=>{full=false;setup()};
-fetch('/simulacro/bank.json').then(r=>r.json()).then(data=>{extra=data}).catch(()=>{}).finally(setup);
+permit.onchange=()=>{part=0;full=false;setup()};
+fetch('/simulacro/bank.json?v=2').then(r=>r.json()).then(data=>{extra=data}).catch(()=>{}).finally(setup);
 })();

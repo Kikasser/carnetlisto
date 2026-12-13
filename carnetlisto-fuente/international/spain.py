@@ -1,6 +1,8 @@
 """Generate permanent links to every Spanish practice set and historical model."""
 from pathlib import Path
 import json
+from cases import cases
+import topics
 from html import escape
 from lxml import html
 
@@ -31,9 +33,14 @@ def directory(root):
         groups.append(group(f'{title} · {count} preguntas',links,not groups))
     bank=json.loads((root/'simulacro/bank.json').read_text())
     for permit in ['AM','C1','C','D1','D','B+E','C1+E','C+E','D1+E','D+E','LVA','LCM','ADR']:
-        total=sum(permit in row['permits'] for row in bank)
+        total=sum(permit in row['permits'] and not row.get('extension') for row in bank)
         assert total>=(25 if permit=='ADR' else 20)
         groups.append(group(f'{permit} · Práctica específica · {total} preguntas',[(f'/simulacro/#{permit}-serie-1','Test 01 · Serie completa')]))
+    for permit in ['B','AM','A1','A2','C1','C','D1','D','B+E','C1+E','C+E','D1+E','D+E','LVA','LCM']:
+        total=sum(permit in row['permits'] and row.get('extension',False) for row in bank)
+        n=(total+19)//20
+        groups.append(group(f'{permit} · Casos prácticos · {total} preguntas',[
+           (f'/simulacro/#{permit}-casos-{i+1}',f'Test {i+1:02} · {(i+1)*total//n-i*total//n} preg.') for i in range(n)]))
     issues=json.loads((Path(__file__).parent/'revista.json').read_text())['issues']
     groups.append(group('Revista DGT · Archivo', [('/revista/#'+x['id'],f"{i+1:02} · {x['date']}") for i,x in enumerate(issues)]))
     models,questions=json.loads((root/'cap-oficial/exams.json').read_text())
@@ -55,6 +62,9 @@ def directory(root):
             links.append((f'/cap-oficial/#{date}-{n}',f"{date[6:]}/{date[4:6]}/{date[:4]} · {'AB'[n%2]}"))
         assert len(links)==48
         groups.append(group('CAP oficial · '+name,links))
+    for topic in topics.create(root/'cap-oficial',models,questions):
+        groups.append(group('CAP por temas · '+topic['name'],[
+          (f"/cap-oficial/#tema-{topic['slug']}-{i+1}",f'Test {i+1:02} · {len(test)} preg.') for i,test in enumerate(topic['sets'])]))
     page=root/'espana/index.html'
     page.write_text(page.read_text().replace('@@SETS@@',''.join(groups)))
 
@@ -74,7 +84,8 @@ def simulator(root):
         page=html.parse(str(root/'moto'/permit.lower()/'index.html'))
         for row in json.loads(page.xpath('//*[@id="quiz-data"]')[0].text)['questions']:
             questions.append(dict(permits=[permit],q=row['prompt'],o=[row['correct']]+[x for x in row['options'] if x!=row['correct']],e=row['explanation'],url=row['source'],b=row['kind'].split('-')[0]))
-    for permit in set(' '.join(groups.values()).split())|{'A1','A2','ADR'}:
+    questions.extend(cases())
+    for permit in set(' '.join(groups.values()).split())|{'B','A1','A2','ADR'}:
         items=[x for x in questions if permit in x['permits']]
         assert len({x['q'] for x in items})==len(items)>=20,permit
         assert all(len(set(x['o']))==len(x['o'])>=3 for x in items)

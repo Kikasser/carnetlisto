@@ -20,7 +20,7 @@ progress{width:100%;accent-color:#27885a}#next{margin-left:auto}[hidden]{display
 <p>La DGT anuncia la prueba común B y las específicas AM, A1, A2, B+E, C, C+E, D, D+E, LVA, LCM y mercancías peligrosas (ADR). Hay dos o tres cuestionarios por prueba. Elige el permiso dentro del simulador y pulsa «Aceptar» y «Entrar» cuando corresponda.</p>
 <a class="button primary" href="https://sedeweb.dgt.gob.es/WEB_AUTO-9/examen/Instrucciones.xhtml">Abrir simulador DGT ↗</a>
 <p>La <a href="https://www.dgt.es/nuestros-servicios/permisos-de-conducir/obtener-un-nuevo-permiso-de-conducir/requisitos-preparacion-y-presentacion-a-examen/index.html">lista de la DGT</a> no detalla tests independientes para A, B96, C1, C1+E, D1 o D1+E. Consulta los <a href="https://www.dgt.es/nuestros-servicios/permisos-de-conducir/clases-de-permisos-de-conducir/index.html">requisitos de cada permiso</a>.</p></section>
-<section class="section"><h2>Tests numerados</h2><p>Los bloques de cada serie cubren su banco completo en orden. Algunas series comparten preguntas.</p>@@SETS@@</section><section class="section"><h2>Práctica de CarnetListo</h2><div class="grid">
+<section class="section"><h2>Tests numerados</h2><label class="practice-permit">Filtrar por permiso o tema<input id="filter" type="search" placeholder="Ej. B+E, casos, tacógrafo" style="display:block;width:100%;padding:12px;border-radius:10px;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line)"></label><p id="matches" role="status"></p><p>En «Casos prácticos» encontrarás ejercicios adicionales por permiso. Algunas categorías comparten preguntas. Los tests temáticos del CAP reorganizan el archivo por enunciado, sin repetirlos entre temas.</p>@@SETS@@</section><section class="section"><h2>Práctica de CarnetListo</h2><div class="grid">
 <a class="country" href="/simulacro/"><strong>B · Turismo →</strong><small>Simulacro de 30 preguntas</small></a>
 <a class="country" href="/moto/a1/"><strong>A1 · Moto →</strong><small>Test específico de práctica</small></a>
 <a class="country" href="/moto/a2/"><strong>A2 · Moto →</strong><small>Test específico de práctica</small></a>
@@ -34,4 +34,19 @@ progress{width:100%;accent-color:#27885a}#next{margin-left:auto}[hidden]{display
 <a class="country" href="/revista/#remolques"><strong>Remolques →</strong></a>
 </div><p><a href="/revista/">Ver todas las ediciones →</a></p></section>
 <section class="section"><h2>CAP · Conductores profesionales</h2><p>Cualificación independiente de los permisos C y D. Practica con modelos de la Generalitat en español y catalán.</p>
-<a class="button primary" href="/cap-oficial/">Abrir los 192 modelos del CAP →</a></section></main></body></html>
+<a class="button primary" href="/cap-oficial/">Abrir los 192 modelos del CAP →</a></section></main><script>
+const search=document.getElementById('filter');
+const normalize=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
+function filterTests(){
+ const query=normalize(search.value);
+ let n=0;
+ for(const d of document.querySelectorAll('details')){
+  const text=normalize(d.querySelector('summary').textContent);
+  d.hidden=/^(a[12]|am|[bcd]1?(\+e)?|adr|lva|lcm|cap)$/.test(query) ? text.split(' ')[0]!==query : !text.includes(query);
+  if(!d.hidden)n+=d.querySelectorAll('a').length;
+ }
+ document.getElementById('matches').textContent=n+' tests';
+}
+search.oninput=filterTests;
+filterTests();
+</script></body></html>
