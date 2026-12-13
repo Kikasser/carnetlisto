@@ -193,6 +193,13 @@
   function route() {
     var h = decodeURIComponent(location.hash.slice(1)), m;
     if (!h) return home();
+    if ((m = h.match(/^(pb|cap)-serie-([1-9]\d*)$/))) {
+      var step = m[1] === "pb" ? 30 : 20;
+      var series = D.questions.filter(function(q) { return CL.block[q.b].cert === m[1]; });
+      var part = series.slice((Number(m[2])-1)*step, Number(m[2])*step);
+      if (!part.length) return unavailable();
+      return start("pra", part, certName(m[1]) + " · Test " + m[2], m[1]);
+    }
     if (Object.prototype.hasOwnProperty.call(D.certs, h)) return certHome(h);
     if (CL.block[h]) { var b = CL.block[h]; if (!CL.inScope(b)) return unavailable(); return start("pra", shuffle(D.questions.filter(function (q) { return q.b === h; })).slice(0, 10), b.name, b.cert); }
     if ((m = h.match(/^(\w+)-(simulacro|repaso|falladas)$/)) && D.certs[m[1]]) {

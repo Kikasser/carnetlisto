@@ -51,7 +51,7 @@ def write_archive(root):
  (folder/'index.html').write_text(page,encoding='utf-8')
 
 def hub(l, count):
- practice = f'''<section class="shell section"><h2>Permiso B · España</h2><p>{count} preguntas para practicar a tu ritmo. Guarda tus resultados en este navegador.</p><div class="grid">
+ practice = f'''<section class="shell section"><p><a class="button primary" href="/espana/">Todos los permisos de España →</a> <a class="button" href="/cap-oficial/">CAP · 192 modelos oficiales →</a></p><h2>Permiso B · España</h2><p>{count} preguntas para practicar a tu ritmo. Guarda tus resultados en este navegador.</p><div class="grid">
  <a class="country" href="/test#pb-simulacro"><strong>Simulacro de 30 preguntas →</strong><small>Con cronómetro y corrección al final</small></a>
  <a class="country" href="/test#es-b-rgc-visual"><strong>Señales ilustradas →</strong><small>Identifica la señal y decide cómo actuar</small></a>
  <a class="country" href="/progreso"><strong>Mi progreso →</strong><small>Consulta tus aciertos por tema</small></a>
@@ -87,7 +87,7 @@ def country(l,m,spanish_b_count=None):
  review=''.join(f'<details><summary>{e(q["prompt"])}</summary><p><strong>{T("answer")}: {e(q["correct"])}</strong> {e(q["explanation"])} · <a href="{e(q["source"])}" target="_blank" rel="noopener noreferrer">{T("source")} {e(q["ref"])}</a></p></details>' for q in questions)
  extra= f'<p><a href="{old(l,"cdl")}">{T("federal")} →</a></p>' if m=='us-ca' else f'<p><a href="{old(l,"permiso-b")}">DGT · B →</a> · <a href="{old(l,"cap")}">CAP →</a></p>' if m=='es' else ''
  if (l,m)==('es','es') and spanish_b_count:
-  extra=f'<p><a class="button primary" href="/test#pb-simulacro">Permiso B · Test de 30 preguntas</a></p><p>Banco de {spanish_b_count} preguntas. El siguiente test da prioridad a las que todavía no has visto en este perfil.</p><p><a href="/revista/">Archivo de la revista de la DGT</a> · <a href="/revista/#motos">Tests de motos</a></p>'+extra
+  extra=f'<p><a class="button primary" href="/espana/">Todos los permisos de España →</a> <a class="button" href="/cap-oficial/">CAP · 192 modelos oficiales →</a></p><p><a class="button primary" href="/test#pb-simulacro">Permiso B · Test de 30 preguntas</a></p><p>Banco de {spanish_b_count} preguntas. El siguiente test da prioridad a las que todavía no has visto en este perfil.</p><p><a href="/revista/">Archivo de la revista de la DGT</a> · <a href="/revista/#motos">Tests de motos</a></p>'+extra
  return f'<section class="hero"><div class="shell"><div class="eyebrow">{code} · {e(authority)}</div><h1>{T(m)}</h1><p>{T("shared")} {note}</p><div class="dashboard"><div class="stat"><strong>{len(qs)}</strong><span>{T("questions")}</span></div><div class="stat"><strong>{len(vehicles)}</strong><span>{T("vehicles")}</span></div></div></div></section>{special.links(l,m)}<section class="shell section"><div class="crumb"><a href="{url(l)}">← {T("home")}</a></div><h2>{T("license")}</h2>{extra if (l,m)==("es","es") else ""}<label class="practice-permit">{T("license")}<select id="permit-main">{permit_options(l,m)}</select></label><div class="filters">{filters}</div><label class="practice-permit">{T("mode")}<select id="mode">{modes}</select></label><p id="study-count"></p><p class="notice">{T("coverage")} {T("notice")}</p>{quiz_panel(l,data)}{extra if (l,m)!=("es","es") else ""}</section><section class="shell section review"><h2>{T("review")}</h2>{review}</section><section class="shell section"><h2>{T("sources")}</h2><p>{T("check")} · 2026-12-05</p><ul class="sources">{source_list}</ul></section>'
 def preserve_legacy(root,l):
  if l=="ru":return
@@ -110,6 +110,7 @@ def legal_page(title,page,body):
 def build(root):
  root=Path(root);(root/'international').mkdir(exist_ok=True)
  write_archive(root)
+ for section in ("espana","cap-oficial"):shutil.copytree(ROOT/section,root/section,dirs_exist_ok=True)
  special.write(root,DOMAIN,txt,quiz_panel,footer)
  spanish_b_count=extend_spanish_bank(root)
  for filename in ['portal.css','portal.js']:shutil.copyfile(ROOT/filename,root/'international'/filename)
@@ -122,6 +123,11 @@ def build(root):
    dest=folder/'drive'/m;dest.mkdir(parents=True,exist_ok=True);(dest/'index.html').write_text(wrap(l,m,country(l,m,spanish_b_count)),encoding='utf-8')
  for page,(title,body) in RU_LEGAL.items():
   (root/"ru"/(page+".html")).write_text(legal_page(title,page,body),encoding="utf-8")
+ import spain
+ spain.directory(root)
+ for page in ['drive/es','moto/a1','moto/a2']:
+  target=root/page/'index.html'
+  target.write_text(re.sub(r'portal.js\?v=\d+', 'portal.js?v=5', target.read_text()))
  # All old canonical URLs remain, and country-specific canonical pages enter the sitemap.
  sm=etree.parse(str(root/'sitemap.xml'));rootel=sm.getroot();ns='http://www.sitemaps.org/schemas/sitemap/0.9';x='http://www.w3.org/1999/xhtml'
  existing={n.find('{'+ns+'}loc').text:n for n in rootel if n.find('{'+ns+'}loc') is not None}

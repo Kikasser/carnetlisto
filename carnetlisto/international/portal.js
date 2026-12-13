@@ -87,6 +87,11 @@ const study = $('#study-count');
 study.setAttribute('aria-live', 'polite');
 function begin(){
 const pool = eligible(filter);
+if (mode?.value.startsWith('serie-')) {
+  const block = Number(mode.value.slice(6)) - 1;
+  list = pool.slice(block*20, block*20+20);
+  return startRound();
+}
 const active = mode?.value || 'all';
 list = shuffle(pool.filter(q => active === 'unseen' ? !(q.kind in history) : active === 'mistakes' ? history[q.kind] === false : true));
 if (active === 'all' || active === 'quick') {
@@ -136,8 +141,21 @@ if ($('#explanation')) setText('#explanation', q.explanation || '');
 if(correct)score++;for(const el of $('#options').children){el.disabled=true;if(el.textContent===q.correct)el.classList.add('right')}if(!correct)b.classList.add('wrong');setText('#verdict',correct?t.correct:t.incorrect);setText('#answer',t.answer+': '+q.correct);let a=$('#question-source');a.href=q.source;a.textContent=t.source+(q.ref?' · '+q.ref:'');setHidden('#feedback',false);setHidden('#next',false);$('#progress-bar').style.width=((index+1)/list.length*100)+'%';
 $('#next').focus({preventScroll:true});
 $('#feedback').scrollIntoView({block:'nearest'});}
-function selectPermit(value){filter=value;for(const b of document.querySelectorAll('[data-filter]'))b.setAttribute('aria-pressed',String(b.dataset.filter===value));for(const sel of [$('#permit'),$('#permit-main')])if(sel)sel.value=value;begin()}
+function selectPermit(value){
+  if(mode?.value.startsWith('serie-')) mode.value='all';
+  mode?.querySelector('option[value^="serie-"]')?.remove();
+  filter=value;for(const b of document.querySelectorAll('[data-filter]'))b.setAttribute('aria-pressed',String(b.dataset.filter===value));for(const sel of [$('#permit'),$('#permit-main')])if(sel)sel.value=value;begin()}
 for(const el of document.querySelectorAll('[data-filter]'))el.addEventListener('click',()=>selectPermit(el.dataset.filter));
 for(const sel of [$('#permit'),$('#permit-main')])sel?.addEventListener('change',()=>selectPermit(sel.value));
-$('#next').addEventListener('click',()=>{if(answered){index++;render()}});mode?.addEventListener('change',begin);again.addEventListener('click',()=>{if(!list.length)mode.value='all';begin()});begin();
+$('#next').addEventListener('click',()=>{if(answered){index++;render()}});mode?.addEventListener('change',begin);again.addEventListener('click',()=>{if(!list.length)mode.value='all';begin()});
+const series = location.hash.match(/^#serie-(?:(car|moto|truck|bus)-)?([1-9]\d*)$/);
+if (series && mode && (market==='es' || market==='es-a1' || market==='es-a2')) {
+  filter = series[1] || 'all';
+  for(const button of document.querySelectorAll('[data-filter]')) button.setAttribute('aria-pressed',String(button.dataset.filter===filter));
+  for(const select of [$('#permit'),$('#permit-main')])if(select)select.value=filter;
+  if ((Number(series[2])-1)*20 < eligible(filter).length) {
+    mode.add(new Option('Test '+series[2], 'serie-'+series[2],true,true));
+  }
+}
+begin();
 })();

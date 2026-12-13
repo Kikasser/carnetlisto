@@ -77,9 +77,22 @@ function show(move=true){
 }
 function begin(rows,move=true){list=rows;picks=list.map(()=>null);pos=0;done=false;show(move)}
 function rowsOf(issue){return issue.items.map(([title,opts,key])=>({title,opts,key,issue}))}
+const themes=new Map([
+ ['camiones',['Camiones y transporte',/\b(camión|camiones|camionetas?|mercancías|tacógrafos?|vehículos? pesados?)\b/i]],
+ ['autobuses',['Autobuses y transporte escolar',/\b(autobús|autobuses|autocar|autocares|transporte escolar|transporte de viajeros)\b/i]],
+ ['remolques',['Remolques y caravanas',/\b(semirremolques?|remolques?|caravanas?|vehículos? articulados?|conjuntos? de vehículos)\b/i]],
+ ['agricolas',['Vehículos agrícolas',/\b(tractores?|tractor|agrícolas?|motocultores?)\b/i]],
+ ['am',['Ciclomotores',/\bciclomotores?\b/i]]
+]);
+for(const [id,[name,pattern]] of themes){
+ const rows=issues.flatMap(rowsOf).filter(r=>pattern.test(r.title));
+ if(rows.length)$('year').add(new Option(name+' · '+rows.length,id));
+ else themes.delete(id);
+}
 function choose(move=true){
  const id=$('edition').value;
- if(id==='motos'){
+ if(themes.has(id))begin(issues.flatMap(rowsOf).filter(r=>themes.get(id)[1].test(r.title)),move);
+ else if(id==='motos'){
    const rows=issues.flatMap(rowsOf).filter(r=>r.issue.id.endsWith('Motos-6')||/\b(motocicletas?|motos?|motoristas?|ciclomotores?)\b/i.test(r.title));
    begin(rows,move);
  }else begin(rowsOf(issues.find(i=>i.id===id)),move);
@@ -88,6 +101,7 @@ function choose(move=true){
 function options(initial){
  const y=$('year').value, sel=$('edition');
  sel.replaceChildren();
+ if(themes.has(y))sel.add(new Option(themes.get(y)[0]+' · selección temática',y));
  if(y==='motos')sel.add(new Option('Motos y ciclomotores · selección temática','motos'));
  for(const i of issues.filter(i=>!y||i.date.endsWith(y)||(y==='motos'&&i.id.endsWith('Motos-6'))))
     sel.add(new Option(i.date+' · '+i.items.length+' preguntas',i.id));
@@ -100,6 +114,6 @@ $('back').onclick=()=>{if(done)done=false;else pos--;show()};
 $('next').onclick=()=>{if(done)return choose();if(pos===list.length-1)done=true;else pos++;show()};
 $('retry').onclick=()=>begin(list.filter((r,i)=>picks[i]!==r.key));
 const start=location.hash.slice(1);
-if(start==='motos')$('year').value='motos';
+if(start==='motos'||themes.has(start))$('year').value=start;
 options(start);
 </script></body></html>
