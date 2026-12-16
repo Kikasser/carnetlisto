@@ -9,6 +9,7 @@ ROOT=Path(__file__).parent
 LANGS=['es','en','de','fr','nl','sv','no','da','fi','ja','ru']
 NAMES=['Español','English','Deutsch','Français','Nederlands','Svenska','Norsk','Dansk','Suomi','日本語','Русский']
 DOMAIN='https://carnetlisto.pages.dev'
+SPAIN_LANDING_ROUTES=('/espana/','/simulacro/','/cap-oficial/','/revista/')
 TABLE={}
 for line in (ROOT/'strings.tsv').read_text().splitlines():
  p=line.split('\t');assert len(p)==len(LANGS)+1,(p[0],len(p));assert p[0] not in TABLE,p[0];TABLE[p[0]]=dict(zip(LANGS,[x.strip() for x in p[1:]]))
@@ -145,6 +146,11 @@ def build(root):
   loc=DOMAIN+old('ru',page)
   if loc not in existing:
    n=etree.SubElement(rootel,'{'+ns+'}url');etree.SubElement(n,'{'+ns+'}loc').text=loc
+ for path in SPAIN_LANDING_ROUTES:
+  loc=DOMAIN+path
+  if loc not in existing:
+   n=etree.SubElement(rootel,'{'+ns+'}url');etree.SubElement(n,'{'+ns+'}loc').text=loc
+   existing[loc]=n
  sm.write(str(root/'sitemap.xml'),encoding='utf-8',xml_declaration=True,pretty_print=True)
  # Old service worker should not retain the previous home for offline users.
  sw=root/'sw.js'

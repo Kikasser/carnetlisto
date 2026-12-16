@@ -2,6 +2,7 @@
 """Verify static routes, correct question IDs/answers/links, JS syntax, metadata,
 reciprocal language links and an unambiguous locale selector."""
 import argparse,json,re,subprocess
+from collections import Counter
 from pathlib import Path
 from lxml import html,etree
 from urllib.parse import urlsplit
@@ -49,6 +50,7 @@ def main():
                 path=r/up
                 if not path.exists() and not (r/(up+".html")).exists() and not (path/"index.html").exists():raise AssertionError((lang,name,url))
             urls[DOMAIN+route(name,lang)]=doc.xpath('//meta[@name="robots"]/@content')
+    required_sitemap_urls=[]
     if (r/"drive").exists():
         import sys
         sys.path.insert(0,str(Path(__file__).resolve().parent.parent/"international"))
@@ -83,6 +85,14 @@ def main():
                     assert any(q["vehicle"]=="all" or v in q["vehicle"].split(",") for q in records)
                 urls[DOMAIN+portal.url(lang,market)]=[]
                 expected+=1
+        for path in portal.SPAIN_LANDING_ROUTES:
+            loc=DOMAIN+path
+            doc=html.parse(str(r/path.strip("/")/"index.html"))
+            assert doc.xpath('//link[@rel="canonical"]/@href')==[loc],(path,"canonical")
+            robots=doc.xpath('//meta[@name="robots"]/@content')
+            assert not any("noindex" in value.lower() for value in robots),(path,"noindex")
+            urls[loc]=robots
+            required_sitemap_urls.append(loc)
         for page in portal.RU_LEGAL:
             urls[DOMAIN+portal.old("ru",page)]=[]
         for lang in portal.LANGS:
@@ -95,7 +105,10 @@ def main():
         subprocess.run(["node","--check",str(r/"international/portal.js")],check=True)
         print("PASS international:",expected,"country pages;",sum(len(v[2]) for v in portal.MARKETS.values()),"questions per complete locale")
     tree=etree.parse(str(r/"sitemap.xml"))
-    for loc in tree.xpath('//*[local-name()="loc"]/text()'):
+    locs=Counter(tree.xpath('//*[local-name()="loc"]/text()'))
+    for loc in required_sitemap_urls:
+        assert locs[loc]==1,(loc,"expected exactly one sitemap entry",locs[loc])
+    for loc in locs:
         assert loc in urls and not any("noindex" in x for x in urls[loc]),loc
     assert (r/"ads.txt").read_text().strip()=="google.com, pub-2189538164956745, DIRECT, f08c47fec0942fa0"
     assert '"enabled": false' in (r/"config/ads-config.js").read_text()
